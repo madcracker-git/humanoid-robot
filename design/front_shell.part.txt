@@ -1,0 +1,51 @@
+partdown 3
+part "Front shell" {
+  material "PLA"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 1.8..3.5 mm "Wall thickness"
+  let bottom = 212 mm
+  let top = 430 mm
+  let front = 50 mm
+  let seam = 14 mm
+  let ipad_z = 222 mm
+
+  // The front third of the body
+  sketch plan on xy(bottom) { outline = rect(172 mm, 92 mm, center: [0, -4 mm], corner: 24 mm) - rect(172 mm - 2 * wall, 92 mm - 2 * wall, center: [0, -4 mm], corner: 24 mm - wall) - rect(200 mm, 80 mm, center: [0, 40 mm - seam]) }
+  body = extrude(plan, top - bottom)
+  // A strap under the plug that ties the left and right sides together
+  sketch strap_plan on xz(front) { strap = rect(64 mm, 27 mm, center: [3 mm, 216.5 mm], corner: 3 mm) }
+  strap = extrude(strap_plan, wall, down: true)
+  // Guides beside the iPad, which also stiffen the narrow sides
+  sketch guide_plan on xy(bottom) { guides = rect(3 mm, 8.5 mm, center: [-69.8 mm, -44.3 mm]) + rect(3 mm, 8.5 mm, center: [69.8 mm, -44.3 mm]) }
+  guides = extrude(guide_plan, top - bottom)
+  // The opening that the iPad goes in and out through. The wall below it is the lip that holds the iPad's lower edge.
+  sketch window_plan on xz(front) {
+    window = rect(136.6 mm, 200.5 mm, center: [0, ipad_z + 3 mm + 100.25 mm], corner: [10 mm, 10 mm, 6 mm, 6 mm])
+    latch_gap = rect(26 mm, 20 mm, center: [0, top])
+    // why: the L-angle plug passes here while the iPad tilts in
+    plug_gap = rect(52 mm, 32 mm, center: [3 mm, 225 mm], corner: 3 mm)
+  }
+  window = cut(window_plan, depth: 8 mm)
+  // The ledge that carries the iPad, open in the middle for its plug
+  sketch ledge_plan on xy(bottom) { ledges = rect(42 mm, 10.5 mm, center: [-47 mm, -43.25 mm]) + rect(26 mm, 10.5 mm, center: [55 mm, -43.25 mm]) }
+  ledges = extrude(ledge_plan, ipad_z - bottom - 0.3 mm)
+  // Four posts for the dock plate
+  sketch post_plan on xz(front - 5.5 mm) { posts = repeat(rect(7 mm, 12 mm), at: [[-73.8 mm, 242 mm], [73.8 mm, 242 mm], [-73.8 mm, 392 mm], [73.8 mm, 392 mm]]) }
+  posts = extrude(post_plan, 4.8 mm, down: true)
+  // Pilot holes in the posts
+  sketch pilot_plan on xz(front - 10.3 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-73.8 mm, 242 mm], [73.8 mm, 242 mm], [-73.8 mm, 392 mm], [73.8 mm, 392 mm]]) }
+  plate_screws = cut(pilot_plan, depth: 6.5 mm, both: true)
+  // Pilot holes for the cable cradle
+  sketch cradle_plan on xz(40 mm) { pilots = circle(d: 2.7 mm, center: [-58 mm, 217 mm]) + circle(d: 2.7 mm, center: [-34 mm, 217 mm]) }
+  cradle_screws = cut(cradle_plan, depth: 7 mm)
+  // Screw holes at the sides for the pelvis, the back shell and the head
+  sketch side_plan on yz { screws = repeat(circle(d: 3.4 mm), at: [[-21 mm, 219 mm], [-21 mm, 300 mm], [-21 mm, 422 mm]]) }
+  side_screws = cut(side_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ipad_seat = place(origin: [0, -40.2 mm, ipad_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -48.8 mm, 203 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

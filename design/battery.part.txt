@@ -1,0 +1,11 @@
+partdown 3
+part "Battery pack" {
+  bought
+  designation "3S LiPo battery, 11.1 V, 1500 mAh, 30C or more, XT60 plug, up to 75 x 35 x 25 mm"
+  color "#33507a"
+  mass 118 g
+  // rough: drawn as a plain block of the size that the shop gives
+  sketch plan on xy { outline = rect(75 mm, 35 mm, corner: 1.5 mm) }
+  block = extrude(plan, 24 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Distance eye" {
+  material "PLA"
+  color "#fbfaf4"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Fits a square board of 25.4 mm with four holes. For another sensor, change these sizes and print only this part again.
+  param hole_step = 20.3 mm in 14..21 mm "Distance between the board's holes"
+  param standoff = 5 mm in 1..9 mm "Room in front of the board"
+
+  // The flange that the visor pinches against the head
+  sketch flange_plan on xy { flange = rect(30 mm, 34 mm, corner: 3 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  // The white of the eye, which fills the visor's round opening
+  sketch white_plan on flange.top { white = circle(d: 26 mm) }
+  white = extrude(white_plan, 3.6 mm)
+  soft_white = fillet(edges(white.top, white.sides), 1.4 mm)
+  // Four posts for the board's screws
+  sketch post_plan on xy { posts = repeat(circle(d: 6 mm), at: grid(center: [0, 0], count: [2, 2], step: [hole_step, hole_step])) }
+  posts = extrude(post_plan, standoff, down: true)
+  // The pupil: the opening that the eye looks through. Its front is wider, so the rim stays out of view.
+  sketch pupil_plan on xy(10 mm) { pupil = circle(d: 13.5 mm) }
+  pupil = cut(pupil_plan)
+  pupil_bevel = chamfer(edges(pupil, white.top), 1.5 mm)
+  // Holes for four M3 x 8 screws
+  board_screws = hole(posts.end, at: grid(center: [0, 0], count: [2, 2], step: [hole_step, hole_step]), d: 2.7 mm, depth: standoff + 1.6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, -standoff], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

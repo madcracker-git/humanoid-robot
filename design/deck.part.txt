@@ -1,0 +1,44 @@
+partdown 3
+part "Servo deck" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+
+  let floor_z = 186.3 mm
+  let top = 207.9 mm
+  let thick = 6 mm
+
+  // The plate that both turning servos hang in
+  sketch plan on xy(top - thick) { 
+    all = rect(156 mm, 69 mm, center: [0, 4.7 mm], corner: 18 mm)
+    front_corners = rect(20 mm, 40 mm, center: [84 mm, -32 mm]) + rect(20 mm, 40 mm, center: [-84 mm, -32 mm])
+    back_notches = rect(11 mm, 16 mm, center: [-43 mm, 37.5 mm]) + rect(11 mm, 16 mm, center: [43 mm, 37.5 mm])
+    outline = all - front_corners - back_notches
+  }
+  plate = extrude(plan, thick)
+  // Legs that stand on the pelvis floor
+  sketch leg_plan on xy(floor_z) { legs = repeat(circle(d: 10 mm), at: [[-40 mm, 22 mm], [40 mm, 22 mm], [-34 mm, -17 mm], [34 mm, -17 mm]]) + repeat(circle(d: 8 mm), at: [[-77 mm, 21 mm], [77 mm, 21 mm], [-64 mm, -26 mm], [64 mm, -26 mm]]) }
+  legs = extrude(leg_plan, top - floor_z - 1 mm)
+  // Openings for the servo cases
+  sketch servo_plan on xy(top) { servos = rect(20.3 mm, 41.2 mm, center: [-60 mm, 10.15 mm], corner: 1 mm) + rect(20.3 mm, 41.2 mm, center: [60 mm, 10.15 mm], corner: 1 mm) }
+  servo_openings = cut(servo_plan, depth: 8 mm)
+  // Pilot holes for the servo screws
+  servo_screws = hole(plate.top, at: [[-65 mm, -14.6 mm], [-55 mm, -14.6 mm], [-65 mm, 34.9 mm], [-55 mm, 34.9 mm], [55 mm, -14.6 mm], [65 mm, -14.6 mm], [55 mm, 34.9 mm], [65 mm, 34.9 mm]], d: 2.7 mm)
+  // Pilot holes in the legs, for screws from under the pelvis
+  sketch pilot_plan on xy(floor_z + 14 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-40 mm, 22 mm], [40 mm, 22 mm], [-34 mm, -17 mm], [34 mm, -17 mm], [-77 mm, 21 mm], [77 mm, 21 mm], [-64 mm, -26 mm], [64 mm, -26 mm]]) }
+  leg_screws = cut(pilot_plan, depth: 15 mm)
+  // Slots for the strap that holds the battery
+  sketch strap_plan on xy(top) { straps = rect(20 mm, 4 mm, center: [0, -9 mm]) + rect(20 mm, 4 mm, center: [0, 33 mm]) }
+  // Slots for two cable ties that hold the main fuse, close to the battery
+  sketch fuse_ties on xy(top) { ties = rect(4 mm, 2 mm, center: [-17 mm, -10.4 mm]) + rect(4 mm, 2 mm, center: [17 mm, -10.4 mm]) }
+  fuse_tie_slots = cut(fuse_ties, depth: 8 mm)
+  strap_slots = cut(strap_plan, depth: 8 mm)
+
+  frame right_servo = place(origin: [60 mm, 0, 237.1 mm], z: [0, 0, -1], x: [0, -1, 0])
+  frame left_servo = place(origin: [-60 mm, 0, 237.1 mm], z: [0, 0, -1], x: [0, -1, 0])
+  frame battery_seat = place(origin: [0, 12 mm, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuse_seat = place(origin: [0, -20 mm, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

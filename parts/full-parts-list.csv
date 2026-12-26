@@ -1,0 +1,131 @@
+﻿Kind,Part,Count,Where,Material,Print settings,Shop in India (26 Dec 2026),"Price each, INR",Price seen on the shop page,Substitute,Link
+Printed,Pelvis,1,Hip 1,PETG,"walls: 4, infill: 35",,,,,
+Printed,Servo deck,1,Hip 1,PETG,"walls: 4, infill: 35",,,,,
+Printed,Front shell,1,Chest 1,PLA,"walls: 4, infill: 20",,,,,
+Printed,Back shell,1,Chest 1,PETG,"walls: 3, infill: 15",,,,,
+Printed,Battery door,1,Chest 1,PETG,"walls: 4, infill: 30",,,,,
+Printed,Head,1,Head 1,PLA,"walls: 3, infill: 12",,,,,
+Printed,Visor,1,Head 1,PLA,"walls: 4, infill: 30",,,,,
+Printed,Camera eye,1,Head 1,PLA,"walls: 4, infill: 30",,,,,
+Printed,Distance eye,1,Head 1,PLA,"walls: 4, infill: 30",,,,,
+Printed,Eye clip,1,Head 1,PLA,"walls: 4, infill: 40",,,,,
+Printed,Dock plate,1,Chest 1,PETG,"walls: 4, infill: 30",,,,,
+Printed,Release lever,1,Chest 1,PETG,"walls: 5, infill: 60",,,,,
+Printed,iPad button,1,Chest 1,PLA,"walls: 3, infill: 40",,,,,
+Printed,Cable cradle,1,Chest 1,PETG,"walls: 4, infill: 40",,,,,
+Printed,Fuse board holder,1,Power 1,PETG,"walls: 4, infill: 30",,,,,
+Printed,Hip turning disc,2,Hip 2,PETG,"walls: 5, infill: 60",,,,,
+Printed,Hip carrier,2,Hip 2,PETG,"walls: 5, infill: 40",,,,,
+Printed,Thigh,2,Leg 2,PETG,"walls: 5, infill: 40",,,,,
+Printed,Shin,2,Leg 2,PETG,"walls: 4, infill: 30",,,,,
+Printed,Right foot,1,Leg 1,PETG,"walls: 6, infill: 60",,,,,
+Printed,Left foot,1,Leg 1,PETG,"walls: 6, infill: 60",,,,,
+Printed,Right sole,1,Leg 1,TPU,"walls: 3, infill: 30",,,,,
+Printed,Left sole,1,Leg 1,TPU,"walls: 3, infill: 30",,,,,
+Printed,Horn shim,16,"Hip 4, Leg 4, Chest 2, Arm 6",PETG,"walls: 5, infill: 100",,,,,
+Printed,Upper arm,2,Arm 2,PETG,"walls: 4, infill: 30",,,,,
+Printed,Forearm,2,Arm 2,PETG,"walls: 4, infill: 25",,,,,
+Printed,Cord spool,4,Arm 4,PETG,"walls: 5, infill: 100",,,,,
+Printed,Spool cover,2,Arm 2,PETG,"walls: 4, infill: 30",,,,,
+Printed,Palm,2,Hand 2,PETG,"walls: 4, infill: 40",,,,,
+Printed,Palm pad,2,Hand 2,TPU 95A,"walls: 3, infill: 40",,,,,
+Printed,Balance bar,2,Hand 2,PETG,"walls: 5, infill: 100",,,,,
+Printed,Thumb mount,2,Hand 2,PETG,"walls: 5, infill: 60",,,,,
+Printed,"Finger bone, short",8,Hand 8,PETG,"walls: 4, infill: 60",,,,,
+Printed,Fingertip,10,Hand 10,TPU 95A,"walls: 4, infill: 60",,,,,
+Printed,"Finger bone, long (24 mm)",4,Hand 4,PETG,"walls: 4, infill: 60",,,,,
+Printed,"Finger bone, long (27 mm)",2,Hand 2,PETG,"walls: 4, infill: 60",,,,,
+Printed,"Finger bone, long (25 mm)",2,Hand 2,PETG,"walls: 4, infill: 60",,,,,
+Printed,"Finger bone, long (20 mm)",2,Hand 2,PETG,"walls: 4, infill: 60",,,,,
+Filament,"filament, cream, for the shells",1,see printed parts,PLA or PETG,,,,,,
+Filament,"filament, cream, for the legs and back",1,see printed parts,PETG,,,,,,
+Filament,"filament, teal, for the body",1,see printed parts,PETG,,,,,,
+Filament,"filament, cream, for the arms and hands",1,see printed parts,PETG,,,,,,
+Filament,"filament, teal, for the visor",1,see printed parts,PLA or PETG,,,,,,
+Filament,"filament, white, for the eyes",1,see printed parts,PLA or PETG,,,,,,
+Filament,"filament, orange, for the lock and cord spools",1,see printed parts,PETG,,,,,,
+Filament,"filament, orange, for the button",1,see printed parts,PLA or PETG,,,,,,
+Filament,"filament, teal and soft, for soles, fingertips and palm pads",1,see printed parts,TPU or TPU 95A,,,,,,
+Bought,"ESP32-S3 camera board, 21 x 17.8 mm, such as Seeed XIAO ESP32S3 Sense",1,Head 1,,,"robocraze.com Rs 1599, SOLD OUT; robu.in in stock (search copy)",1599,"no: robocraze price seen but out of stock; robu stock from a search copy, no price",None easy: ESP32-CAM is larger and is not an S3,https://robocraze.com/products/seeed-studio-xiao-esp32s3-sense ; https://st.robu.in/?p=1587654 (address as the search showed it)
+Bought,"VL53L5CX 8 x 8 distance sensor board, 25.4 x 25.4 mm with four holes",1,Head 1,,,"theengineerstore.in Rs 808.33, in stock; robocraze.com Rs 849, sold out",808.33,"yes: price, stock. No: size and holes","Pololu 3417 is exactly 12.7 x 17.8, 2 holes 12.7 apart, M2, but no Indian stock found. Its VL53L8CX sister 3419: digikey.in Rs 2325 (needs other software). Adafruit: hubtronics.in Rs 3060",https://www.theengineerstore.in/products/smartelex-tof-imager-vl53l5cx ; https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor
+Bought,"Compression spring, 5 mm outside, 15 mm long, 0.5 mm wire, as in a ballpoint pen",1,Chest 1,,,Take from a click ballpoint pen,10,"no: my estimate, local shop price not checked",Stationery or hardware shop,
+Bought,"Mcdodo CA-3350 L-angle cable, USB-C to Lightning, 1.2 m",1,Chest 1,,,Already ordered,,,,
+Bought,"3S LiPo battery, 11.1 V, 1500 mAh, 30C or more, XT60 plug, up to 75 x 35 x 25 mm",1,Power 1,,,"rees52.com; also robu.in Orange 3S 1500 mAh 30C, 74 x 34 x 23 mm, 115 g, Rs 1299 (search copy only)",1629,"yes: price and stock on rees52. Sold out on robocraze, flyrobo, robobazar that day",Any 3S 1300-1500 mAh 25C+ XT60 pack up to 75 x 35 x 25 mm. RC/drone shop. Not the 2200 mAh one: it is 106 mm long,https://rees52.com/products/bonka-11-1v-1500mah-35c-3s-lipo-battery-high-performance-lithium-polymer ; https://st.robu.in/product/orange-11-1v-1500mah-3s-30c-lipo-battery-pack-xt60-connector (address as the search showed it)
+Bought,ESP32-S3-DevKitC-1 board with two USB-C ports,1,Electronics 1,,,robocraze.com Rs 949; quartzcomponents.com Rs 684 (N16R8),949,"yes: price, stock, native USB. No: size, and pins 19/20 on this copy (read the print on the board)","Real Espressif DevKitC-1-N8, theengineerstore.in Rs 2273.70, best for the product. Not ESP32-WROOM, not C3",https://robocraze.com/products/7semi-esp32-s3-devkitc-1-n8r8-wifi-bluetooth-dual-usb-c-rgb-led ; https://quartzcomponents.com/products/esp32-s3-wroom-n16r8-dual-c-type-usb-development-board-wifi-bluetooth-module
+Bought,PCA9685 16-channel servo driver,1,Electronics 1,,,robocraze.com Rs 249; quartzcomponents.com Rs 238,249,"yes: price, stock seen on shop page 26 Dec 2026",Adafruit 815. Electronics shop,https://robocraze.com/products/pca9685-16-channel-servo-motor-driversoldered ; https://quartzcomponents.com/products/16-channel-12-bit-pwm-servo-driver-i2c-interface-pca9685-for-arduino-raspberry-pi
+Bought,"Hobbywing UBEC 25A HV, set to 6.0 V",1,Power 1,,,"robu.in (in stock, search copy); electronicscomp.com Rs 5612 + GST, stock not clear (a search copy said out of stock)",6235,"no: size and rating from Hobbywing via search; robu price from a search copy, robu page blocks automated reading","Budget: 2 x ""300W 20A"" buck, see next row. RC/drone shop",https://robu.in/product/hobbywing-servo-ubec-25a-hv ; https://www.electronicscomp.com/hobbywing-servo-ubec-25a-hv
+Bought,"XY-3606 fixed converter, 9 to 36 V in, 5.2 V 5 A out",1,Power 1,,,quartzcomponents.com; robocraze.com (7Semi AP64500),137,"yes: price, stock seen on shop page 26 Dec 2026","7Semi AP64500, 7-40 V in, 5 V 5 A, Rs 707, size not given. MINI560 5 V (22 x 17 x 6 mm, Rs 65) only up to about 3 A without a heatsink",https://quartzcomponents.com/products/24v-12v-to-5v-5a-step-down-power-supply-buck-converter-xy-3606-power-convertor ; https://robocraze.com/products/7semi-dc-dc-buck-converter-7v-40v-input-to-5v-5a-output-ap64500
+Bought,Blade fuse holder with a 15 A fuse,1,Power 1,,,electronicspices.com Rs 49; theengineerstore.in Rs 130,49,yes: price on shop page 26 Dec 2026; size not given there,Any car inline blade fuse holder. Car accessory or auto-electric shop,https://electronicspices.com/product/12v-30a-waterproof-power-socket-inline-blade-fuse-holder ; https://www.theengineerstore.in/products/waterproof-in-line-blade-fuse-holder-for-car-blade-fuse-replacement
+Bought,Blade fuse holder with a 3 A fuse,1,Power 1,,,electronicspices.com for the holder; a car shop for the 3 A fuse,49,no: the 3 A fuse was not found online,,
+Bought,"Lever wire connector, 5-way, for 2.5 mm2 wire and 32 A",2,Power 2,,,quartzcomponents.com,20,yes: price on shop page 26 Dec 2026; size not given there,"WAGO 221-415 (4 mm2, 32 A), better for the product. Electrical shop",https://quartzcomponents.com/products/pct-215-0-08-2-5mm-5-pole-wire-connector-terminal-block-with-spring-lock-lever-for-cable-connection
+Bought,"XY-CD60L battery control module, set to 9.9 V, its relay marked 30 A, or at least 20 A at 14 V DC",1,Power 1,,,flyrobo.in Rs 489; electronicscomp.com Rs 395 + 18% GST (3 left),489,"yes for price, stock, size. NO for amps: read the relay (want 20A 14VDC) before use","XH-M609, probots.co.in Rs 299, 57 x 42 x 19 mm: made for 12-36 V supply, so 9.9 V is below its stated range",https://flyrobo.in/xy-cd60l-battery-charging-control-module ; https://www.electronicscomp.com/battery/xy-cd60l-solar-battery-charger-controller-module-dc6-60v-charging-discharge-control-low-voltage-current-protection-board
+Bought,"Double-sided perfboard, 120 x 80 mm (8 x 12 cm)",1,Power 1,,,quartzcomponents.com Rs 98; 7 x 9 cm at theengineerstore.in Rs 57.24,98,"yes: price, stock seen on shop page 26 Dec 2026",Zero PCB 4 x 6 inch cut down. Electronics shop,https://quartzcomponents.com/products/8x12cm-double-sided-universal-pcb-prototype-board ; https://www.theengineerstore.in/products/double-side-copper-prototype-pcb-universal-board-7-x-9-cm
+Bought,"Clear plastic folder sheet, 0.5 mm, cut to 104 x 78 mm",1,Power 1,,,Any stationery shop,,no,,
+Bought,"Perfboard, cut to 38 x 28 mm",1,Power 1,,,"Offcut of the big perfboard, or any electronics shop",,no,,
+Bought,"Aluminium heat sink for one TO-220 part, about 20 x 15 x 10 mm",1,Power 1,,,quartzcomponents.com,9,"yes: price, stock seen in the shop search 26 Dec 2026","robocraze.com 25 mm one, Rs 14",https://quartzcomponents.com/products/aluminium-heat-sink-for-raspberry-pi-to-220-20mm-silver
+Bought,"One-shot thermal cut-off, 110 C, 10 A, axial leads, such as Cantherm SDJ1 DF110S",1,Power 1,,,digikey.in,about 63,no: price from a search copy,"Any 110 °C, 10 A axial one, such as RY110 or Cantherm SDF DF110S",https://www.digikey.in/en/products/filter/thermal-cutoffs-thermal-fuses/146
+Bought,"USB-C socket board with 6 pins: VBUS, GND, CC1, CC2, D+, D-",1,Electronics 1,,,robocraze.com Rs 34; quartzcomponents.com 8-pin board Rs 43,34,"yes: price, stock, size, CC pins. No: whether it has its own 5.1 k resistors","24-pin board, Quartz Rs 62. Never a 4-pin one: no CC pins",https://robocraze.com/products/usb-type-c-connector-breakout-female-7semi ; https://quartzcomponents.com/products/usb-3-1-female-socket-type-c-connector-8-pin-breakout-pcb-board
+Bought,"Rocker switch, about 28 x 22 mm opening, 25 A or more at 12 V DC",1,Power 1,,,Car accessory or auto-electric shop,,no,"12 V DC toggle switch, 25 A or more. The common KCD4 16 A type is too weak",
+Bought,"MG996R servo, 180 degrees",16,"Hip 4, Leg 4, Chest 2, Arm 6",,,You own 25,,,,
+Bought,"25T aluminium round servo horn, 20 mm, four M3 holes on a 14 mm circle",16,"Hip 4, Leg 4, Chest 2, Arm 6",,,probots.co.in Rs 39; flyrobo.in Rs 48,39,"yes: price, stock seen on shop page 26 Dec 2026",RC shop. Check that yours are not already owned with the servos,https://probots.co.in/25t-circular-metal-servo-horn-mg996r-mg995.html ; https://flyrobo.in/aluminum-servo-horn-25t-round-type-disc-for-mg995-mg996
+Bought,"624ZZ ball bearing, 4 x 13 x 5 mm",6,Leg 6,,,quartzcomponents.com,18,"yes: price, stock seen on shop page 26 Dec 2026",Bearing shop: ask for 624ZZ,https://quartzcomponents.com/products/624-zz-invento-4mm-radial-ball-bearings-4x13x5mm-invento-bearing
+Bought,"M4 x 12 button head screw with a 1 mm thick, 7 mm wide shim washer and a plain nut, held with thread locker",6,Leg 6,,,Not found online,150,"no: my estimate, local shop price not checked",Fastener shop. Print the shims in PETG or file a washer if not found,
+Bought,"Steel pin, 2 mm thick, 44 mm long",2,Hand 2,,,Not found online as single pieces,50,"no: my estimate, local shop price not checked","Cycle shop (measure for 2.0 mm), tool-steel or hardware shop. Avoid 1.8 mm spokes",
+Bought,"Steel pin, 2 mm thick, 10 mm long",20,Hand 20,,,Not found online as single pieces,50,"no: my estimate, local shop price not checked","Cycle shop (measure for 2.0 mm), tool-steel or hardware shop. Avoid 1.8 mm spokes",
+Hardware,"M3 × 8 mm screws, Allen or button head",110,"90 used: hip, knee, shoulder and elbow horns, cord spools and their covers, turning servos, shells, dock, cradle, palm pads, eyes, fuse board",,,No Indian web page confirmed for these packs,2.5,"no: my estimate, local shop price not checked","M3 pan head from a hardware shop. Quartz Phillips M3 kit, 180 pcs, Rs 252 (https://quartzcomponents.com/products/bolts-and-nuts-kit-m3). Fastener or hardware shop",
+Hardware,"M3 × 10 mm screws, Allen or button head",100,"79 used: fourteen servos, ankle horns, thumbs, visor, iPad lock, battery door, fuse board holder",,,No Indian web page confirmed for these packs,2.5,"no: my estimate, local shop price not checked","M3 pan head from a hardware shop. Quartz Phillips M3 kit, 180 pcs, Rs 252 (https://quartzcomponents.com/products/bolts-and-nuts-kit-m3). Fastener or hardware shop",
+Hardware,"M3 × 16 mm screws, Allen or button head",30,"24 used: turning hips, under the pelvis, wrists",,,No Indian web page confirmed for these packs,2.5,"no: my estimate, local shop price not checked","M3 pan head from a hardware shop. Quartz Phillips M3 kit, 180 pcs, Rs 252 (https://quartzcomponents.com/products/bolts-and-nuts-kit-m3). Fastener or hardware shop",
+Hardware,M3 washers,75,"64 for the servo screws, and spares",,,Not found online,150,"no: my estimate, local shop price not checked",Fastener shop. Print the shims in PETG or file a washer if not found,
+Hardware,"Servo extension lead, 30 cm, 22 AWG",12,"For the hip, knee and ankle servos, and for both arms",,,quartzcomponents.com Rs 57; robocraze.com Rs 55 (gauge not given),57,"yes: price, stock seen on shop page 26 Dec 2026",RC shop,https://quartzcomponents.com/products/safeconnect-high-current-22awg-servo-extension-cable-15cm-jr ; https://robocraze.com/products/30-cm-servo-extensions-male-to-female-wire-for-rc-projects
+Hardware,"Silicone wire, 14 AWG, red and black, 2 m each",1,From the battery to the converters and the servo fuse board,,,"quartzcomponents.com Rs 139 red, Rs 115 black per m",127,"yes: price, stock seen on shop page 26 Dec 2026",2.5 mm2 flexible copper house wire is stiffer. Electrical shop,https://quartzcomponents.com/products/14awg-silicone-wire-red-1-meter-high-quality-ultra-flexible-for-battery-packs ; https://quartzcomponents.com/products/14awg-silicone-wire-black-1-meter-high-quality-ultra-flexible-for-battery-packs
+Hardware,"Silicone wire, 20 AWG, red and black, 1 m each",1,For the 5 V side only,,,quartzcomponents.com,27,"yes: price, stock seen on shop page 26 Dec 2026",0.5 mm2 flexible wire. Electrical shop,https://quartzcomponents.com/products/20awg-silicone-wire-red-1-meter-high-quality-ultra-flexible-for-battery-packs ; https://quartzcomponents.com/products/20awg-silicone-wire-black-1-meter-high-quality-ultra-flexible-for-battery-packs
+Hardware,"Silicone wire, 22 AWG, red and black, 1 m each",1,"The camera's 5 V and ground, up to the head",,,"quartzcomponents.com Rs 30 red, Rs 25 black",27.5,"yes: price, stock seen on shop page 26 Dec 2026",Electronics shop,https://quartzcomponents.com/products/22awg-silicone-wire-red-1-meter-high-quality-ultra-flexible-wires ; https://quartzcomponents.com/products/22awg-silicone-wire-black-1-meter-high-quality-ultra-flexible
+Hardware,"Silicone wire, 24 AWG, two colours, 1 m each",1,The camera's two signal wires,,,quartzcomponents.com,17.5,"yes: price, stock seen on shop page 26 Dec 2026",Two 30 cm jumpers joined and covered,https://quartzcomponents.com/products/24awg-silicone-wire-red-1-meter-high-quality-ultra-flexible-for-battery-packs ; https://quartzcomponents.com/products/24awg-silicone-wire-black-1-meter-high-quality-ultra-flexible-for-battery-packs
+Hardware,"Resistors, 22 kΩ",2,For CC1 and CC2 of the USB-C socket,,,"quartzcomponents.com; robocraze.com, both Rs 6",6,"yes: price, stock seen on shop page 26 Dec 2026",Any electronics shop,https://quartzcomponents.com/products/22k-ohm-1-4-watt-resistor-with-5-tolerance-pack-of-10 ; https://robocraze.com/products/22k-ohm-metal-film-resistor-pack-of-10
+Hardware,"Schottky diode, SR560 or 1N5822",1,Goes in the ESP32-S3's red 5 V wire,,,quartzcomponents.com,11,"yes: price, stock seen on shop page 26 Dec 2026","1N5822 (3 A, 40 V), Quartz Rs 6; SB360. Electronics shop",https://quartzcomponents.com/products/sr560-schottky-barrier-rectifier-diode-5a
+Hardware,"Female jumper wires, 20 cm",40,"For the ESP32-S3, servo driver, USB socket and the servos' signals",,,robocraze.com Rs 52; quartzcomponents.com 30 cm set Rs 48,52,"yes: price, stock seen on shop page 26 Dec 2026",Electronics shop. Their plug shells can cover the orange servo pins,https://robocraze.com/products/f2f-jumper-wires-20cm-40pcs ; https://quartzcomponents.com/products/female-to-female-connecting-wires-jumper-wires-30cm-set-of-40
+Hardware,"XT60 plug, the half that fits the battery's own",1,"Good for 25 A or more, unlike the small JST and XT30 plugs",,,robocraze.com Rs 29; quartzcomponents.com Rs 32,29,"yes: price, stock seen on shop page 26 Dec 2026","XT60 with 14 AWG tail, Quartz Rs 62. RC shop",https://robocraze.com/products/xt60-connector-pair ; https://quartzcomponents.com/products/xt60
+Hardware,"Lever wire connector, 3-way, small",1,Joins the 5 V wires of the ESP32-S3 and the camera,,,quartzcomponents.com,16,yes: price on shop page 26 Dec 2026; size not given there,WAGO 221-413. Electrical shop,https://quartzcomponents.com/products/pct-213-0-08-2-5mm-3-pole-wire-connector-terminal-block-with-spring-lock-lever-450v-32a
+Hardware,"Fuse holders with cap for 5 × 20 mm glass fuses, BLX-A",16,"On the servo fuse board, one for each servo",,,hubtronics.in Rs 53.10 per 10; quartzcomponents.com Rs 6 each,5.31,"yes: price. Size from a second seller, stock not stated by hubtronics","Open 5 x 20 clips, two per fuse, are lower. Electronics shop",https://hubtronics.in/blx-a ; https://quartzcomponents.com/products/fuse-holder-pcb-mountable-20x5mm-fuse-clip-with-hinged-cap
+Hardware,"Glass fuses, 5 × 20 mm, 3 A, fast",30,"16 on the servo fuse board, and spares",,,quartzcomponents.com,6,"yes: price, stock seen on shop page 26 Dec 2026","""5x20 3A fast (F3A)"". Any electronics or TV repair shop",https://quartzcomponents.com/products/3a-glass-cartridge-fuse-5x20
+Hardware,"Resettable fuses, 1.1 A hold and 2.2 A trip, RXEF110 or MF-RX110",14,"12 on the fuse board, for channels 0 to 11",,,digikey.in (imports),43,no: price from a search copy,RXEF110,
+Hardware,"Resettable fuses, 0.75 A hold and 1.5 A trip, RXEF075 or MF-RX075",5,"4 on the fuse board, for the finger and thumb servos",,,"digikey.in (imports, delivery charge extra on small orders)",45,no: 1.1 A type was Rs 43 in a search copy; 0.75 A price is my guess,"RXEF110 / MF-RX110 if 0.75 A trips in normal use. Large electronics markets (SP Road, Lamington Road, Lajpat Rai)",https://www.digikey.in/en/products/detail/bourns-inc/MF-RX075-72-0/2045644 ; 1.1 A type: https://www.digikey.in/en/products/detail/bourns-inc/MF-RX110-72-2/2561711
+Hardware,"Blade fuses, 15 A and 3 A",4,"Spares, 2 of each. A 3 A one often comes from a car shop, not in a kit.",,,Car accessory or auto-electric shop,,no: Quartz kits start at 5 A,,
+Hardware,"Thyristor BT151, 12 A, TO-220",2,"Over-voltage guard, and a spare",,,quartzcomponents.com,23,"yes: price, stock seen in the shop search 26 Dec 2026","TYN612, same shop, Rs 23",https://quartzcomponents.com/products/bt151-600v-12a-scr-thyristor-to-220-package
+Hardware,"Voltage reference TL431, TO-92",2,"Over-voltage guard, and a spare",,,quartzcomponents.com,7,"yes: price, stock seen in the shop search 26 Dec 2026","KA431, TO-92",https://quartzcomponents.com/products/tl431a-programmable-shunt-regulator
+Hardware,Transistor BC557,2,"Over-voltage guard, and a spare",,,Any electronics shop,,no,"2N2907A, other leg order",
+Hardware,"Resistors, 1/4 W: 100 Ω, 220 Ω, 470 Ω, 1 kΩ",10,"Over-voltage guard, a pack of each",,,quartzcomponents.com or any electronics shop,7 a pack,no: only some values seen,,
+Hardware,"Ceramic capacitor, 100 nF",2,Over-voltage guard,,,Any electronics shop,,no,,
+Hardware,"Resistor, 10 Ω, 5 W",1,Only for testing the guard,,,Any electronics shop,,no,Ten 100 Ω 1/4 W side by side,
+Hardware,"Male pin headers, 2.54 mm, 40 pins",2,The servos' + and − pins on the fuse board,,,quartzcomponents.com Rs 7; robocraze.com Rs 8,7,"yes: price, stock seen on shop page 26 Dec 2026","""Berg strip"". Electronics shop",https://quartzcomponents.com/products/40-pin-break-away-headers-straight-male-headers ; https://robocraze.com/products/40x1-pin-2-54mm-pitch-male-berg-strip
+Hardware,"Resistors, 2.2 kΩ, 1%",5,"In the over-voltage guard, and between OE and VCC on the servo driver",,,quartzcomponents.com,8 a pack of 10,"yes: price, stock seen in the shop search 26 Dec 2026",,https://quartzcomponents.com/products/2-2k-ohm-1-4-watt-resistor-with-1-tolerance-pack-of-10
+Hardware,"Resistors, 3.3 kΩ, 1%",5,In the over-voltage guard. 5% ones are not good enough here.,,,quartzcomponents.com,8 a pack of 10,"yes: price, stock seen in the shop search 26 Dec 2026",,https://quartzcomponents.com/products/3-3k-ohm-1-4-watt-resistor-with-1-tolerance-pack-of-10
+Hardware,Crimp sleeves for 20 AWG wire,4,For the thermal cut-off. Solder heat would trip it.,,,Any electrical shop,,no,,
+Hardware,Fibreglass sleeve or polyimide tape,1,Insulates the thermal cut-off from the BT151,,,Any electrical or motor-winding shop,,no,,
+Hardware,"Metal P-clip, 5 mm",1,Holds the thermal cut-off against the BT151,,,Any hardware or car shop,,no,,
+Hardware,"Capacitor, 1000 µF, 16 or 25 V",2,"Both on the fuse board, between the rail and −",,,robocraze.com Rs 9; quartzcomponents.com Rs 7,9,"yes: price, stock seen on shop page 26 Dec 2026","Any 1000-2200 uF, 16 V or more. Electronics or TV repair shop",https://robocraze.com/products/1000uf-25v-electrolytic-capacitor-through-hole-dip ; https://quartzcomponents.com/products/1000uf-25v-radial-electrolytic-capacitor-through-hole
+Hardware,"3S LiPo balance charger, such as B3 or B6AC",1,It must have a 3S setting or socket,,,quartzcomponents.com Rs 294; robocraze.com Rs 349,294,"yes: price, stock seen on shop page 26 Dec 2026","IMAX B6AC, Quartz Rs 2250: better, shows cell voltages. For the product choose a charger with a BIS mark",https://quartzcomponents.com/products/b3-lithium-battery-charger-for-2s-and-3s-lipo-batteries ; https://robocraze.com/products/b3-pro-li-po-battery-charger
+Hardware,Fire-resistant LiPo charging bag,1,,,,quartzcomponents.com,785,"yes: price, stock seen on shop page 26 Dec 2026","Smaller bags at RC shops. A clay pot with sand, lid off, is a common stand-in",https://quartzcomponents.com/products/large-space-fire-and-water-resistant-lipo-battery-bag-26x18x13cm
+Hardware,"LiPo low-voltage alarm, 1S to 8S",1,Plugs into the battery's small white plug,,,quartzcomponents.com Rs 98; robocraze.com Rs 119,98,"yes: price, stock seen on shop page 26 Dec 2026",RC shop,https://quartzcomponents.com/products/lipo-battery-vltage-testerlow-voltage-buzzer-alarm ; https://robocraze.com/products/lipo-battery-voltage-tester
+Hardware,Servo tester,1,Sets each servo to its middle before you fit the horn,,,quartzcomponents.com Rs 90; robocraze.com Rs 109,90,"yes: price, stock seen on shop page 26 Dec 2026",RC shop,https://quartzcomponents.com/products/4-8-6v-multi-servo-tester-with-indicator-light ; https://robocraze.com/products/servo-motor-tester
+Hardware,"Braided fishing line, about 0.5 mm, 5 m",1,The cords that curl the fingers. 20 kg strength or more.,,,flipkart.com (PowerPro Rs 550 or PE MAX Rs 398 in search copies),398,"no: search copy, line thickness not shown",Fishing tackle shop. Not single-strand nylon: it stretches,https://flipkart.com/pe-max-braided-fishing-line/p/itm7e6f925f5c140
+Hardware,"Round elastic cord, 1 mm, 5 m",1,Opens the fingers again,,,Tailoring or bead craft shop,50,"no: my estimate, local shop price not checked",Beading elastic,
+Hardware,"Hook-and-loop strap, 20 mm wide, 30 cm",1,Holds the battery,,,quartzcomponents.com,49,yes: price on shop page 26 Dec 2026; size not given there,Velcro strap. Hardware or stationery shop,https://quartzcomponents.com/products/20cm-lipo-battery-strap-belt-with-reusable-cable-tie
+Hardware,"Cable ties, 2.5 mm wide",30,,,,quartzcomponents.com,44,"yes: price, stock seen on shop page 26 Dec 2026",Electrical shop,https://quartzcomponents.com/products/tie-100x2-2-100-pc-in-each
+Hardware,"Foam tape, double-sided",1,Holds the circuit parts in their frames,,,quartzcomponents.com,140,"yes: price, stock seen on shop page 26 Dec 2026",Hardware or stationery shop,https://quartzcomponents.com/products/foam-tape-double-sided-1-5x10-meter
+Hardware,"Heat-shrink tube, 3 mm and 6 mm, 1 m each",1,"Joints, and the servos' lifted orange pins",,,quartzcomponents.com Rs 12 and Rs 18,15,"yes: price, stock seen on shop page 26 Dec 2026","Electronics shop. Dupont 1-pin housings were out of stock, so use heat-shrink",https://quartzcomponents.com/products/heat-shrink-tube-3mm-diameter-black-1-meter ; https://quartzcomponents.com/products/heat-shrink-tube-6mm-diameter-black-1-meter
+Hardware,"Medium threadlocker, small bottle",1,For the leg screws and nuts. Keep it off the plastic.,,,No page confirmed,200,"no: my estimate, local shop price not checked",Auto parts or bearing shop,
+Hardware,Contact cement,1,For the soft soles,,,No page confirmed,80,"no: my estimate, local shop price not checked",Hardware or shoe repair shop,
+Hardware,Super glue gel,1,For the cord knots and loose finger pins,,,"bigbasket.com, flipkart.com",50,no: Rs 50 from a search copy,Any stationery or general shop,https://www.flipkart.com/fevikwik-gel-3-gm-instant-glue-repair-adhesive/p/itm4dc169a742059
+Tool,2 mm hex key (M3 screws),1,,,,,,,,
+Tool,2.5 mm hex key (M4 screws),1,,,,,,,,
+Tool,Small Phillips screwdriver,1,,,,,,,,
+Tool,Calipers,1,,,,,,,,
+Tool,Multimeter,1,,,,,,,,
+Tool,Soldering iron,1,,,,,,,,
+Tool,Wire strippers,1,,,,,,,,
+Tool,Side cutters,1,,,,,,,,
+Tool,2 mm drill bit (finger pins),1,,,,,,,,
+Tool,Infrared or probe thermometer,1,,,,,,,,
+Tool,Wooden spoon (to block a servo),1,,,,,,,,
+Tool,Crimping pliers,1,,,,,,,,

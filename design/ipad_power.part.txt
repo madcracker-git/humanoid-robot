@@ -1,0 +1,11 @@
+partdown 3
+part "iPad power converter" {
+  bought
+  designation "XY-3606 fixed converter, 9 to 36 V in, 5.2 V 5 A out"
+  color "#7a5a30"
+  mass 22 g
+  // rough: drawn as a plain block of the size that the shop gives
+  sketch plan on xy { outline = rect(63 mm, 27 mm, corner: 1.5 mm) }
+  block = extrude(plan, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

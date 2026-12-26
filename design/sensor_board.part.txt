@@ -1,0 +1,15 @@
+partdown 3
+part "Distance sensor" {
+  bought
+  designation "VL53L5CX 8 x 8 distance sensor board, 25.4 x 25.4 mm with four holes"
+  color "#3c4f9e"
+  mass 4 g
+  // rough: the shop gives no size, so this follows the SparkFun board that it copies. Measure yours.
+  sketch plan on xy { board = rect(25.4 mm, 25.4 mm, corner: 1 mm) - repeat(circle(d: 3.3 mm), at: grid(center: [0, 0], count: [2, 2], step: [20.3 mm, 20.3 mm])) }
+  board = extrude(plan, 1.6 mm, down: true)
+  sketch chip_plan on xy { chip = rect(6.4 mm, 3 mm) }
+  chip = extrude(chip_plan, 1.5 mm)
+  color chip.top "#14181c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame look = place(origin: [0, 0, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

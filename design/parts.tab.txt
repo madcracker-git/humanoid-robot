@@ -1,0 +1,202 @@
+{
+ "title": "Parts",
+ "about": "Which part goes where",
+ "show": "model",
+ "format": "4.159",
+ "headline": "Eight groups to build",
+ "note": "Click a group to see its parts. Build it has the shopping list.",
+ "faint": [
+  "ipad"
+ ],
+ "rows": [
+  {
+   "name": "Legs",
+   "parts": [
+    "thigh_r",
+    "shin_r",
+    "foot_r",
+    "sole_r",
+    "knee_servo_r",
+    "ankle_servo_r",
+    "thigh_l",
+    "shin_l",
+    "foot_l",
+    "sole_l",
+    "knee_servo_l",
+    "ankle_servo_l",
+    "pivots",
+    "bearings"
+   ],
+   "color": "blue",
+   "value": "4 servos",
+   "note": "For 2 legs: 2 thighs, 2 shins, left foot, right foot, 2 soles, 4 servos, 4 horns with shims, 6 bearings 624ZZ, 6 M4 × 12 screws with nuts and washers.",
+   "zoom": true
+  },
+  {
+   "name": "Hips",
+   "parts": [
+    "pelvis",
+    "deck",
+    "disc_r",
+    "disc_l",
+    "carrier_r",
+    "carrier_l",
+    "yaw_servo_r",
+    "yaw_servo_l",
+    "hip_servo_r",
+    "hip_servo_l"
+   ],
+   "color": "purple",
+   "value": "4 servos",
+   "note": "1 pelvis, 1 servo deck, 2 turning discs, 2 hip carriers, 4 servos, 4 horns with shims.",
+   "zoom": true
+  },
+  {
+   "name": "Hands",
+   "parts": [
+    "arm_r.palm",
+    "arm_r.pad",
+    "arm_r.bar",
+    "arm_r.mount",
+    "arm_r.thumb",
+    "arm_r.index",
+    "arm_r.middle",
+    "arm_r.ring",
+    "arm_r.little",
+    "arm_r.middles",
+    "arm_r.tips",
+    "arm_l.palm",
+    "arm_l.pad",
+    "arm_l.bar",
+    "arm_l.mount",
+    "arm_l.thumb",
+    "arm_l.index",
+    "arm_l.middle",
+    "arm_l.ring",
+    "arm_l.little",
+    "arm_l.middles",
+    "arm_l.tips"
+   ],
+   "color": "orange",
+   "value": "cords",
+   "note": "For 2 hands: 2 palms, 2 pads, 2 balance bars, 2 thumb mounts, 10 long bones, 8 short bones, 10 fingertips, 20 pins 2 × 10 mm, 2 pins 2 × 44 mm.",
+   "zoom": true
+  },
+  {
+   "name": "Arms",
+   "parts": [
+    "arm_r.upper",
+    "arm_r.fore",
+    "arm_r.elbow_servo",
+    "arm_r.finger_servo",
+    "arm_r.thumb_servo",
+    "arm_r.spools",
+    "arm_l.upper",
+    "arm_l.fore",
+    "arm_l.elbow_servo",
+    "arm_l.finger_servo",
+    "arm_l.thumb_servo",
+    "arm_l.spools",
+    "arm_r.cover",
+    "arm_l.cover"
+   ],
+   "color": "green",
+   "value": "6 servos",
+   "note": "For 2 arms: 2 upper arms, 2 forearms, 4 cord spools, 2 spool covers, 6 servos, 6 horns with shims.",
+   "zoom": true
+  },
+  {
+   "name": "Head",
+   "parts": [
+    "head",
+    "visor",
+    "camera_eye",
+    "sensor_eye",
+    "camera",
+    "sensor",
+    "eye_clips"
+   ],
+   "color": "yellow",
+   "value": "camera",
+   "note": "Head, visor, camera eye, distance eye, eye clip, camera board, distance sensor.",
+   "zoom": true,
+   "hide": [
+    "ipad"
+   ]
+  },
+  {
+   "name": "Chest",
+   "parts": [
+    "front",
+    "back",
+    "dock",
+    "lever",
+    "spring",
+    "button",
+    "cradle",
+    "arm_servo_r",
+    "arm_servo_l",
+    "door",
+    "coil"
+   ],
+   "color": "gray",
+   "value": "2 servos",
+   "note": "Front shell, back shell, battery door, dock plate, release lever, spring, iPad button, cable cradle, 2 servos, 2 horns with shims, iPad cable.",
+   "zoom": true,
+   "hide": [
+    "ipad"
+   ]
+  },
+  {
+   "name": "Power",
+   "parts": [
+    "battery",
+    "main_fuse",
+    "cutoff",
+    "switch",
+    "servo_power",
+    "ipad_power",
+    "fuse",
+    "plus",
+    "minus",
+    "fuse_board",
+    "fuse_holder",
+    "guard",
+    "sheet",
+    "heat_sink",
+    "heat_cutoff"
+   ],
+   "color": "red",
+   "value": "18 fuses",
+   "note": "Battery, 15 A fuse, switch, cut-off, servo converter, 5 V converter, 3 A fuse, guard with heat sink and thermal cut-off, 2 lever connectors, servo fuse board, its holder and plastic sheet.",
+   "zoom": true,
+   "hide": [
+    "back",
+    "door",
+    "coil"
+   ],
+   "look": "back"
+  },
+  {
+   "name": "Electronics",
+   "parts": [
+    "controller",
+    "driver",
+    "socket"
+   ],
+   "color": "#1f9e97",
+   "value": "3 boards",
+   "note": "ESP32-S3 board, 16-channel servo driver, USB-C socket board.",
+   "zoom": true,
+   "hide": [
+    "back",
+    "door",
+    "coil",
+    "fuse_board",
+    "fuse_holder",
+    "sheet"
+   ],
+   "look": "back"
+  }
+ ]
+}

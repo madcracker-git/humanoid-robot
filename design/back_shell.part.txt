@@ -1,0 +1,66 @@
+partdown 3
+part "Back shell" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.2 mm in 1.6..3 mm "Wall thickness"
+  param switch_w = 28.2 mm in 12..30 mm "Switch opening, width"
+  param switch_h = 22.2 mm in 10..31 mm "Switch opening, height"
+  let bottom = 212 mm
+  let top = 430 mm
+  let seam = 14 mm
+  let shoulder = 385 mm
+
+  // The back of the body
+  sketch plan on xy(bottom) { outline = rect(172 mm, 92 mm, center: [0, -4 mm], corner: 24 mm) - rect(172 mm - 2 * wall, 92 mm - 2 * wall, center: [0, -4 mm], corner: 24 mm - wall) - rect(200 mm, 80 mm, center: [0, -40 mm - seam]) }
+  body = extrude(plan, top - bottom)
+  // Thick pads that carry the shoulder servos
+  sketch pad_plan on yz(71.7 mm) { pad = rect(29 mm, 61 mm, center: [0.5 mm, 374.5 mm], corner: 2 mm) }
+  right_pad = extrude(pad_plan, 13 mm)
+  // Tongues that reach into the front shell, for the seam screws
+  sketch tongue_plan on yz(76.8 mm) { tongue = rect(25 mm, 14 mm, center: [-14.5 mm, 300 mm]) }
+  right_tongue = extrude(tongue_plan, 6.6 mm)
+  sketch root_plan on yz(76.8 mm) { root = rect(11 mm, 14 mm, center: [-7.5 mm, 300 mm]) }
+  right_root = extrude(root_plan, 8.2 mm)
+  // Two posts that the iPad cable's spare length is wound on
+  sketch post_plan on xz(-40.5 mm) { posts = circle(d: 22 mm, center: [-42 mm, 290 mm]) + circle(d: 22 mm, center: [42 mm, 290 mm]) - circle(d: 18.4 mm, center: [-42 mm, 290 mm]) - circle(d: 18.4 mm, center: [42 mm, 290 mm]) }
+  cable_posts = extrude(post_plan, 24 mm)
+  // The openings that the servo's case, horn and screws need
+  sketch case_plan on yz(79.9 mm) { case = rect(20.3 mm, 41.2 mm, center: [0, shoulder - 10.15 mm], corner: 1 mm) }
+  right_case = cut(case_plan, depth: 9 mm)
+  sketch horn_plan on yz(90 mm) { horn = circle(d: 23 mm, center: [0, shoulder]) }
+  right_horn = cut(horn_plan, depth: 19 mm)
+  sketch servo_pilots on yz(82 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-5 mm, shoulder - 34.9 mm], [5 mm, shoulder - 34.9 mm], [-5 mm, shoulder + 14.6 mm], [5 mm, shoulder + 14.6 mm]]) }
+  right_pilots = cut(servo_pilots, depth: 11 mm)
+  // The way out for the arm's four cables
+  sketch arm_cable_plan on yz(90 mm) { way = slot(from: [2 mm, 326 mm], to: [2 mm, 332 mm], width: 13 mm) }
+  right_cables = cut(arm_cable_plan, depth: 10 mm)
+  // The same on the left side
+  left_added = mirror(right_pad + right_tongue + right_root, across: yz)
+  left_openings = mirror(right_case + right_horn + right_pilots + right_cables, across: yz)
+  // Pilot holes in the two tongues
+  sketch side_pilots on yz { pilots = circle(d: 2.7 mm, center: [-21 mm, 300 mm]) }
+  seam_screws = cut(side_pilots)
+  // Screw holes at the back for the pelvis and the head
+  sketch back_plan on xz(-30 mm) { screws = repeat(circle(d: 3.4 mm), at: [[-43 mm, 219 mm], [43 mm, 219 mm], [-46 mm, 422 mm], [46 mm, 422 mm]]) }
+  back_screws = cut(back_plan, depth: 15 mm)
+  // Slots that let warm air out
+  sketch vent_plan on xz(-30 mm) { vents = repeat(slot(from: [-24 mm, 0], to: [24 mm, 0], width: 5 mm), at: row(from: [0, 350 mm], to: [0, 390 mm], count: 5)) }
+  vents = cut(vent_plan, depth: 15 mm)
+  // The opening for the main switch, a 28 x 22 mm rocker for heavy direct current
+  sketch switch_plan on xz(-30 mm) { switch = rect(switch_w, switch_h, center: [0, 325 mm]) }
+  switch_hole = cut(switch_plan, depth: 15 mm)
+
+  // The opening that the battery slides out through, for charging
+  sketch battery_plan on xz(-30 mm) { gap = rect(76.4 mm, 45 mm, center: [0, bottom], corner: 3 mm) }
+  battery_gap = cut(battery_plan, depth: 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_servo = place(origin: [42.5 mm, 0, shoulder], z: [1, 0, 0], x: [0, 0, 1])
+  frame left_servo = place(origin: [-42.5 mm, 0, shoulder], z: [-1, 0, 0], x: [0, 0, 1])
+  frame coil_seat = place(origin: [0, 39 mm, 290 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame switch_seat = place(origin: [0, 42 mm, 325 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 42 mm, 320 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

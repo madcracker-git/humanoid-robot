@@ -1,0 +1,21 @@
+partdown 3
+part "Over-voltage guard" {
+  bought
+  designation "Perfboard, cut to 38 x 28 mm"
+  color "#2f6b45"
+  mass 9 g
+  // rough: the self-built board that shorts the 5 V line if it rises to about 5.8 V, so that the branch fuse blows
+  sketch plan on xy { board = rect(38 mm, 28 mm, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  // The thyristor BT151, standing up, on the side where the dock behind it is closed
+  sketch thyristor_plan on board.top { body = rect(10.4 mm, 4.6 mm, center: [-8 mm, 4.5 mm]) }
+  thyristor = extrude(thyristor_plan, 19 mm)
+  color thyristor.sides "#26282b"
+  // The two small parts, TL431 and BC557, kept away from the heat
+  sketch small_plan on board.top { small = rect(3.6 mm, 4.6 mm, center: [9 mm, -7 mm]) + rect(3.6 mm, 4.6 mm, center: [15 mm, -7 mm]) }
+  small_parts = extrude(small_plan, 8 mm)
+  color small_parts.sides "#26282b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sink_seat = place(origin: [-8 mm, 2.1 mm, 6.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame heat_seat = place(origin: [-8 mm, 9.2 mm, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

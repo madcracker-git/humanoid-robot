@@ -1,0 +1,53 @@
+{
+ "title": "Test foot",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "foot_r",
+ "inputs": [
+  "2 * 3.35 kg * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d110w74l2166136261;axis=z;parts=067zc,6,1 0jiks,1,0 0w2j4,1,0 15u2s,1,0 1y3aj,16,1 26gw2,1,0 49k5b,1,0 4h9r5,16,1 4ub1z,1,1 5514t,2,0 5fbkk,1,0 5spd7,1,0 5y8pi,2,0 6cqvg,1,0 8778c,2,0 89b9n,16,1 8p2g3,1,0 91g3f,1,0 9ucq2,1,0 au8zg,1,0 az4ne,1,0 bayms,2,0 bnyp0,1,0 cf5d1,10,0 d1q44,2,0 d7syj,1,0 et57y,2,0 ggr0z,1,0 gy0fy,1,0 gyx3f,1,0 ia7ze,1,0 iygeb,2,0 kgsqk,1,0 ksg22,1,0 lslme,1,0 mpvj2,2,0 npji3,2,0 pl2ht,2,0 qb1be,1,0 qhine,1,0 rj65a,1,1 rrmd8,1,0 ry7qf,6,1 scdgk,1,0 sdah3,8,0 sh0gz,1,0 stak5,1,0 svprk,2,0 t5v44,1,0 talwn,22,0 tcm8w,1,0 tp2r7,1,0 u63yu,2,0 up5lo,1,1 w3ryk,1,0 w87hz,10,0 y7wq4,2,1 yk7b0,1,0 zk1h7,4,0 zvhc7,1,0;067zc:contact=-24,104,31,36 -80,80,-6.5,6.5 3,54,26.5,39.5;1y3aj:contact=-24,104,81.5,86 -80,80,-11.9,11.9 3,54,21.1,44.9;4h9r5:contact=-24,104,42,84.8 -80,80,-17.4,13.2 3,54,14.5,54;4ub1z:contact=-24,104,-24,28.5 -80,80,-78.5,78.5 3,54,3,3;89b9n:contact=-24,104,86,87.5 -80,80,-11.9,11.9 3,54,21.1,44.9;rj65a:contact=-24,104,-24,30 -80,80,-80,80 3,54,3,53.9;ry7qf:contact=-24,104,27.8,42 -80,80,-4.7,4.7 3,54,28.7,37.3;up5lo:contact=-24,104,-22.5,102.5 -80,80,-78.5,78.5 3,54,3,3;y7wq4:contact=-24,104,36,68.6 -80,80,-33.9,18.1 3,54,11.4,54;067zc:material=304 stainless;89b9n:material=PETG;2 * 3.35 kg * gravity @  @ ((2*3350*9806.65)/1000000)=65.70455;rj65a:layout=21400,0,-37,0,28.5,128,160,51;up5lo:layout=19600,0,40,0,1.5,128,160,51;4ub1z:layout=20600,0,-37,0,1.5,128,160,51;#=3xc58t",
+  "touches": "0=1;0:067zc=1;1=0;2=1;2:rj65a=1;2:up5lo=1;2:4ub1z=1",
+  "strength": "formed=",
+  "answer": "source=d110w74l2166136261;axis=z;solid=3304886899;strength=1843598635;up=[0,0,1];asked=3258887927;seconds=8",
+  "edges": "wphj1r=x -8~-8 -24~104 near min:-24 min0:28,y 0~0 -80~80 middle min1:3 max2:-3,z 3~3 3~3 near min:3 min:3|plate flat [-1,0,0] from [28,12,3] to [28,19.6,8] 0t7z-gi11-100-m0gh-1x0w-@kgei|plate convex [0,0,1] from [-24,3,3] to [-15,12,8] 0t7z-lw2n-87-se9d-1dfi-@644e|plate convex [0,0,1] from [-24,-12,3] to [-15,-3,8] 0t7z-s99o-87-9ays-7r6j-@mg6r"
+ },
+ "partBox": [
+  [-24,-80,3],
+  [104,80,54]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "clamps": [
+  {
+   "name": "Ball bearing",
+   "faces": [
+    "bearing_seat hole [-1,0,0] from [31,-6.6,26.4] to [35,6.6,39.6] 0t7z-lpm3-95-@djvp"
+   ]
+  },
+  {
+   "name": "Servo horn",
+   "faces": [
+    "horn_holes hole [-1,0,0] from [87.5,3.25,36.25] to [94,6.65,39.65] 0t7z-kr0e-314-zxzb-ons9-@sl30",
+    "horn_holes hole [-1,0,0] from [87.5,3.25,26.35] to [94,6.65,29.75] 0t7z-bkrc-314-81x4-wqo6-@1ush",
+    "horn_holes hole [-1,0,0] from [87.5,-6.65,36.25] to [94,-3.25,39.65] 0t7z-c520-314-81x4-wqo6-@tzar",
+    "horn_holes hole [-1,0,0] from [87.5,-6.65,26.35] to [94,-3.25,29.75] 0t7z-lbb2-314-zxzb-ons9-@bh4i"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Robot on tab",
+   "faces": [
+    "plate flat [0,0,-1] from [-24,-80,3] to [104,80,3] 0t7z-lpm3-53-@cva5"
+   ],
+   "spot": ["-8 mm",0,"3 mm"],
+   "force": [0,0,"65.7 N"],
+   "supports": false
+  }
+ ]
+}

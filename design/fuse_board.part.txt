@@ -1,0 +1,26 @@
+partdown 3
+part "Servo fuse board" {
+  bought
+  designation "Double-sided perfboard, 120 x 80 mm (8 x 12 cm)"
+  color "#2f6b45"
+  mass 95 g
+  // Each servo has its own 3 A fuse and its own pair of pins. Upper row: channels 0 to 7. Lower row: 8 to 15.
+  sketch plan on xy { board = rect(120 mm, 80 mm, corner: 1 mm) - repeat(circle(d: 3.2 mm), at: [[-56 mm, -36 mm], [56 mm, -36 mm], [-56 mm, 36 mm], [56 mm, 36 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  // rough: BLX-A holders with caps, for 5 x 20 mm glass fuses, 28 x 9.7 x 18.2 mm
+  sketch upper_plan on board.top { holders = repeat(rect(9.7 mm, 28 mm, corner: 1 mm), at: [[-44.45 mm, 20.5 mm], [-31.75 mm, 20.5 mm], [-19.05 mm, 20.5 mm], [-6.35 mm, 20.5 mm], [6.35 mm, 20.5 mm], [19.05 mm, 20.5 mm], [31.75 mm, 20.5 mm], [44.45 mm, 20.5 mm]]) }
+  upper_fuses = extrude(upper_plan, 18.2 mm)
+  sketch lower_plan on board.top { holders = repeat(rect(9.7 mm, 28 mm, corner: 1 mm), at: [[-44.45 mm, -20.5 mm], [-31.75 mm, -20.5 mm], [-19.05 mm, -20.5 mm], [-6.35 mm, -20.5 mm], [6.35 mm, -20.5 mm], [19.05 mm, -20.5 mm], [31.75 mm, -20.5 mm], [44.45 mm, -20.5 mm]]) }
+  lower_fuses = extrude(lower_plan, 18.2 mm)
+  color upper_fuses.top "#2b2d30"
+  color lower_fuses.top "#2b2d30"
+  // The pins for the servos' red and brown wires
+  sketch pin_plan on board.top { pins = repeat(rect(5 mm, 2.6 mm), at: [[-44.45 mm, 3.4 mm], [-31.75 mm, 3.4 mm], [-19.05 mm, 3.4 mm], [-6.35 mm, 3.4 mm], [6.35 mm, 3.4 mm], [19.05 mm, 3.4 mm], [31.75 mm, 3.4 mm], [44.45 mm, 3.4 mm]]) + repeat(rect(5 mm, 2.6 mm), at: [[-44.45 mm, -3.4 mm], [-31.75 mm, -3.4 mm], [-19.05 mm, -3.4 mm], [-6.35 mm, -3.4 mm], [6.35 mm, -3.4 mm], [19.05 mm, -3.4 mm], [31.75 mm, -3.4 mm], [44.45 mm, -3.4 mm]]) }
+  pins = extrude(pin_plan, 8.5 mm)
+  color pins.top "#d9b13b"
+  // A resettable fuse for every servo: 1.1 A for channels 0 to 11, 0.75 A for the hands, 12 to 15
+  sketch ptc_plan on board.top { ptc = repeat(rect(10.4 mm, 3 mm, corner: 1 mm), at: [[-44.45 mm, 36.8 mm], [-31.75 mm, 36.8 mm], [-19.05 mm, 36.8 mm], [-6.35 mm, 36.8 mm], [6.35 mm, 36.8 mm], [19.05 mm, 36.8 mm], [31.75 mm, 36.8 mm], [44.45 mm, 36.8 mm], [-44.45 mm, -36.8 mm], [-31.75 mm, -36.8 mm], [-19.05 mm, -36.8 mm], [-6.35 mm, -36.8 mm], [6.35 mm, -36.8 mm], [19.05 mm, -36.8 mm], [31.75 mm, -36.8 mm], [44.45 mm, -36.8 mm]]) }
+  resettable = extrude(ptc_plan, 13 mm)
+  color resettable.top "#e0a92e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

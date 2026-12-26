@@ -1,0 +1,11 @@
+partdown 3
+part "624 ball bearing" {
+  bought
+  designation "624ZZ ball bearing, 4 x 13 x 5 mm"
+  material "304 stainless"
+  color "#d5d7da"
+  // The bearing, drawn as a plain ring
+  sketch ring_plan on xy { ring = circle(d: 13 mm) - circle(d: 4 mm) }
+  ring = extrude(ring_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

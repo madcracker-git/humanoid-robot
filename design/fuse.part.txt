@@ -1,0 +1,12 @@
+partdown 3
+part "Fuse holder" {
+  bought
+  designation "Blade fuse holder with a {amps} A fuse"
+  param amps: count = 15 in 3..30 "Fuse size in amps"
+  color "#2f3136"
+  mass 10 g
+  // rough: drawn as a plain block of its usual size
+  sketch plan on xy { outline = rect(45 mm, 16 mm, corner: 1.5 mm) }
+  block = extrude(plan, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

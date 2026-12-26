@@ -1,0 +1,19 @@
+partdown 3
+part "Right sole" {
+  // Rubber-like filament, so that the foot grips and lands softly
+  material "TPU" (density: 1210 kg/m3)
+  color "#1f9e97"
+  made by print(walls: 3, infill: 30)
+  or made by cut, material "Rubber" (density: 1200 kg/m3)
+
+  // The sole follows the foot, 1.5 mm in from its edge
+  sketch plan on xy {
+    main = polygon([[48 mm, -80 mm], [104 mm, -80 mm], [104 mm, 80 mm], [48 mm, 80 mm], [48 mm, 38 mm], [28 mm, 22 mm], [28 mm, -22 mm], [48 mm, -38 mm]], corner: [22 mm, 28 mm, 28 mm, 22 mm, 8 mm, 5 mm, 5 mm, 8 mm])
+    tab = rect(64 mm, 24 mm, center: [8 mm, 0], corner: 9 mm)
+    outline = main + tab
+    inset = offset(outline, -1.5 mm)
+  }
+  sole = extrude(plan, 3 mm)
+  frame foot_seat = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(sole.bottom, at: [0, 0])
+}

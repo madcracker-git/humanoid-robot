@@ -1,0 +1,17 @@
+partdown 3
+part "Palm pad" {
+  material "TPU 95A"
+  color "#1f9e97"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "TPU"
+  // A soft cover over the cords, which also gives the palm grip
+  sketch plan on yz(99 mm) { pad = rect(43 mm, 41 mm, center: [0, 222.5 mm], corner: 4 mm) }
+  pad = extrude(plan, 3.4 mm, down: true)
+  soft_edge = chamfer(edges(pad.end, pad.sides), 1 mm)
+  sketch screw_plan on yz { screws = circle(d: 3.4 mm, center: [-18.2 mm, 216.5 mm]) + circle(d: 3.4 mm, center: [18.2 mm, 216.5 mm]) }
+  screws = cut(screw_plan)
+  sketch head_plan on yz(97.8 mm) { heads = circle(d: 6.2 mm, center: [-18.2 mm, 216.5 mm]) + circle(d: 6.2 mm, center: [18.2 mm, 216.5 mm]) }
+  heads = cut(head_plan, depth: 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [99 mm, 0, 222.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

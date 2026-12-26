@@ -1,0 +1,17 @@
+partdown 3
+part "Eye clip" {
+  material "PLA"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // It presses the board onto its ledges, with 1 mm of soft foam tape between.
+  sketch plan on xy { bar = slot(from: [-11.7 mm, 0], to: [11.7 mm, 0], width: 6.2 mm) }
+  bar = extrude(plan, 3 mm)
+  soft = fillet(edges(bar.top, bar.sides), 1 mm)
+  screws = hole(bar.top, at: [[-11.7 mm, 0], [11.7 mm, 0]], d: 3.4 mm)
+  // Two slots for a small cable tie that holds the wires, so they can't pull on the solder
+  sketch tie_plan on bar.top { ties = rect(1.8 mm, 3.4 mm, center: [-4 mm, 0]) + rect(1.8 mm, 3.4 mm, center: [4 mm, 0]) }
+  ties = cut(tie_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

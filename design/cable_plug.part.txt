@@ -1,0 +1,15 @@
+partdown 3
+part "L-angle Lightning plug" {
+  bought
+  designation "Mcdodo CA-3350 L-angle cable, USB-C to Lightning, 1.2 m"
+  color "#5b5e6b"
+  mass 6 g
+  // rough: read from a product picture, where the plug's own 6.7 mm width gives the scale. Measure the real one before printing the cradle.
+  // The long grip, which lies along the iPad's lower edge
+  sketch grip_plan on xz { grip = rect(38 mm, 12 mm, center: [0, -6 mm], corner: 3 mm) }
+  grip = extrude(grip_plan, 7 mm, both: true)
+  // The start of the cable, which leaves to the side
+  sketch tail_plan on yz(19 mm) { tail = circle(d: 5 mm, center: [0, -6 mm]) }
+  tail = extrude(tail_plan, 9 mm)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Hip turning disc" {
+  material "PETG"
+  color "#1f9e97"
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+
+  param d = 44 mm in 40..46 mm "Diameter"
+  // why: this disc hangs the lifted leg from the pelvis floor, so the servo's shaft only turns it
+  sketch disc_plan on xy {
+    disc = circle(d: d)
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg))
+    middle = circle(d: 7 mm)
+    outline = disc - screws - middle
+  }
+  disc = extrude(disc_plan, 5 mm)
+  soft_rim = chamfer(edges(disc.top, disc.side(outline.disc)), 1 mm)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_seat = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Metal servo horn" {
+  bought
+  designation "25T aluminium round servo horn, 20 mm, four M3 holes on a 14 mm circle"
+  material "6061-T6"
+  color "#c9ccd1"
+
+  // The disc that the printed links are screwed to. The origin is on its outer face.
+  sketch disc_plan on xy { disc = circle(d: 20 mm) }
+  disc = extrude(disc_plan, 2 mm, down: true)
+  // The hub that grips the servo's spline
+  sketch hub_plan on xy(-2 mm) { hub = circle(d: 9 mm) - circle(d: 5.9 mm) }
+  hub = extrude(hub_plan, 2.5 mm, down: true)
+  // The splined socket for the servo's shaft
+  sketch socket_plan on xy(-1.1 mm) { socket = circle(d: 5.95 mm) }
+  socket = cut(socket_plan, depth: 5 mm)
+  // Threaded holes for the link's screws, set on the diagonals
+  link_screws = hole(disc.top, at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg), thread: "M3")
+  // The middle screw into the servo's shaft
+  middle = hole(disc.top, at: [0, 0], d: 3.2 mm)
+
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Thermal cut-off" {
+  bought
+  designation "One-shot thermal cut-off, 110 C, 10 A, axial leads, such as Cantherm SDJ1 DF110S"
+  color "#d8b26a"
+  mass 1 g
+  // rough: drawn with its heat-proof sleeve
+  sketch plan on xy { body = circle(d: 4.4 mm) }
+  body = extrude(plan, 12 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

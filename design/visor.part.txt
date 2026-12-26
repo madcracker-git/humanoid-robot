@@ -1,0 +1,26 @@
+partdown 3
+part "Visor" {
+  material "PLA"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Two screws hold it, and it holds both eyes. To change an eye, take it off.
+  param gap = 0.25 mm in 0.1..0.5 mm "Gap around each eye"
+  let eye_x = 22.3 mm
+
+  // The goggle-shaped front
+  sketch plan on xy { outline = rect(92 mm, 40 mm, corner: 12 mm) }
+  plate = extrude(plan, 4.4 mm)
+  soft_front = fillet(edges(plate.top, plate.sides), 2 mm)
+  // Pockets in the back for the eyes' flanges, a little shallow so that they are pinched
+  sketch pocket_plan on xy(1.9 mm) { pockets = rect(30 mm + 2 * gap, 34 mm + 2 * gap, center: [-eye_x, 0], corner: 3 mm) + rect(30 mm + 2 * gap, 34 mm + 2 * gap, center: [eye_x, 0], corner: 3 mm) }
+  pockets = cut(pocket_plan, depth: 4 mm)
+  // The round openings that the eyes look through
+  sketch hole_plan on xy(5 mm) { eyes = circle(d: 26 mm + 2 * gap, center: [-eye_x, 0]) + circle(d: 26 mm + 2 * gap, center: [eye_x, 0]) }
+  eye_holes = cut(hole_plan)
+  // Two M3 x 10 screws at the temples
+  screws = hole(plate.top, at: [[-41.5 mm, 0], [41.5 mm, 0]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 1.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

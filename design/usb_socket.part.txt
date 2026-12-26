@@ -1,0 +1,11 @@
+partdown 3
+part "USB-C socket" {
+  bought
+  designation "USB-C socket board with 6 pins: VBUS, GND, CC1, CC2, D+, D-"
+  color "#3b4a8f"
+  mass 2 g
+  // rough: drawn as a plain block of the size that the shop gives
+  sketch plan on xy { outline = rect(21 mm, 16 mm, corner: 1.5 mm) }
+  block = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

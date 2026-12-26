@@ -1,0 +1,28 @@
+partdown 3
+part "MG996R servo" {
+  bought
+  designation "MG996R servo, 180 degrees"
+  color "#2b2d30"
+  mass 55 g
+  let torque_limit = 11 kgf-cm
+  let speed_limit = 350 deg/s
+
+  // rough: the case follows the usual MG996R drawing. Copies differ by a few tenths, and so does where the cable leaves.
+  // The case, with the output shaft on the origin's z axis
+  sketch case_plan on xy { outline = rect(40.7 mm, 19.8 mm, center: [-10.15 mm, 0], corner: 1.5 mm) }
+  case = extrude(case_plan, 37 mm)
+  // The two ears that take the mounting screws
+  sketch ear_plan on xy(26.6 mm) { outline = rect(54 mm, 19.8 mm, center: [-10.15 mm, 0], corner: 1 mm) }
+  ears = extrude(ear_plan, 2.6 mm)
+  // The round boss under the output shaft
+  sketch boss_plan on case.top { boss = circle(d: 13 mm) }
+  boss = extrude(boss_plan, 2 mm)
+  // The splined output shaft
+  sketch shaft_plan on boss.top { shaft = circle(d: 5.9 mm) }
+  shaft = extrude(shaft_plan, 3.8 mm)
+  // Four screw holes in the ears
+  ear_holes = hole(ears.top, at: [[-34.9 mm, -5 mm], [-34.9 mm, 5 mm], [14.6 mm, -5 mm], [14.6 mm, 5 mm]], d: 4.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spline = place(origin: [0, 0, 44 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

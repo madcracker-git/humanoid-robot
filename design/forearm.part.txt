@@ -1,0 +1,51 @@
+partdown 3
+part "Forearm" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  let elbow = 330 mm
+  let shaft = 262 mm
+  let ears = 114.4 mm
+  let floor = 141 mm
+  // The outer plate, from the elbow to the wrist
+  sketch plate_plan on yz(floor) { plate = slot(from: [0, elbow], to: [0, 285 mm], width: 34 mm, end_width: 50 mm) + rect(53 mm, 58 mm, center: [0, 272 mm], corner: 4 mm) + rect(44.8 mm, 30 mm, center: [0, 237 mm], corner: 3 mm) }
+  plate = extrude(plate_plan, 5 mm)
+  // The box round the two servos that close the hand
+  sketch box_plan on yz(floor) { box = rect(53 mm, 58 mm, center: [0, 272 mm], corner: 4 mm) - rect(47.3 mm, 41.2 mm, center: [0, shaft + 10.15 mm]) }
+  box = extrude(box_plan, floor - ears, down: true)
+  // The wrist, which the palm is screwed to
+  sketch wrist_plan on yz(floor) { wrist = rect(44.8 mm, 24 mm, center: [0, 234 mm], corner: 3 mm) }
+  wrist = extrude(wrist_plan, floor - ears, down: true)
+  soft_outside = fillet(edges(plate.right, plate.sides), 2 mm)
+  // Two lugs for the spool cover's screws
+  sketch lug_plan on yz(floor) { lugs = rect(7 mm, 9 mm, center: [-16 mm, 303.5 mm], corner: 1 mm) + rect(7 mm, 9 mm, center: [16 mm, 303.5 mm], corner: 1 mm) }
+  lugs = extrude(lug_plan, floor - ears, down: true)
+  sketch cover_plan on yz(ears + 11 mm) { pilots = circle(d: 2.7 mm, center: [-16 mm, 304.8 mm]) + circle(d: 2.7 mm, center: [16 mm, 304.8 mm]) + circle(d: 2.7 mm, center: [0, 249.5 mm]) }
+  cover_pilots = cut(cover_plan, depth: 13 mm)
+  // Pilot holes for the servos and the palm
+  sketch servo_plan on yz(ears + 11 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-18.5 mm, shaft - 14.6 mm], [-18.5 mm, shaft + 34.9 mm], [-8.5 mm, shaft - 14.6 mm], [-8.5 mm, shaft + 34.9 mm], [8.5 mm, shaft - 14.6 mm], [8.5 mm, shaft + 34.9 mm], [18.5 mm, shaft - 14.6 mm], [18.5 mm, shaft + 34.9 mm]]) }
+  servo_pilots = cut(servo_plan, depth: 13 mm)
+  sketch palm_plan on yz(ears + 13 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-18.2 mm, 226 mm], [18.2 mm, 226 mm], [-18.2 mm, 238.5 mm], [18.2 mm, 238.5 mm]]) }
+  palm_pilots = cut(palm_plan, depth: 15 mm)
+  // Ways for the servo cables, up to the elbow
+  sketch cable_plan on yz(floor) { way = rect(8 mm, 20 mm, center: [0, 300 mm]) + rect(40 mm, 4 mm, center: [0, 250.2 mm]) }
+  cable_way = cut(cable_plan, depth: 12 mm)
+  sketch cable_top on yz(floor) { way = rect(8 mm, 20 mm, center: [0, 300 mm]) }
+  cable_opening = cut(cable_top, depth: 40 mm)
+  // Holes for the elbow's horn, with sunk heads
+  sketch horn_plan on yz(floor + 5 mm) {
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, elbow], d: 14 mm, count: 4, start: 45 deg))
+    middle = circle(d: 7 mm, center: [0, elbow])
+  }
+  horn_screws = cut(horn_plan, depth: 6 mm)
+  sketch sunk_plan on yz(floor + 5 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, elbow], d: 14 mm, count: 4, start: 45 deg)) }
+  sunk_heads = cut(sunk_plan, depth: 2 mm)
+
+  frame elbow_axis = place(origin: [115 mm, 0, elbow], z: [1, 0, 0], x: [0, 1, 0])
+  frame finger_servo = place(origin: [floor, 13.5 mm, shaft], z: [-1, 0, 0], x: [0, 0, -1])
+  frame thumb_servo = place(origin: [floor, -13.5 mm, shaft], z: [-1, 0, 0], x: [0, 0, -1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [floor + 5 mm, 0, 272 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

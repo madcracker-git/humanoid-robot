@@ -1,0 +1,37 @@
+partdown 3
+part "Upper arm" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  let shoulder = 385 mm
+  let elbow = 330 mm
+  let inner = 88 mm
+  let floor = 97.5 mm
+  let ears = 124.1 mm
+  // The plate on the shoulder's horn
+  sketch plate_plan on yz(inner) { plate = slot(from: [0, shoulder], to: [0, 325 mm], width: 32 mm) }
+  plate = extrude(plate_plan, floor - inner)
+  // The box round the elbow servo
+  sketch box_plan on yz(floor) { box = rect(27 mm, 60 mm, center: [0, elbow + 10.15 mm], corner: 3 mm) - rect(20.3 mm, 41.2 mm, center: [0, elbow + 10.15 mm]) }
+  box = extrude(box_plan, ears - floor)
+  sketch servo_plan on yz(ears) { pilots = repeat(circle(d: 2.7 mm), at: [[-5 mm, elbow - 14.6 mm], [5 mm, elbow - 14.6 mm], [-5 mm, elbow + 34.9 mm], [5 mm, elbow + 34.9 mm]]) }
+  servo_pilots = cut(servo_plan, depth: 11 mm)
+  // Ways out for the servo's cable, at both ends
+  sketch cable_plan on xz { ways = rect(10 mm, 90 mm, center: [105 mm, elbow + 10 mm]) }
+  cable_ways = cut(cable_plan, depth: 9 mm, both: true)
+  // Holes for the shoulder's horn, with sunk heads
+  sketch horn_plan on yz(floor) {
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, shoulder], d: 14 mm, count: 4, start: 45 deg))
+    middle = circle(d: 7 mm, center: [0, shoulder])
+  }
+  horn_screws = cut(horn_plan, depth: 11 mm)
+  sketch sunk_plan on yz(floor) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, shoulder], d: 14 mm, count: 4, start: 45 deg)) }
+  sunk_heads = cut(sunk_plan, depth: 6.5 mm)
+
+  frame horn_seat = place(origin: [inner, 0, shoulder], z: [1, 0, 0], x: [0, 1, 0])
+  frame elbow_axis = place(origin: [117 mm, 0, elbow], z: [1, 0, 0], x: [0, 1, 0])
+  frame elbow_servo = place(origin: [floor, 0, elbow], z: [1, 0, 0], x: [0, 0, -1])
+  frame print_bed = place(origin: [inner, 0, 350 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,42 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T02:25:25Z"
+ },
+ "title": "iPad mini robot",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Watch it take slow steps"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, wire and assemble it"
+  },
+  {
+   "title": "Simulate walking",
+   "about": "Estimate its balance in each step"
+  },
+  {
+   "title": "Simulate gripping",
+   "about": "What can the hands hold?"
+  },
+  {
+   "title": "Show wiring",
+   "about": "See which wire goes where"
+  }
+ ],
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "done",
+  "at": "2026-12-26T04:23:38.085Z"
+ }
+}

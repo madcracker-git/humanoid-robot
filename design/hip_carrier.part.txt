@@ -1,0 +1,61 @@
+partdown 3
+part "Hip carrier" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param play = 0.25 mm in 0.1..0.5 mm "Gap round the servo"
+  let hip = 165 mm
+  let top = 180 mm
+  let inner = 36 mm
+  let floor_x = 42 mm
+  let ear_x = 68.6 mm
+  let turn_x = 60 mm
+
+  // The box round the hip servo
+  sketch side_view on yz(inner) { outline = rect(58.5 mm, 29.5 mm, center: [10.25 mm, hip + 0.25 mm], corner: [8 mm, 8 mm, 3 mm, 3 mm]) }
+  body = extrude(side_view, ear_x - inner)
+  // The wide shoulder that the pelvis stands on
+  sketch shoulder_plan on xy(top) { disc = circle(d: 48 mm, center: [turn_x, 0]) }
+  shoulder = extrude(shoulder_plan, 4 mm, down: true)
+  // The round neck that turns in the pelvis floor
+  sketch neck_plan on xy(top) { neck = circle(d: 34 mm, center: [turn_x, 0]) }
+  neck = extrude(neck_plan, 6.6 mm)
+  // A shallow groove, so that only the bearing's inner ring touches
+  sketch groove_plan on yz(inner + 0.4 mm) { groove = circle(d: 15 mm, center: [0, hip]) - circle(d: 6.6 mm, center: [0, hip]) }
+  groove = cut(groove_plan, depth: 3 mm)
+  // The pocket that the hip servo drops into from the outer side
+  sketch pocket_plan on yz(ear_x) { pocket = rect(40.7 mm + 2 * play, 19.8 mm + 2 * play, center: [10.15 mm, hip], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: ear_x - floor_x)
+  // Pilot holes for the servo screws
+  sketch pilot_plan on yz(ear_x) { pilots = repeat(circle(d: 2.7 mm), at: [[34.9 mm, hip - 5 mm], [34.9 mm, hip + 5 mm], [-14.6 mm, hip - 5 mm], [-14.6 mm, hip + 5 mm]]) }
+  servo_screws = cut(pilot_plan, depth: 11 mm)
+  // The pivot screw's hole and the pocket for its nut
+  sketch pivot_plan on yz(floor_x) { shank = circle(d: 4.3 mm, center: [0, hip]) }
+  pivot = cut(pivot_plan, depth: 10 mm)
+  sketch nut_plan on yz(floor_x) { nut = move(ngon(6, across: 7.3 mm), by: [0, hip]) }
+  nut = cut(nut_plan, depth: 3.4 mm)
+  // Four screws go up from the servo pocket into the turning servo's horn
+  sketch turn_plan on xy(top + 6.6 mm) {
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [turn_x, 0], d: 14 mm, count: 4, start: 45 deg))
+    middle = circle(d: 7 mm, center: [turn_x, 0])
+  }
+  turn_screws = cut(turn_plan, depth: 14 mm)
+  sketch head_plan on xy(hip + 14.6 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [turn_x, 0], d: 14 mm, count: 4, start: 45 deg)) }
+  turn_heads = cut(head_plan, depth: 6 mm)
+  // why: this opening lets a screwdriver reach those four screws before the hip servo goes in
+  sketch access_plan on xy(hip - 5 mm) { access = circle(d: 21 mm, center: [58 mm, 0]) }
+  access = cut(access_plan, depth: 20 mm)
+  // Ways out at the front and the back, since the servo's cable can leave at either end
+  sketch cable_plan on yz(floor_x + 9 mm) { back_gap = rect(20 mm, 9 mm, center: [34 mm, hip]) + rect(12 mm, 9 mm, center: [-15 mm, hip]) }
+  cable_gap = cut(cable_plan, depth: 9 mm)
+
+  frame turn = place(origin: [turn_x, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_axis = place(origin: [60 mm, 0, hip], z: [1, 0, 0], x: [0, 1, 0])
+  frame hip_axis_left = place(origin: [60 mm, 0, hip], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hip_servo = place(origin: [floor_x, 0, hip], z: [1, 0, 0], x: [0, -1, 0])
+  frame disc_seat = place(origin: [turn_x, 0, top + 6.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_pivot = place(origin: [30 mm, 0, hip], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [inner, 10 mm, hip], z: [-1, 0, 0], x: [0, 1, 0])
+}

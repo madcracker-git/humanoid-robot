@@ -1,0 +1,27 @@
+partdown 3
+part "Fuse board holder" {
+  material "PETG"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // An open frame that holds the fuse board across the back of the dock. Seen from behind, x points to the right.
+  sketch plan on xy {
+    band = rect(150 mm, 42 mm, center: [0, -10.5 mm], corner: 5 mm)
+    seat = rect(120 mm, 80 mm, corner: 3 mm)
+    opening = rect(100 mm, 62 mm, corner: 6 mm)
+    outline = band + seat - opening
+  }
+  frame_plate = extrude(plan, 3 mm)
+  // Four bosses that keep the board's soldered side 4 mm clear
+  sketch boss_plan on frame_plate.top { bosses = repeat(circle(d: 7 mm), at: [[-56 mm, -36 mm], [56 mm, -36 mm], [-56 mm, 36 mm], [56 mm, 36 mm]]) }
+  bosses = extrude(boss_plan, 4 mm)
+  sketch pilot_plan on xy(7 mm) { pilots = repeat(circle(d: 2.7 mm), at: [[-56 mm, -36 mm], [56 mm, -36 mm], [-56 mm, 36 mm], [56 mm, 36 mm]]) }
+  board_screws = cut(pilot_plan, depth: 8 mm)
+  // Screws into the dock's four posts
+  sketch post_plan on xy(3 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-70.5 mm, -26.5 mm], [70.5 mm, -26.5 mm], [-70.5 mm, 5.5 mm], [70.5 mm, 5.5 mm]]) }
+  post_screws = cut(post_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sheet_seat = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

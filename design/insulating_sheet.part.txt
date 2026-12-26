@@ -1,0 +1,11 @@
+partdown 3
+part "Insulating sheet" {
+  bought
+  designation "Clear plastic folder sheet, 0.5 mm, cut to 104 x 78 mm"
+  color "#cfe3ea"
+  mass 4 g
+  // why: it keeps the soldered side of the fuse board from touching the converter behind it
+  sketch plan on xy { sheet = rect(104 mm, 78 mm, corner: 2 mm) }
+  sheet = extrude(plan, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

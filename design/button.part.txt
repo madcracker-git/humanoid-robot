@@ -1,0 +1,16 @@
+partdown 3
+part "iPad button" {
+  material "PLA"
+  color "#d9772b"
+  made by print(walls: 3, infill: 40)
+  or made by machine, material "6061-T6"
+  param stem = 25.8 mm in 20..30 mm "Length"
+  // The button slides in the head's guide. The rim under it keeps it in.
+  sketch stem_plan on xy { stem = circle(d: 11 mm) }
+  post = extrude(stem_plan, stem)
+  soft_top = fillet(edges(post.top, post.sides), 2 mm)
+  sketch rim_plan on xy { rim = circle(d: 13 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(rim.bottom, at: [0, 0])
+}

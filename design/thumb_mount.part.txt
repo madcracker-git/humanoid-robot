@@ -1,0 +1,30 @@
+partdown 3
+part "Thumb mount" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // It holds the thumb at an angle of 40 degrees, so that it closes against the fingers. The origin is on the thumb's pin.
+  sketch side_view on xz { block = polygon([[5 mm, 21 mm], [5 mm, -4 mm], [-1 mm, -4 mm], [-3.5 mm, -2 mm], [-4 mm, 2 mm], [-7 mm, 6 mm], [-7 mm, 21 mm]]) }
+  block = extrude(side_view, 10.4 mm, both: true)
+  // The foot that lies against the side of the palm
+  sketch foot_plan on xy(4.5 mm) { foot = polygon([[-7 mm, -5.2 mm], [5 mm, -5.2 mm], [5 mm, 9 mm], [0.63 mm, 16.98 mm], [-11.01 mm, 7.21 mm]]) }
+  foot = extrude(foot_plan, 16.5 mm)
+  // The fork that the thumb turns in
+  sketch fork_plan on yz { gap = rect(4.8 mm, 20 mm, center: [0, -6 mm], corner: 1 mm) }
+  fork = cut(fork_plan)
+  sketch pin_plan on xz { pin = circle(d: 2.05 mm) }
+  pin_hole = cut(pin_plan)
+  tendon = cut(along: [[-5 mm, 0, 30 mm], [-5 mm, 0, -5 mm]], d: 1.8 mm)
+  elastic = cut(along: [[4.8 mm, 0, -8 mm], [4.8 mm, 0, 13 mm]], d: 1.8 mm)
+  // Two screws into the palm, with sunk heads
+  screw_1 = cut(along: [[-6.82 mm, 11.24 mm, 8.2 mm], [14.39 mm, -14.04 mm, 8.2 mm]], d: 3.4 mm)
+  head_1 = cut(along: [[-4.00 mm, 7.87 mm, 8.2 mm], [14.39 mm, -14.04 mm, 8.2 mm]], d: 6.2 mm)
+  screw_2 = cut(along: [[-2.07 mm, 15.23 mm, 8.2 mm], [19.14 mm, -10.05 mm, 8.2 mm]], d: 3.4 mm)
+  head_2 = cut(along: [[0.75 mm, 11.86 mm, 8.2 mm], [19.14 mm, -10.05 mm, 8.2 mm]], d: 6.2 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

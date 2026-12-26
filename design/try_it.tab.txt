@@ -1,0 +1,968 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "living_room",
+ "design": {},
+ "joints": {
+  "hip_r": {
+   "sound": "motor"
+  },
+  "knee_r": {
+   "sound": "motor"
+  },
+  "ankle_r": {
+   "sound": "motor"
+  },
+  "turn_r": {
+   "sound": "motor"
+  },
+  "hip_l": {
+   "sound": "motor"
+  },
+  "knee_l": {
+   "sound": "motor"
+  },
+  "ankle_l": {
+   "sound": "motor"
+  },
+  "turn_l": {
+   "sound": "motor"
+  },
+  "shoulder_r": {
+   "sound": "motor"
+  },
+  "shoulder_l": {
+   "sound": "motor"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "tap": {
+    "touch": "ipad"
+   },
+   "pat": {
+    "touch": "head"
+   }
+  },
+  "loop": {
+   "go": "if(rose(tap > 0.3 N), not(go), go)",
+   "amp": "amp + clamp(go * 16 - amp, -16 * dt / 1 s, 16 * dt / 1 s)",
+   "moving": "amp > 0.2",
+   "ph": "if(moving, mod(ph + dt / 2.4 s, 1), 0)",
+   "ur": "mod(ph + 0 + 0.3, 1)",
+   "vr": "clamp((ur - 0.6) / 0.4, 0, 1)",
+   "yr": "if(ur < 0.6, -1 + 2 * ur / 0.6, 1 - 2 * vr ^ 2 * (3 - 2 * vr))",
+   "zr": "126 - min(amp / 6, 1) * 20 * sin(180 deg * vr)",
+   "xr": "-9 + amp * yr",
+   "dr": "sqrt(xr ^ 2 + zr ^ 2)",
+   "kr": "acos(clamp((dr ^ 2 - 56 ^ 2 - 76 ^ 2) / (2 * 56 * 76), -1, 1))",
+   "hr": "atan2(xr, zr) - asin(76 * sin(kr) / dr)",
+   "ul": "mod(ph + 0.5 + 0.3, 1)",
+   "vl": "clamp((ul - 0.6) / 0.4, 0, 1)",
+   "yl": "if(ul < 0.6, -1 + 2 * ul / 0.6, 1 - 2 * vl ^ 2 * (3 - 2 * vl))",
+   "zl": "126 - min(amp / 6, 1) * 20 * sin(180 deg * vl)",
+   "xl": "-9 + amp * yl",
+   "dl": "sqrt(xl ^ 2 + zl ^ 2)",
+   "kl": "acos(clamp((dl ^ 2 - 56 ^ 2 - 76 ^ 2) / (2 * 56 * 76), -1, 1))",
+   "hl": "atan2(xl, zl) - asin(76 * sin(kl) / dl)",
+   "hello": "since(rose(pat > 0.3 N)) < 3 s",
+   "armr": "if(hello, -74 deg - 14 deg * sin(time * 540 deg / 1 s), -8 deg - amp * 1.1 * yl * 1 deg)",
+   "arml": "8 deg * -1 - amp * 1.1 * yr * 1 deg"
+  },
+  "outputs": [
+   {
+    "motor": "hip_r",
+    "to": "hr",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "knee_r",
+    "to": "kr",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "ankle_r",
+    "to": "-(hr + kr)",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "turn_r",
+    "to": "0 deg",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "hip_l",
+    "to": "hl",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "knee_l",
+    "to": "kl",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "ankle_l",
+    "to": "-(hl + kl)",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "turn_l",
+    "to": "0 deg",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "shoulder_r",
+    "to": "armr",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   },
+   {
+    "motor": "shoulder_l",
+    "to": "arml",
+    "speed": "hip_servo_r.speed_limit * 0.7",
+    "most": "hip_servo_r.torque_limit"
+   }
+  ]
+ },
+ "props": {
+  "teddy": {
+   "model": "teddy",
+   "at": [
+    "340 mm",
+    "90 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "25 deg"
+   ]
+  },
+  "ball": {
+   "model": "tennis_ball",
+   "at": [
+    "170 mm",
+    "-330 mm",
+    "33 mm"
+   ]
+  },
+  "hoodie": {
+   "on": "ipad",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       "-60 mm",
+       "20 mm"
+      ],
+      [
+       "60 mm",
+       "20 mm"
+      ],
+      [
+       "60 mm",
+       "180 mm"
+      ],
+      [
+       "-60 mm",
+       "180 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-7.4 mm",
+      0
+     ],
+     "color": "#e4572e",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-40 mm",
+       "180 mm"
+      ],
+      [
+       "40 mm",
+       "180 mm"
+      ],
+      [
+       "20 mm",
+       "140 mm"
+      ],
+      [
+       "0 mm",
+       "130 mm"
+      ],
+      [
+       "-20 mm",
+       "140 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-7.75 mm",
+      0
+     ],
+     "color": "#b63d1a",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-22 mm",
+       "180 mm"
+      ],
+      [
+       "22 mm",
+       "180 mm"
+      ],
+      [
+       "0 mm",
+       "150 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.1 mm",
+      0
+     ],
+     "color": "#f7e7d0",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-13 mm",
+       "146 mm"
+      ],
+      [
+       "-10 mm",
+       "146 mm"
+      ],
+      [
+       "-10 mm",
+       "96 mm"
+      ],
+      [
+       "-13 mm",
+       "96 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.1 mm",
+      0
+     ],
+     "color": "#fff4e2",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "10 mm",
+       "146 mm"
+      ],
+      [
+       "13 mm",
+       "146 mm"
+      ],
+      [
+       "13 mm",
+       "104 mm"
+      ],
+      [
+       "10 mm",
+       "104 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.1 mm",
+      0
+     ],
+     "color": "#fff4e2",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-38 mm",
+       "30 mm"
+      ],
+      [
+       "38 mm",
+       "30 mm"
+      ],
+      [
+       "38 mm",
+       "46 mm"
+      ],
+      [
+       "24 mm",
+       "76 mm"
+      ],
+      [
+       "-24 mm",
+       "76 mm"
+      ],
+      [
+       "-38 mm",
+       "46 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-7.75 mm",
+      0
+     ],
+     "color": "#c9481f",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "suit": {
+   "on": "ipad",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       "-60 mm",
+       "20 mm"
+      ],
+      [
+       "60 mm",
+       "20 mm"
+      ],
+      [
+       "60 mm",
+       "180 mm"
+      ],
+      [
+       "-60 mm",
+       "180 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-7.4 mm",
+      0
+     ],
+     "color": "#22304f",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-30 mm",
+       "180 mm"
+      ],
+      [
+       "30 mm",
+       "180 mm"
+      ],
+      [
+       "0 mm",
+       "70 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-7.75 mm",
+      0
+     ],
+     "color": "#f5f5f2",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-7 mm",
+       "172 mm"
+      ],
+      [
+       "7 mm",
+       "172 mm"
+      ],
+      [
+       "4 mm",
+       "160 mm"
+      ],
+      [
+       "10 mm",
+       "96 mm"
+      ],
+      [
+       "0 mm",
+       "80 mm"
+      ],
+      [
+       "-10 mm",
+       "96 mm"
+      ],
+      [
+       "-4 mm",
+       "160 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.1 mm",
+      0
+     ],
+     "color": "#c22f3d",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "-44 mm",
+       "180 mm"
+      ],
+      [
+       "-28 mm",
+       "180 mm"
+      ],
+      [
+       "-1 mm",
+       "68 mm"
+      ],
+      [
+       "-14 mm",
+       "72 mm"
+      ],
+      [
+       "-46 mm",
+       "132 mm"
+      ],
+      [
+       "-34 mm",
+       "140 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.45 mm",
+      0
+     ],
+     "color": "#2f4270",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "44 mm",
+       "180 mm"
+      ],
+      [
+       "28 mm",
+       "180 mm"
+      ],
+      [
+       "1 mm",
+       "68 mm"
+      ],
+      [
+       "14 mm",
+       "72 mm"
+      ],
+      [
+       "46 mm",
+       "132 mm"
+      ],
+      [
+       "34 mm",
+       "140 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.45 mm",
+      0
+     ],
+     "color": "#2f4270",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "7 mm",
+      "0.3 mm"
+     ],
+     "at": [
+      "0 mm",
+      "-8.1 mm",
+      "54 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#d8c27a",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "7 mm",
+      "0.3 mm"
+     ],
+     "at": [
+      "0 mm",
+      "-8.1 mm",
+      "34 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#d8c27a",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "prism": [
+      [
+       "26 mm",
+       "112 mm"
+      ],
+      [
+       "46 mm",
+       "112 mm"
+      ],
+      [
+       "46 mm",
+       "118 mm"
+      ],
+      [
+       "36 mm",
+       "126 mm"
+      ],
+      [
+       "26 mm",
+       "118 mm"
+      ]
+     ],
+     "width": "0.3 mm",
+     "at": [
+      0,
+      "-8.8 mm",
+      0
+     ],
+     "color": "#ffffff",
+     "finish": "glow",
+     "ghost": true
+    }
+   ],
+   "opacity": 0
+  }
+ },
+ "actors": {
+  "cat": {
+   "model": "cat",
+   "at": [
+    "-300 mm",
+    "-330 mm",
+    0
+   ],
+   "facing": "-20 deg",
+   "pose": "sit"
+  }
+ },
+ "camera": {
+  "from": [
+   "30 deg",
+   "9 deg"
+  ],
+  "at": [
+   "10 mm",
+   "-160 mm",
+   "225 mm"
+  ],
+  "span": "1000 mm"
+ },
+ "scenes": [
+  {
+   "title": "First steps",
+   "duration": "21 s",
+   "expect": [
+    "design stays upright",
+    "travel of design over 150 mm"
+   ],
+   "inputs": [
+    "shin_r.length < 77 mm",
+    "thigh_r.length < 57 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Walked",
+     "travel": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "actor": "cat",
+     "look": "head"
+    },
+    {
+     "t": "1 s",
+     "for": "0.2 s",
+     "push": [
+      "ipad",
+      0,
+      "-7.2 mm",
+      "110 mm"
+     ],
+     "force": [
+      0,
+      "1.2 N",
+      0
+     ],
+     "button": "Tap the screen to walk"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.2 s",
+     "push": [
+      "ipad",
+      0,
+      "-7.2 mm",
+      "110 mm"
+     ],
+     "force": [
+      0,
+      "1.2 N",
+      0
+     ],
+     "button": "Tap it to stop"
+    },
+    {
+     "t": "14.8 s",
+     "for": "0.2 s",
+     "push": [
+      "head",
+      0,
+      "-5 mm",
+      "488 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-1.5 N"
+     ],
+     "button": "Pat its head"
+    },
+    {
+     "t": "17.9 s",
+     "for": "0.4 s",
+     "change": "suit",
+     "opacity": 1,
+     "button": "Put on the suit"
+    },
+    {
+     "t": "17.9 s",
+     "for": "0.4 s",
+     "change": "hoodie",
+     "opacity": 0
+    },
+    {
+     "t": "19.4 s",
+     "for": "0.4 s",
+     "change": "hoodie",
+     "opacity": 1,
+     "button": "Put on the hoodie"
+    },
+    {
+     "t": "19.4 s",
+     "for": "0.4 s",
+     "change": "suit",
+     "opacity": 0
+    }
+   ]
+  },
+  {
+   "title": "Take the iPad",
+   "duration": "6 s",
+   "expect": [
+    "ipad on floor",
+    "design stays upright"
+   ],
+   "inputs": [
+    "button.stem < 27 mm",
+    "button.stem > 24 mm"
+   ],
+   "design": {
+    "loose": [
+     "ipad"
+    ],
+    "flexible": [
+     "spring",
+     "lever",
+     "button"
+    ],
+    "standIns": {
+     "spring": [],
+     "button": [],
+     "cradle": [],
+     "pelvis": [],
+     "head": [],
+     "back": [],
+     "deck": [],
+     "driver": [],
+     "controller": [],
+     "servo_power": [],
+     "ipad_power": [],
+     "fuse": [],
+     "switch": [],
+     "battery": [],
+     "plug": [],
+     "arm_r": [],
+     "arm_l": [],
+     "arm_servo_r": [],
+     "arm_servo_l": [],
+     "front": [
+      {
+       "box": [
+        "28 mm",
+        "2 mm",
+        "4 mm"
+       ],
+       "at": [
+        "50 mm",
+        "-49 mm",
+        "223 mm"
+       ]
+      },
+      {
+       "box": [
+        "28 mm",
+        "2 mm",
+        "4 mm"
+       ],
+       "at": [
+        "-50 mm",
+        "-49 mm",
+        "223 mm"
+       ]
+      },
+      {
+       "box": [
+        "28 mm",
+        "9 mm",
+        "2 mm"
+       ],
+       "at": [
+        "50 mm",
+        "-44 mm",
+        "220.9 mm"
+       ]
+      },
+      {
+       "box": [
+        "28 mm",
+        "9 mm",
+        "2 mm"
+       ],
+       "at": [
+        "-50 mm",
+        "-44 mm",
+        "220.9 mm"
+       ]
+      }
+     ],
+     "lever": [
+      {
+       "box": [
+        "22 mm",
+        "3 mm",
+        "6.4 mm"
+       ],
+       "at": [
+        0,
+        "-18.9 mm",
+        "4.8 mm"
+       ]
+      }
+     ],
+     "dock": [
+      {
+       "box": [
+        "120 mm",
+        "2 mm",
+        "180 mm"
+       ],
+       "at": [
+        0,
+        "-38.6 mm",
+        "325 mm"
+       ]
+      }
+     ]
+    }
+   },
+   "electronics": {
+    "loop": {
+     "go": "0"
+    }
+   },
+   "camera": {
+    "from": [
+     "28 deg",
+     "12 deg"
+    ],
+    "at": [
+     "70 mm",
+     "-130 mm",
+     "190 mm"
+    ],
+    "span": "960 mm"
+   },
+   "props": {
+    "ball": null
+   },
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "0.5 s",
+     "drive": "press",
+     "to": "-20 deg",
+     "grip": "button",
+     "hold": "0.7 s",
+     "steady": true,
+     "button": "Press and take the iPad"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.9 s",
+     "carry": "ipad",
+     "to": [
+      0,
+      "-120 mm",
+      "232 mm"
+     ],
+     "turn": [
+      "12 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "2.9 s",
+     "for": "1.8 s",
+     "carry": "ipad",
+     "to": [
+      "185 mm",
+      "-270 mm",
+      "4 mm"
+     ],
+     "turn": [
+      "-90 deg",
+      0,
+      "-20 deg"
+     ],
+     "lift": "30 mm"
+    }
+   ]
+  }
+ ],
+ "grips": {
+  "ipad": [
+   {
+    "kind": "edge",
+    "at": [
+     "-67 mm",
+     "-3.6 mm",
+     "120 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "kind": "edge",
+    "at": [
+     "67 mm",
+     "-3.6 mm",
+     "120 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     -1,
+     0
+    ]
+   }
+  ],
+  "button": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "25.8 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

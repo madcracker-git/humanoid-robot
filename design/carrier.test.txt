@@ -1,0 +1,74 @@
+{
+ "title": "Test hip carrier",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "carrier_r",
+ "inputs": [
+  "2 * 1.54 * 3.35 kg * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d110w74l2166136261;axis=z;parts=067zc,6,1 0jiks,1,0 0w2j4,1,0 15u2s,1,0 1y3aj,16,1 26gw2,1,0 49k5b,1,0 4h9r5,16,1 4ub1z,1,0 5514t,2,1 5fbkk,1,0 5spd7,1,0 5y8pi,2,0 6cqvg,1,0 8778c,2,0 89b9n,16,0 8p2g3,1,0 91g3f,1,0 9ucq2,1,0 au8zg,1,0 az4ne,1,0 bayms,2,0 bnyp0,1,0 cf5d1,10,0 d1q44,1,0 d7syj,1,0 et57y,2,1 ggr0z,1,1 gy0fy,1,0 gyx3f,1,0 ia7ze,1,0 iygeb,2,0 kgsqk,1,0 ksg22,1,0 lslme,1,0 mpvj2,2,0 npji3,2,0 pl2ht,2,0 qb1be,1,0 qhine,1,0 rj65a,1,0 rrmd8,1,0 ry7qf,6,1 scdgk,1,0 sdah3,8,0 sh0gz,1,0 stak5,1,0 svprk,2,0 t5v44,1,0 talwn,22,0 tcm8w,1,0 tp2r7,1,1 u63yu,2,0 up5lo,1,0 v5buj,1,0 w3ryk,1,0 w87hz,10,0 y7wq4,2,0 yk7b0,1,0 zk1h7,4,0 zvhc7,1,0;067zc:contact=36,84,36,36 -24,39.5,-8.1,8.1 150.5,186.6,156.9,173.1;1y3aj:contact=36,84,81.5,84 -24,39.5,-10,10 150.5,186.6,155,175;4h9r5:contact=36,84,42,84 -24,39.5,-16.9,37.2 150.5,186.6,155.1,174.9;5514t:contact=36,84,38,82 -24,39.5,-22,22 150.5,186.6,186.6,186.6;et57y:contact=36,84,36,84 -24,39.5,-24,17.4 150.5,186.6,150.5,182.4;ggr0z:contact=36,84,36,84 -24,39.5,-24,39.5 150.5,186.6,180.3,186.6;ry7qf:contact=36,84,36,42 -24,39.5,-4,4 150.5,186.6,161.5,168.5;tp2r7:contact=36,84,36,81 -24,39.5,-24,39.2 150.5,186.6,186.3,186.6;ggr0z:material=PETG;2 * 1.54 * 3.35 kg * gravity @  @ ((2*1.54*3350*9806.65)/1000000)=101.185;et57y:layout=10700,60.8,0,-7.9,138.1,48,63.5,36.1;4h9r5:layout=37000,139.5,0,-10.1,232.5,48,63.5,36.1;ry7qf:layout=689,61.1,0,-5.3,104.4,48,63.5,36.1;#=1tqeg8z",
+  "touches": "0=1;0:ggr0z=1;1=1;1:ggr0z=1;2=1;2:et57y=1;2:ry7qf=1;3=1;3:et57y=0.34;3:4h9r5=1",
+  "strength": "formed=",
+  "answer": "source=d110w74l2166136261;axis=z;solid=1392084584;strength=1782622004;up=[0,0,1];asked=1387143243;seconds=17",
+  "edges": "cocofi=x 36~46 36~84 median min0:43 min:36|neck convex [0,0,1] from [43,-17,180] to [77,17,186.6] 0t7z-lpm3-61-@ow6f;usdj7z=x 87.5~87.5 57.6~68.6 near max:68.6 max:68.6,y 0~0 -15.95~36.25 middle min0:-10.45 max1:10.49,z 165~165 158.65~171.35 middle min:158.65 max:171.35|pocket flat [0,1,0] from [42,-10.45,155.85] to [68.6,-10.45,174.15] 0t7z-lpm3-82-@nmld|access hole [0,0,-1] from [47.5,-10.5,150.5] to [68.49,10.49,160] 0t7z-lpm3-68-@vr7s"
+ },
+ "partBox": [
+  [36,-24,150.5],
+  [84,39.5,186.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "clamps": [
+  {
+   "name": "Turning screws",
+   "faces": [
+    "turn_screws hole [0,0,-1] from [63.25,3.25,179.6] to [66.65,6.65,186.6] 0t7z-rxgc-314-1tfy-oe0z-@p6mu",
+    "turn_screws hole [0,0,-1] from [63.25,-6.65,179.6] to [66.65,-3.25,186.6] 0t7z-ayrh-314-1tfy-r9ty-@i1vb",
+    "turn_screws hole [0,0,-1] from [53.35,3.25,179.6] to [56.75,6.65,186.6] 0t7z-kitp-314-1tfy-jrhz-@n9f9",
+    "turn_screws hole [0,0,-1] from [53.35,-6.65,179.6] to [56.75,-3.25,186.6] 0t7z-am7g-314-1tfy-9iai-@qdjk"
+   ]
+  },
+  {
+   "name": "Pelvis floor",
+   "faces": [
+    "shoulder flat [0,0,1] from [36,-24,180] to [84,36.5,180] 0t7z-lpm3-51-@cdsk"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["36 mm","46 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hip screw",
+   "faces": [
+    "pivot hole [-1,0,0] from [36,-2.15,162.85] to [38.6,2.15,167.15] 0t7z-lpm3-190-@yk4z",
+    "nut flat [0,0,-1] from [38.6,-2.11,168.65] to [42,2.11,168.65] 0t7z-lpm3-100-@699a",
+    "nut flat [0,0,1] from [38.6,-2.11,161.35] to [42,2.11,161.35] 0t7z-lpm3-100-@cc0p",
+    "nut flat [0,-0.87,-0.5] from [38.6,2.11,165] to [42,4.21,168.65] 0t7z-lpm3-115-@0aot",
+    "nut flat [0,0.87,-0.5] from [38.6,-4.21,165] to [42,-2.11,168.65] 0t7z-lpm3-115-@mlbn",
+    "nut flat [0,-0.87,0.5] from [38.6,2.11,161.35] to [42,4.21,165] 0t7z-lpm3-115-@uuve",
+    "nut flat [0,0.87,0.5] from [38.6,-4.21,161.35] to [42,-2.11,165] 0t7z-lpm3-115-@fge4"
+   ],
+   "force": [0,0,"101.18 N"],
+   "supports": false
+  },
+  {
+   "name": "Hip servo",
+   "faces": [
+    "servo_screws hole [-1,0,0] from [57.6,33.55,158.65] to [68.6,36.25,161.35] 0t7z-bkrc-313-j5dr-p4y2-@sdd8",
+    "servo_screws hole [-1,0,0] from [57.6,33.55,168.65] to [68.6,36.25,171.35] 0t7z-kr0e-313-zm09-kgvw-@yp7n",
+    "servo_screws hole [-1,0,0] from [57.6,-15.95,158.65] to [68.6,-13.25,161.35] 0t7z-lbb2-313-kgvw-zm09-@nxuq",
+    "servo_screws hole [-1,0,0] from [57.6,-15.95,168.65] to [68.6,-13.25,171.35] 0t7z-c520-313-p4y2-j5dr-@gdzl"
+   ],
+   "through": ["87.5 mm",0,"165 mm"],
+   "force": [0,0,"-35.48 N"],
+   "supports": false
+  }
+ ]
+}

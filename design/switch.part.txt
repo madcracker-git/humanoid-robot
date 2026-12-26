@@ -1,0 +1,16 @@
+partdown 3
+part "Main switch" {
+  bought
+  designation "Rocker switch, about 28 x 22 mm opening, 25 A or more at 12 V DC"
+  color "#33363a"
+  mass 18 g
+  // rough: switches of this size differ a little
+  sketch frame_plan on xy { rim = rect(31 mm, 25 mm, corner: 1 mm) }
+  rim = extrude(frame_plan, 2 mm)
+  sketch case_plan on xy { case = rect(27.8 mm, 21.8 mm) }
+  case = extrude(case_plan, 22 mm, down: true)
+  sketch key_plan on xy(2 mm) { key = rect(20 mm, 15 mm, corner: 1 mm) }
+  key = extrude(key_plan, 1.5 mm)
+  color key.top "#c8402f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

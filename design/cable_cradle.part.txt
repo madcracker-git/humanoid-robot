@@ -1,0 +1,25 @@
+partdown 3
+part "Cable cradle" {
+  material "PETG"
+  color "#d9772b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: a small part of its own, so that it can be moved, or reprinted to size, once the cable has arrived
+  param plug_height = 12 mm in 5..15 mm "Plug's depth below the iPad"
+  param plug_length = 38 mm in 20..46 mm "Plug's length along the iPad"
+  let rest = 222 mm - plug_height - 0.7 mm
+
+  // The plate that is screwed behind the left ledge
+  sketch plate_plan on xz(38 mm) { plate = rect(84 mm, 221.5 mm - rest + 3 mm, center: [-24 mm, (rest - 3 mm + 221.5 mm) / 2], corner: 2 mm) }
+  plate = extrude(plate_plan, 3 mm, down: true)
+  // The shelf that the plug rests on
+  sketch shelf_plan on xy(rest) { shelf = rect(plug_length, 9.8 mm, center: [0, -41.8 mm], corner: [1 mm, 1 mm, 0, 0]) }
+  shelf = extrude(shelf_plan, 3 mm, down: true)
+  // Long screw holes, so that the cradle can move 3 up or down
+  sketch slot_plan on xz(38 mm) { slots = slot(from: [-58 mm, 215 mm], to: [-58 mm, 219 mm], width: 3.6 mm) + slot(from: [-34 mm, 215 mm], to: [-34 mm, 219 mm], width: 3.6 mm) }
+  slots = cut(slot_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-24 mm, -35 mm, 214 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Battery door" {
+  material "PETG"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: a LiPo battery should be charged outside the robot, so it comes out with two screws
+  sketch cover_plan on xz(-42 mm) { cover = rect(98 mm, 34 mm, center: [0, 221 mm], corner: 5 mm) }
+  cover = extrude(cover_plan, 3 mm, down: true)
+  soft_edge = chamfer(edges(cover.back, cover.sides), 1 mm)
+  // A shallow plug that keeps the door in place
+  sketch plug_plan on xz(-42 mm) { plug = rect(75.4 mm, 25 mm, center: [0, 221 mm], corner: 2.5 mm) }
+  plug = extrude(plug_plan, 2 mm)
+  screws = hole(cover.back, at: [[-43 mm, 219 mm], [43 mm, 219 mm]], d: 3.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cover.back, at: [0, 219 mm])
+}

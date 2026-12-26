@@ -1,0 +1,76 @@
+{
+ "title": "Test shin",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "shin_r",
+ "inputs": [
+  "2 * 1.54 * 3.35 kg * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d110w74l2166136261;axis=z;parts=067zc,6,2 0jiks,1,0 0w2j4,1,0 15u2s,1,0 1y3aj,16,0 26gw2,1,0 49k5b,1,0 4h9r5,16,2 4ub1z,1,0 5514t,2,0 5fbkk,1,0 5spd7,1,0 5y8pi,2,0 6cqvg,1,0 8778c,2,0 89b9n,16,0 8p2g3,1,0 91g3f,1,0 9ucq2,1,0 au8zg,1,0 az4ne,1,0 bayms,2,0 bnyp0,1,0 cf5d1,10,0 d1q44,2,0 d7syj,1,0 et57y,2,1 ggr0z,1,0 gy0fy,1,0 gyx3f,1,0 ia7ze,1,0 iygeb,2,0 kgsqk,1,0 ksg22,1,0 lslme,1,0 mpvj2,2,0 npji3,2,0 pl2ht,2,0 qb1be,1,0 qhine,1,0 rj65a,1,0 rrmd8,1,0 ry7qf,6,2 scdgk,1,0 sdah3,8,0 sh0gz,1,0 stak5,1,0 svprk,2,0 t5v44,1,0 talwn,22,0 tcm8w,1,0 tp2r7,1,0 u63yu,2,0 up5lo,1,1 v5buj,1,1 w3ryk,1,0 w87hz,10,0 y7wq4,1,0 yk7b0,1,0 zk1h7,4,0 zvhc7,1,0;067zc:contact=36,68.6,36,36,36,36 -14.5,14.5,-8.8,-7.7,7.7,8.8 14,128,25.3,100.2,40.7,117.8;4h9r5:contact=36,68.6,42,42,68.6,68.6 -14.5,14.5,-9.9,-9.9,9.9,9.9 14,128,16.1,71.8,70.2,125.9;et57y:contact=36,68.6,36,68.6 -14.5,14.5,-14.5,14.5 14,128,90,128;ry7qf:contact=36,68.6,36,36,42,42 -14.5,14.5,-4,-4,4,4 14,128,29.5,105.5,36.5,112.5;up5lo:contact=36,68.6,36,68.6 -14.5,14.5,-14.5,14.5 14,128,14,20;v5buj:contact=36,68.6,36,68.6 -14.5,14.5,-14.5,14.5 14,128,14,70.2;v5buj:material=PETG;ry7qf:material=304 stainless;2 * 1.54 * 3.35 kg * gravity @  @ ((2*1.54*3350*9806.65)/1000000)=101.185;et57y:layout=10700,60.8,0,13.3,133.6,32.6,29,114;4h9r5:layout=37000,139.5,0,30.8,226.4,32.6,29,114;ry7qf:layout=689,61.1,0,8.9,100.1,32.6,29,114;#=1ay24p1",
+  "touches": "0=1;0:v5buj=1;0:ry7qf=1;1=1;1:v5buj=0.5;1:4h9r5=1;2=1;2:et57y=1;2:ry7qf=1;3=1;3:et57y=0.5;3:4h9r5=1",
+  "strength": "formed=",
+  "answer": "source=d110w74l2166136261;axis=z;solid=3688177003;strength=717502190;up=[0,0.208,0.978];asked=983650468;seconds=21",
+  "edges": "1vx09d7=x 87.5~87.5 57.6~68.6 near max:68.6 max:68.6,y 0~0 -6.35~6.35 middle min:-6.35 max:6.35,z 109~109 72.75~124.95 median min0:119.45 min1:78.25|pockets flat [0,0,-1] from [42,-9.15,119.45] to [68.6,9.15,119.45] 0t7z-bt4j-85-1n30-@cbse|pockets flat [0,0,1] from [42,-9.15,78.25] to [68.6,9.15,78.25] 0t7z-bt4j-85-dm2l-@zxdy"
+ },
+ "partBox": [
+  [36,-14.5,14],
+  [68.6,14.5,128]
+ ],
+ "partUp": [0,0.208,0.978],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "clamps": [
+  {
+   "name": "Ankle screw",
+   "faces": [
+    "pivots hole [-1,0,0] from [36,-2.15,30.85] to [38.6,2.15,35.15] 0t7z-m3x4-190-choc-@g975",
+    "nuts flat [0,0,-1] from [38.6,-2.11,36.65] to [42,2.11,36.65] 0t7z-m3x4-100-lhb5-@a8bk",
+    "nuts flat [0,0,1] from [38.6,-2.11,29.35] to [42,2.11,29.35] 0t7z-m3x4-100-ivmt-@uriz",
+    "nuts flat [0,-0.87,-0.5] from [38.6,2.11,33] to [42,4.21,36.65] 0t7z-m3x4-115-tpig-@0fyf",
+    "nuts flat [0,0.87,-0.5] from [38.6,-4.21,33] to [42,-2.11,36.65] 0t7z-m3x4-115-u7cv-@ki81",
+    "nuts flat [0,-0.87,0.5] from [38.6,2.11,29.35] to [42,4.21,33] 0t7z-m3x4-115-62ow-@l9t0",
+    "nuts flat [0,0.87,0.5] from [38.6,-4.21,29.35] to [42,-2.11,33] 0t7z-m3x4-115-kbxr-@wtoy"
+   ]
+  },
+  {
+   "name": "Ankle servo",
+   "faces": [
+    "servo_screws hole [-1,0,0] from [57.6,3.65,66.55] to [68.6,6.35,69.25] 0t7z-8p7c-314-nyr3-340g-@yt01",
+    "servo_screws hole [-1,0,0] from [57.6,-6.35,66.55] to [68.6,-3.65,69.25] 0t7z-ajtw-314-opj6-6a6t-@uq2i",
+    "servo_screws hole [-1,0,0] from [57.6,3.65,17.05] to [68.6,6.35,19.75] 0t7z-pvfi-314-ro98-6a6t-@8g5f",
+    "servo_screws hole [-1,0,0] from [57.6,-6.35,17.05] to [68.6,-3.65,19.75] 0t7z-jq2y-314-z167-340g-@1vjw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knee screw",
+   "faces": [
+    "pivots hole [-1,0,0] from [36,-2.15,106.85] to [38.6,2.15,111.15] 0t7z-bt4j-190-152l-@05e4",
+    "nuts flat [0,0,-1] from [38.6,-2.11,112.65] to [42,2.11,112.65] 0t7z-bt4j-100-bg6q-@i53l",
+    "nuts flat [0,0,1] from [38.6,-2.11,105.35] to [42,2.11,105.35] 0t7z-bt4j-100-761t-@9cxa",
+    "nuts flat [0,-0.87,-0.5] from [38.6,2.11,109] to [42,4.21,112.65] 0t7z-bt4j-115-xy8i-@xth6",
+    "nuts flat [0,0.87,-0.5] from [38.6,-4.21,109] to [42,-2.11,112.65] 0t7z-bt4j-115-nrlf-@ytgc",
+    "nuts flat [0,-0.87,0.5] from [38.6,2.11,105.35] to [42,4.21,109] 0t7z-bt4j-115-2n1a-@45ed",
+    "nuts flat [0,0.87,0.5] from [38.6,-4.21,105.35] to [42,-2.11,109] 0t7z-bt4j-115-ajh3-@5r7n"
+   ],
+   "force": [0,0,"-101.18 N"],
+   "supports": false
+  },
+  {
+   "name": "Knee servo",
+   "faces": [
+    "servo_screws hole [-1,0,0] from [57.6,3.65,72.75] to [68.6,6.35,75.45] 0t7z-uky2-314-6a6t-opj6-@9r31",
+    "servo_screws hole [-1,0,0] from [57.6,-6.35,72.75] to [68.6,-3.65,75.45] 0t7z-f0ke-314-340g-nyr3-@7ld2",
+    "servo_screws hole [-1,0,0] from [57.6,3.65,122.25] to [68.6,6.35,124.95] 0t7z-hcpw-314-v2x2-nyr3-@uwu7",
+    "servo_screws hole [-1,0,0] from [57.6,-6.35,122.25] to [68.6,-3.65,124.95] 0t7z-1wbc-314-v6y3-opj6-@zzns"
+   ],
+   "through": ["87.5 mm",0,"109 mm"],
+   "force": [0,0,"35.48 N"],
+   "supports": false
+  }
+ ]
+}

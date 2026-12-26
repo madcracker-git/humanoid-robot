@@ -1,0 +1,53 @@
+partdown 3
+part "Palm" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  let pin_x = 107.4 mm
+  let pin_z = 192 mm
+  // The palm of the right hand, where it hangs. It grips toward -x.
+  sketch side_view on xz { palm = polygon([[99 mm, 243.5 mm], [114.4 mm, 243.5 mm], [114.4 mm, 188 mm], [106.4 mm, 188 mm], [103.9 mm, 190 mm], [103.4 mm, 194 mm], [100.4 mm, 198 mm], [99 mm, 200 mm]]) }
+  palm = extrude(side_view, 44.8 mm, both: true)
+  soft_edges = chamfer(edges(palm.start, palm.sides) + edges(palm.end, palm.sides), 1.2 mm)
+  // Four slots that the fingers turn in
+  sketch slot_plan on yz { slots = rect(4.8 mm, 20 mm, center: [-16.8 mm, 186 mm], corner: 1 mm) + rect(4.8 mm, 20 mm, center: [-5.6 mm, 186 mm], corner: 1 mm) + rect(4.8 mm, 20 mm, center: [5.6 mm, 186 mm], corner: 1 mm) + rect(4.8 mm, 20 mm, center: [16.8 mm, 186 mm], corner: 1 mm) }
+  finger_slots = cut(slot_plan)
+  // One long steel pin through all four knuckles
+  sketch pin_plan on xz { pin = circle(d: 2.05 mm, center: [pin_x, pin_z]) }
+  knuckle_pin = cut(pin_plan)
+  // The space in which the balance bar slides
+  sketch bar_front on yz(106 mm) { space = rect(39 mm, 10.5 mm, center: [0, 207.25 mm], corner: 1 mm) + rect(28.8 mm, 50 mm, center: [0, 228 mm], corner: 1 mm) }
+  bar_space = cut(bar_front, depth: 12 mm)
+  // Tunnels for the four finger cords
+  tendon_1 = cut(along: [[102.4 mm, -16.8 mm, 206 mm], [102.4 mm, -16.8 mm, 190 mm]], d: 1.8 mm)
+  elastic_1 = cut(along: [[112.2 mm, -16.8 mm, 180 mm], [112.2 mm, -16.8 mm, 202 mm], [118 mm, -16.8 mm, 202 mm]], d: 1.8 mm, bend: 2 mm)
+  tendon_2 = cut(along: [[102.4 mm, -5.6 mm, 206 mm], [102.4 mm, -5.6 mm, 190 mm]], d: 1.8 mm)
+  elastic_2 = cut(along: [[112.2 mm, -5.6 mm, 180 mm], [112.2 mm, -5.6 mm, 202 mm], [118 mm, -5.6 mm, 202 mm]], d: 1.8 mm, bend: 2 mm)
+  tendon_3 = cut(along: [[102.4 mm, 5.6 mm, 206 mm], [102.4 mm, 5.6 mm, 190 mm]], d: 1.8 mm)
+  elastic_3 = cut(along: [[112.2 mm, 5.6 mm, 180 mm], [112.2 mm, 5.6 mm, 202 mm], [118 mm, 5.6 mm, 202 mm]], d: 1.8 mm, bend: 2 mm)
+  tendon_4 = cut(along: [[102.4 mm, 16.8 mm, 206 mm], [102.4 mm, 16.8 mm, 190 mm]], d: 1.8 mm)
+  elastic_4 = cut(along: [[112.2 mm, 16.8 mm, 180 mm], [112.2 mm, 16.8 mm, 202 mm], [118 mm, 16.8 mm, 202 mm]], d: 1.8 mm, bend: 2 mm)
+  // Screws into the forearm, with sunk heads
+  sketch wrist_plan on yz(114.4 mm) { screws = repeat(circle(d: 3.4 mm), at: [[-18.2 mm, 226 mm], [18.2 mm, 226 mm], [-18.2 mm, 238.5 mm], [18.2 mm, 238.5 mm]]) }
+  wrist_screws = cut(wrist_plan)
+  sketch head_plan on yz(104 mm) { heads = repeat(circle(d: 6.2 mm), at: [[-18.2 mm, 226 mm], [18.2 mm, 226 mm], [-18.2 mm, 238.5 mm], [18.2 mm, 238.5 mm]]) }
+  wrist_heads = cut(head_plan, depth: 6 mm)
+  // Pilot holes for the palm pad
+  sketch pad_plan on yz(108 mm) { pilots = circle(d: 2.7 mm, center: [-18.2 mm, 216.5 mm]) + circle(d: 2.7 mm, center: [18.2 mm, 216.5 mm]) }
+  pad_screws = cut(pad_plan, depth: 10 mm)
+  // Pilot holes for the thumb's mount
+  thumb_screw_1 = cut(along: [[105 mm, -23 mm, 232.2 mm], [105 mm, -13 mm, 232.2 mm]], d: 2.7 mm)
+  thumb_screw_2 = cut(along: [[111.2 mm, -23 mm, 232.2 mm], [111.2 mm, -13 mm, 232.2 mm]], d: 2.7 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame finger_1 = place(origin: [pin_x, -16.8 mm, pin_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame finger_2 = place(origin: [pin_x, -5.6 mm, pin_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame finger_3 = place(origin: [pin_x, 5.6 mm, pin_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame finger_4 = place(origin: [pin_x, 16.8 mm, pin_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame knuckle_rod = place(origin: [pin_x, 0, pin_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame bar_seat = place(origin: [102.4 mm, 0, 206 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame thumb_seat = place(origin: [103 mm, -35 mm, 224 mm], z: [0, 0, 1], x: [cos(40 deg), -sin(40 deg), 0])
+  frame print_bed = place(origin: [114.4 mm, 0, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

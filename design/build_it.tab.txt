@@ -1,0 +1,4697 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and assemble the whole robot",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "5 mm <= cradle.plug_height <= 15 mm",
+  "20 mm <= cradle.plug_length <= 46 mm",
+  "8 deg <= main.crouch <= 25 deg"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, cream, for the shells",
+   "parts": [
+    "front_shell.part",
+    "head.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, cream, for the legs and back",
+   "parts": [
+    "back_shell.part",
+    "deck.part",
+    "hip_carrier.part",
+    "thigh.part",
+    "shin.part",
+    "foot_left.part",
+    "foot_right.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. It bends before it breaks and stands more heat than PLA. Don't swap it for PLA.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, teal, for the body",
+   "parts": [
+    "pelvis.part",
+    "dock_plate.part",
+    "fuse_holder.part",
+    "turn_disc.part",
+    "battery_door.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, cream, for the arms and hands",
+   "parts": [
+    "upper_arm.part",
+    "forearm.part",
+    "spool_cover.part",
+    "palm.part",
+    "finger_base.part",
+    "finger_middle.part",
+    "thumb_mount.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Print the finger bones slowly, with a brim.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, teal, for the visor",
+   "parts": [
+    "visor.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, white, for the eyes",
+   "parts": [
+    "eye_camera.part",
+    "eye_sensor.part",
+    "eye_clip.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, orange, for the lock and cord spools",
+   "parts": [
+    "cable_cradle.part",
+    "release_lever.part",
+    "spool.part",
+    "balance_bar.part",
+    "horn_shim.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, orange, for the button",
+   "parts": [
+    "button.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, teal and soft, for soles, fingertips and palm pads",
+   "parts": [
+    "sole_left.part",
+    "sole_right.part",
+    "finger_tip.part",
+    "palm_pad.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Print it slowly. A direct-drive printer like the Bambu A1 should handle it best.",
+   "inputs": [
+    "material = TPU or TPU 95A"
+   ]
+  },
+  {
+   "name": "M3 × 8 mm screws, Allen or button head",
+   "note": "90 used: hip, knee, shoulder and elbow horns, cord spools and their covers, turning servos, shells, dock, cradle, palm pads, eyes, fuse board",
+   "count": 110
+  },
+  {
+   "name": "M3 × 10 mm screws, Allen or button head",
+   "note": "79 used: fourteen servos, ankle horns, thumbs, visor, iPad lock, battery door, fuse board holder",
+   "count": 100
+  },
+  {
+   "name": "M3 × 16 mm screws, Allen or button head",
+   "note": "24 used: turning hips, under the pelvis, wrists",
+   "count": 30
+  },
+  {
+   "name": "M3 washers",
+   "note": "64 for the servo screws, and spares",
+   "count": 75
+  },
+  {
+   "name": "Servo extension lead, 30 cm, 22 AWG",
+   "note": "For the hip, knee and ankle servos, and for both arms",
+   "count": 12
+  },
+  {
+   "name": "Silicone wire, 14 AWG, red and black, 2 m each",
+   "note": "From the battery to the converters and the servo fuse board",
+   "count": 1
+  },
+  {
+   "name": "Silicone wire, 20 AWG, red and black, 1 m each",
+   "note": "For the 5 V side only",
+   "count": 1
+  },
+  {
+   "name": "Silicone wire, 22 AWG, red and black, 1 m each",
+   "note": "The camera's 5 V and ground, up to the head",
+   "count": 1
+  },
+  {
+   "name": "Silicone wire, 24 AWG, two colours, 1 m each",
+   "note": "The camera's two signal wires",
+   "count": 1
+  },
+  {
+   "name": "Resistors, 22 kΩ",
+   "note": "For CC1 and CC2 of the USB-C socket",
+   "count": 2
+  },
+  {
+   "name": "Schottky diode, SR560 or 1N5822",
+   "note": "Goes in the ESP32-S3's red 5 V wire",
+   "count": 1
+  },
+  {
+   "name": "Female jumper wires, 20 cm",
+   "note": "For the ESP32-S3, servo driver, USB socket and the servos' signals",
+   "count": 40
+  },
+  {
+   "name": "XT60 plug, the half that fits the battery's own",
+   "note": "Good for 25 A or more, unlike the small JST and XT30 plugs",
+   "count": 1
+  },
+  {
+   "name": "Lever wire connector, 3-way, small",
+   "note": "Joins the 5 V wires of the ESP32-S3 and the camera",
+   "count": 1
+  },
+  {
+   "name": "Fuse holders with cap for 5 × 20 mm glass fuses, BLX-A",
+   "note": "On the servo fuse board, one for each servo",
+   "count": 16
+  },
+  {
+   "name": "Glass fuses, 5 × 20 mm, 3 A, fast",
+   "note": "16 on the servo fuse board, and spares",
+   "count": 30
+  },
+  {
+   "name": "Resettable fuses, 1.1 A hold and 2.2 A trip, RXEF110 or MF-RX110",
+   "note": "12 on the fuse board, for channels 0 to 11",
+   "count": 14
+  },
+  {
+   "name": "Resettable fuses, 0.75 A hold and 1.5 A trip, RXEF075 or MF-RX075",
+   "note": "4 on the fuse board, for the finger and thumb servos",
+   "count": 5
+  },
+  {
+   "name": "Blade fuses, 15 A and 3 A",
+   "note": "Spares, 2 of each. A 3 A one often comes from a car shop, not in a kit.",
+   "count": 4
+  },
+  {
+   "name": "Thyristor BT151, 12 A, TO-220",
+   "note": "Over-voltage guard, and a spare",
+   "count": 2
+  },
+  {
+   "name": "Voltage reference TL431, TO-92",
+   "note": "Over-voltage guard, and a spare",
+   "count": 2
+  },
+  {
+   "name": "Transistor BC557",
+   "note": "Over-voltage guard, and a spare",
+   "count": 2
+  },
+  {
+   "name": "Resistors, 1/4 W: 100 Ω, 220 Ω, 470 Ω, 1 kΩ",
+   "note": "Over-voltage guard, a pack of each",
+   "count": 10
+  },
+  {
+   "name": "Ceramic capacitor, 100 nF",
+   "note": "Over-voltage guard",
+   "count": 2
+  },
+  {
+   "name": "Resistor, 10 Ω, 5 W",
+   "note": "Only for testing the guard",
+   "count": 1
+  },
+  {
+   "name": "Male pin headers, 2.54 mm, 40 pins",
+   "note": "The servos' + and − pins on the fuse board",
+   "count": 2
+  },
+  {
+   "name": "Resistors, 2.2 kΩ, 1%",
+   "note": "In the over-voltage guard, and between OE and VCC on the servo driver",
+   "count": 5
+  },
+  {
+   "name": "Resistors, 3.3 kΩ, 1%",
+   "note": "In the over-voltage guard. 5% ones are not good enough here.",
+   "count": 5
+  },
+  {
+   "name": "Crimp sleeves for 20 AWG wire",
+   "note": "For the thermal cut-off. Solder heat would trip it.",
+   "count": 4
+  },
+  {
+   "name": "Fibreglass sleeve or polyimide tape",
+   "note": "Insulates the thermal cut-off from the BT151",
+   "count": 1
+  },
+  {
+   "name": "Metal P-clip, 5 mm",
+   "note": "Holds the thermal cut-off against the BT151",
+   "count": 1
+  },
+  {
+   "name": "Capacitor, 1000 µF, 16 or 25 V",
+   "note": "Both on the fuse board, between the rail and −",
+   "count": 2
+  },
+  {
+   "name": "3S LiPo balance charger, such as B3 or B6AC",
+   "note": "It must have a 3S setting or socket",
+   "count": 1
+  },
+  {
+   "name": "Fire-resistant LiPo charging bag",
+   "count": 1
+  },
+  {
+   "name": "LiPo low-voltage alarm, 1S to 8S",
+   "note": "Plugs into the battery's small white plug",
+   "count": 1
+  },
+  {
+   "name": "Servo tester",
+   "note": "Sets each servo to its middle before you fit the horn",
+   "count": 1
+  },
+  {
+   "name": "Braided fishing line, about 0.5 mm, 5 m",
+   "note": "The cords that curl the fingers. 20 kg strength or more.",
+   "count": 1
+  },
+  {
+   "name": "Round elastic cord, 1 mm, 5 m",
+   "note": "Opens the fingers again",
+   "count": 1
+  },
+  {
+   "name": "Hook-and-loop strap, 20 mm wide, 30 cm",
+   "note": "Holds the battery",
+   "count": 1
+  },
+  {
+   "name": "Cable ties, 2.5 mm wide",
+   "count": 30
+  },
+  {
+   "name": "Foam tape, double-sided",
+   "note": "Holds the circuit parts in their frames",
+   "count": 1
+  },
+  {
+   "name": "Heat-shrink tube, 3 mm and 6 mm, 1 m each",
+   "note": "Joints, and the servos' lifted orange pins",
+   "count": 1
+  },
+  {
+   "name": "Medium threadlocker, small bottle",
+   "note": "For the leg screws and nuts. Keep it off the plastic.",
+   "count": 1
+  },
+  {
+   "name": "Contact cement",
+   "note": "For the soft soles",
+   "count": 1
+  },
+  {
+   "name": "Super glue gel",
+   "note": "For the cord knots and loose finger pins",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "2 mm hex key (M3 screws)",
+  "2.5 mm hex key (M4 screws)",
+  "Small Phillips screwdriver",
+  "Calipers",
+  "Multimeter",
+  "Soldering iron",
+  "Wire strippers",
+  "Side cutters",
+  "2 mm drill bit (finger pins)",
+  "Infrared or probe thermometer",
+  "Wooden spoon (to block a servo)",
+  "Crimping pliers"
+ ],
+ "before": [
+  {
+   "title": "Learn the names and sides",
+   "note": "Right means your right when you look at the robot's face.\nYour own servos, cable and iPad may be on the list too. Cross them off.\nSort the M3 screws by length. The length matters in every step."
+  },
+  {
+   "title": "Check which ESP32 you have",
+   "note": "Read the metal cover on the chip board.\nIt must say ESP32-S3. The older ESP32-WROOM and the C3 can't talk to the iPad by cable.\nIt has to fit its tray: up to 65 × 28 mm."
+  },
+  {
+   "title": "Measure your Lightning cable first",
+   "note": "Wait for the cable before you print the Cable cradle.\nMeasure the L plug: how far it stands below the iPad, and its length along the iPad.\nType both into the cradle's sizes: Plug's depth and Plug's length.\nCheck that your PC sees the iPad through this cable. Then it carries data."
+  },
+  {
+   "title": "Measure the switch and boards",
+   "note": "Shops give few exact sizes. Buy the parts first, then measure them.\nMain switch: type its opening into the Back shell's sizes before you print it.\nDistance sensor: type the distance between its holes into the Distance eye's sizes."
+  },
+  {
+   "title": "Measure one metal horn",
+   "note": "Press a horn on a servo. Measure from the servo's flat bottom to the horn's outer face.\nTake that away from 45.5 mm. That is the thickness of the Horn shim, about 1.5 mm.\nType it into the shim's size, then print all 16. Without them the legs would bind."
+  },
+  {
+   "title": "Print one shin and try it",
+   "note": "Drop a servo into each pocket and a plain M4 nut into each hexagon.\nA servo should slide in by hand without rattling.\nToo tight or loose? Change Gap round each servo, then print the rest."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Prepare: set every servo to its middle",
+   "note": "Plug each servo into the servo tester, at 5 to 6 V.\nChoose the middle setting and wait until it stops.\nFrom now on, don't turn a servo's shaft by hand.\nA leg servo that is centred wrongly can make the feet hit each other, whatever the program allows.",
+   "show": [
+    "yaw_servo_r",
+    "yaw_servo_l",
+    "hip_servo_r",
+    "hip_servo_l",
+    "knee_servo_r",
+    "knee_servo_l",
+    "ankle_servo_r",
+    "ankle_servo_l",
+    "arm_servo_r",
+    "arm_servo_l",
+    "arm_r.elbow_servo",
+    "arm_l.elbow_servo",
+    "arm_r.finger_servo",
+    "arm_l.finger_servo",
+    "arm_r.thumb_servo",
+    "arm_l.thumb_servo"
+   ]
+  },
+  {
+   "title": "Prepare: test each servo without a signal",
+   "note": "With the tester still powering it, pull out only the servo's orange wire.\nTurn the shaft lightly with small pliers. It should be limp.\nSome copies hold their place instead. Mark those: switching off the signal can't release them, so don't use them.\nPut the wire back and set the servo to its middle again.",
+   "show": [
+    "yaw_servo_r",
+    "yaw_servo_l",
+    "hip_servo_r",
+    "hip_servo_l",
+    "knee_servo_r",
+    "knee_servo_l",
+    "ankle_servo_r",
+    "ankle_servo_l",
+    "arm_servo_r",
+    "arm_servo_l",
+    "arm_r.elbow_servo",
+    "arm_l.elbow_servo",
+    "arm_r.finger_servo",
+    "arm_l.finger_servo",
+    "arm_r.thumb_servo",
+    "arm_l.thumb_servo"
+   ]
+  },
+  {
+   "title": "Prepare: fit the metal horns",
+   "note": "Push a horn on each shaft so its four holes make an X, not a +.\nHold the horn still and fit the small middle screw that came with the servo.\nA printed orange shim lies on every horn. The screws of each joint go through it.\nOne tooth on the shaft is 14.4 degrees, so use the tooth that comes closest. Then trim every leg joint in the program to within 1 degree, before the first step.",
+   "moves": [
+    {
+     "add": "horns[0]",
+     "on": "yaw_servo_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[1]",
+     "on": "yaw_servo_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[2]",
+     "on": "hip_servo_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[3]",
+     "on": "hip_servo_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[4]",
+     "on": "knee_servo_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[5]",
+     "on": "knee_servo_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[6]",
+     "on": "ankle_servo_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[7]",
+     "on": "ankle_servo_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[8]",
+     "on": "arm_servo_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "horns[9]",
+     "on": "arm_servo_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_r.horns[0]",
+     "on": "arm_r.elbow_servo",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_r.horns[1]",
+     "on": "arm_r.finger_servo",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_r.horns[2]",
+     "on": "arm_r.thumb_servo",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_l.horns[0]",
+     "on": "arm_l.elbow_servo",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_l.horns[1]",
+     "on": "arm_l.finger_servo",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "arm_l.horns[2]",
+     "on": "arm_l.thumb_servo",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "shims[0]",
+     "on": "horns[0]",
+     "from": "-z"
+    },
+    {
+     "add": "shims[1]",
+     "on": "horns[1]",
+     "from": "-z"
+    },
+    {
+     "add": "shims[2]",
+     "on": "horns[2]",
+     "from": "+x"
+    },
+    {
+     "add": "shims[3]",
+     "on": "horns[3]",
+     "from": "-x"
+    },
+    {
+     "add": "shims[4]",
+     "on": "horns[4]",
+     "from": "+x"
+    },
+    {
+     "add": "shims[5]",
+     "on": "horns[5]",
+     "from": "-x"
+    },
+    {
+     "add": "shims[6]",
+     "on": "horns[6]",
+     "from": "+x"
+    },
+    {
+     "add": "shims[7]",
+     "on": "horns[7]",
+     "from": "-x"
+    },
+    {
+     "add": "shims[8]",
+     "on": "horns[8]",
+     "from": "+x"
+    },
+    {
+     "add": "shims[9]",
+     "on": "horns[9]",
+     "from": "-x"
+    },
+    {
+     "add": "arm_r.shims[0]",
+     "on": "arm_r.horns[0]",
+     "from": "+x"
+    },
+    {
+     "add": "arm_r.shims[1]",
+     "on": "arm_r.horns[1]",
+     "from": "-x"
+    },
+    {
+     "add": "arm_r.shims[2]",
+     "on": "arm_r.horns[2]",
+     "from": "-x"
+    },
+    {
+     "add": "arm_l.shims[0]",
+     "on": "arm_l.horns[0]",
+     "from": "-x"
+    },
+    {
+     "add": "arm_l.shims[1]",
+     "on": "arm_l.horns[1]",
+     "from": "+x"
+    },
+    {
+     "add": "arm_l.shims[2]",
+     "on": "arm_l.horns[2]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Leg: screw in two servos",
+   "note": "First push a plain M4 nut into both hexagons on the pocket floor.\nLead the cables into the channel, then drop the servos in.\n4 M3 × 10 screws with washers for each servo. Snug, not hard.\nLabel each cable: right knee, right ankle, and so on.",
+   "moves": [
+    {
+     "add": "knee_servo_r",
+     "on": "shin_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ankle_servo_r",
+     "on": "shin_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "knee_servo_l",
+     "on": "shin_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ankle_servo_l",
+     "on": "shin_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Leg: press in the ball bearings",
+   "note": "Two go in each thigh and one in each foot, from the inside.\nPress on the outer ring with your thumb or a clamp.\nEach should sit flush and still turn freely.",
+   "moves": [
+    {
+     "add": "bearings[0]",
+     "on": "thigh_r",
+     "from": "-y",
+     "slide": [
+      "10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[1]",
+     "on": "thigh_r",
+     "from": "-y",
+     "slide": [
+      "10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[2]",
+     "on": "thigh_l",
+     "from": "-y",
+     "slide": [
+      "-10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[3]",
+     "on": "thigh_l",
+     "from": "-y",
+     "slide": [
+      "-10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[4]",
+     "on": "foot_r",
+     "from": "+z",
+     "slide": [
+      "10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[5]",
+     "on": "foot_l",
+     "from": "+z",
+     "slide": [
+      "-10 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Leg: join the shin to the thigh",
+   "note": "The knee servo is the upper one. Hold the shin straight, in line with the thigh.\nOutside: 4 M3 × 8 screws into the horn, with a tiny drop of threadlocker.\nInside: an M4 × 12 screw and its thin washer go through the bearing into the nut, with a drop of threadlocker.\nTighten until nothing wobbles, but the bearing still turns.",
+   "moves": [
+    {
+     "add": "shin_r",
+     "on": "thigh_r",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[1]",
+     "on": "thigh_r",
+     "from": "-y",
+     "slide": [
+      "-16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "shin_l",
+     "on": "thigh_l",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[3]",
+     "on": "thigh_l",
+     "from": "-y",
+     "slide": [
+      "16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Leg: join the foot to the shin",
+   "note": "The left foot has two tabs, the right foot one.\nSet the foot square to the straight leg.\nOutside: 4 M3 × 10 screws. Inside: 1 M4 × 12 with its washer, as at the knee.",
+   "moves": [
+    {
+     "add": "foot_r",
+     "on": "shin_r",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[4]",
+     "on": "foot_r",
+     "from": "-y",
+     "slide": [
+      "-16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "foot_l",
+     "on": "shin_l",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[5]",
+     "on": "foot_l",
+     "from": "-y",
+     "slide": [
+      "16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Leg: glue on the soft sole",
+   "note": "Roughen both faces with sandpaper and wipe them.\nBrush contact cement on both. Wait until it's touch-dry, then press together.\nOpen a window: the cement gives off strong fumes.\nLeave the leg upside down until the glue has set. Bring both cables up behind the knee, with a loop so that it can bend.",
+   "moves": [
+    {
+     "add": "sole_r",
+     "on": "foot_r",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "sole_l",
+     "on": "foot_l",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Hip: screw the turning servos to the deck",
+   "note": "Lower both servos through the deck, horns first.\nThe shafts go toward the front.\n4 M3 × 8 screws with washers for each.",
+   "moves": [
+    {
+     "add": "yaw_servo_r",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "yaw_servo_l",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hip: lower the deck into the pelvis",
+   "note": "Lay a turning disc over each round opening.\nLower the deck until its legs stand on the floor.\nLook up through the openings. Turn the discs until their holes meet the horns' holes.",
+   "moves": [
+    {
+     "add": "disc_r",
+     "on": "pelvis",
+     "from": "+z"
+    },
+    {
+     "add": "disc_l",
+     "on": "pelvis",
+     "from": "+z"
+    },
+    {
+     "add": "deck",
+     "on": "pelvis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Hip: screw the deck from below",
+   "note": "Hold the deck in and turn everything upside down.\n8 M3 × 16 screws go through the floor into the deck's legs.",
+   "moves": [
+    {
+     "on": "pelvis",
+     "up": "-z"
+    }
+   ],
+   "do": {
+    "tool": "hex_key",
+    "on": "pelvis.deck_screws"
+   }
+  },
+  {
+   "title": "Hip: hang the two hip carriers",
+   "note": "First push a plain M4 nut into each hexagon.\nPut the round neck into the pelvis, with the open pocket facing outward.\nReach through the big hole: 4 M3 × 16 screws go through the disc into the horn.\nThe carrier should turn with the servo, without wobbling.",
+   "moves": [
+    {
+     "add": "carrier_r",
+     "on": "pelvis",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "carrier_l",
+     "on": "pelvis",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hip: screw in the two hip servos",
+   "note": "Lead the cable out first, through the slot at the back.\nSlide the servo in from the outside, its shaft toward the front.\n4 M3 × 10 screws with washers for each.",
+   "moves": [
+    {
+     "add": "hip_servo_r",
+     "on": "carrier_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hip_servo_l",
+     "on": "carrier_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "pelvis",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Hand: pin the finger bones together",
+   "note": "Print one finger first and try it. It should drop open and shut by its own weight.\nTight joint? Turn a 2 mm drill bit by hand through the hole in the tongue, not the fork.\nOrder: long bone, short bone, soft tip. Press a 2 × 10 mm pin through each joint.\nThe longest long bone makes the middle finger, the shortest the little finger.",
+   "moves": [
+    {
+     "add": "arm_r.tips[0]",
+     "on": "arm_r.middles[0]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[1]",
+     "on": "arm_r.middles[0]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.middles[0]",
+     "on": "arm_r.index",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[0]",
+     "on": "arm_r.index",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.tips[1]",
+     "on": "arm_r.middles[1]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[3]",
+     "on": "arm_r.middles[1]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.middles[1]",
+     "on": "arm_r.middle",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[2]",
+     "on": "arm_r.middle",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.tips[2]",
+     "on": "arm_r.middles[2]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[5]",
+     "on": "arm_r.middles[2]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.middles[2]",
+     "on": "arm_r.ring",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[4]",
+     "on": "arm_r.ring",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.tips[3]",
+     "on": "arm_r.middles[3]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[7]",
+     "on": "arm_r.middles[3]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.middles[3]",
+     "on": "arm_r.little",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[6]",
+     "on": "arm_r.little",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.tips[0]",
+     "on": "arm_l.middles[0]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[1]",
+     "on": "arm_l.middles[0]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.middles[0]",
+     "on": "arm_l.index",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[0]",
+     "on": "arm_l.index",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.tips[1]",
+     "on": "arm_l.middles[1]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[3]",
+     "on": "arm_l.middles[1]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.middles[1]",
+     "on": "arm_l.middle",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[2]",
+     "on": "arm_l.middle",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.tips[2]",
+     "on": "arm_l.middles[2]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[5]",
+     "on": "arm_l.middles[2]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.middles[2]",
+     "on": "arm_l.ring",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[4]",
+     "on": "arm_l.ring",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.tips[3]",
+     "on": "arm_l.middles[3]",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[7]",
+     "on": "arm_l.middles[3]",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.middles[3]",
+     "on": "arm_l.little",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[6]",
+     "on": "arm_l.little",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Hand: hang the fingers on the palm",
+   "note": "The side with the slanted ends faces the open side of the palm.\nPush the 44 mm pin through the palm and all four fingers.\nThe left hand is a mirror image. Keep the two sets apart.",
+   "moves": [
+    {
+     "add": [
+      "arm_r.index",
+      "arm_r.middle",
+      "arm_r.ring",
+      "arm_r.little"
+     ],
+     "on": "arm_r.palm",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.knuckle_rod",
+     "on": "arm_r.palm",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "arm_l.index",
+      "arm_l.middle",
+      "arm_l.ring",
+      "arm_l.little"
+     ],
+     "on": "arm_l.palm",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.knuckle_rod",
+     "on": "arm_l.palm",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Hand: build and mount the thumb",
+   "note": "A thumb is one long bone and one soft tip, with a pin in each joint.\n2 M3 × 10 screws hold the mount against the side of the palm.",
+   "moves": [
+    {
+     "add": "arm_r.tips[4]",
+     "on": "arm_r.thumb",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[9]",
+     "on": "arm_r.thumb",
+     "from": [
+      0.643,
+      0.299,
+      -0.705
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.thumb",
+     "on": "arm_r.mount",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_r.pins[8]",
+     "on": "arm_r.mount",
+     "from": [
+      0.643,
+      0.299,
+      -0.705
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_r.mount",
+     "on": "arm_r.palm",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.tips[4]",
+     "on": "arm_l.thumb",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[9]",
+     "on": "arm_l.thumb",
+     "from": [
+      -0.643,
+      0.299,
+      -0.705
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.thumb",
+     "on": "arm_l.mount",
+     "from": [
+      0,
+      -0.92,
+      -0.39
+     ]
+    },
+    {
+     "add": "arm_l.pins[8]",
+     "on": "arm_l.mount",
+     "from": [
+      -0.643,
+      0.299,
+      -0.705
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "arm_l.mount",
+     "on": "arm_l.palm",
+     "from": [
+      0,
+      -0.39,
+      0.92
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hand: thread the elastic down the backs",
+   "note": "One piece of elastic for each finger, along the groove at its back.\nKnot it in the pocket of the soft tip, with a drop of super glue gel.\nPull it just tight enough to open the finger, then knot it where it leaves the palm.\nToo tight only makes the servo work harder.",
+   "show": [
+    "arm_r.index",
+    "arm_r.palm",
+    "arm_l.index",
+    "arm_l.palm"
+   ]
+  },
+  {
+   "title": "Hand: thread the cords that close it",
+   "note": "Use fishing line, through the tunnels on the gripping side.\nStart with a knot in the first finger's tip, go up into the palm, through one end hole of the orange bar, and down the second finger to its tip.\nDo the same with the other two fingers and the bar's other end.\nTie a 20 cm cord to the bar's middle hole, and another through the thumb and its mount.",
+   "moves": [
+    {
+     "add": "arm_r.bar",
+     "on": "arm_r.palm",
+     "from": "-x"
+    },
+    {
+     "add": "arm_l.bar",
+     "on": "arm_l.palm",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Arm: screw two servos into the forearm",
+   "note": "Slide the servos into the box, shafts toward the wrist.\n4 M3 × 10 screws with washers for each.\nLead both cables through the gap to the elbow. Label them fingers and thumb.",
+   "moves": [
+    {
+     "add": "arm_r.finger_servo",
+     "on": "arm_r.fore",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_r.thumb_servo",
+     "on": "arm_r.fore",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.finger_servo",
+     "on": "arm_l.fore",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.thumb_servo",
+     "on": "arm_l.fore",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: screw the hand to the forearm",
+   "note": "4 M3 × 16 screws, from the gripping side.\nLet the two cords hang out toward the elbow.",
+   "moves": [
+    {
+     "add": "arm_r.palm",
+     "on": "arm_r.fore",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.palm",
+     "on": "arm_l.fore",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: tie the cords to the spools",
+   "note": "Turn each servo to one end with the servo tester, so that the other way pulls its cord toward the elbow.\nFeed the cord into the spool's side hole and knot it in the middle. The finger should be open, with no slack.\nThen 4 M3 × 8 screws hold each spool on its horn.\nTurn the servo slowly. All fingers should curl, and stop where they touch.\nUntil the cover is on, keep fingers away and turn the servo only with the tester.",
+   "moves": [
+    {
+     "add": "arm_r.spools[0]",
+     "on": "arm_r.horns[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_r.spools[1]",
+     "on": "arm_r.horns[2]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.spools[0]",
+     "on": "arm_l.horns[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.spools[1]",
+     "on": "arm_l.horns[2]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: cover the cord spools",
+   "note": "The cover keeps fingers out of the turning spools. Lead each cord through its own 5 mm opening.\n3 M3 × 8 screws: two at the elbow end, one through the round hole near the wrist.\nThe cords must not rub. To change a cord later, take only this cover off.\nNever run the hand with the cover off.",
+   "moves": [
+    {
+     "add": "arm_r.cover",
+     "on": "arm_r.fore",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.cover",
+     "on": "arm_l.fore",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: cover the palm",
+   "note": "The soft pad covers the cords and the bar.\n2 M3 × 8 screws. The orange bar must still slide.",
+   "moves": [
+    {
+     "add": "arm_r.pad",
+     "on": "arm_r.palm",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.pad",
+     "on": "arm_l.palm",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: screw in the elbow servo",
+   "note": "Shaft at the lower end, away from the body.\n4 M3 × 10 screws with washers for each.",
+   "moves": [
+    {
+     "add": "arm_r.elbow_servo",
+     "on": "arm_r.upper",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.elbow_servo",
+     "on": "arm_l.upper",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Arm: join the forearm to the elbow",
+   "note": "Hold the forearm straight forward, bent 90 degrees. That is this servo's middle.\n4 M3 × 8 screws into each horn.",
+   "moves": [
+    {
+     "add": "arm_r.fore",
+     "on": "arm_r.horns[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.fore",
+     "on": "arm_l.horns[0]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Head: fit the camera and sensor",
+   "note": "The camera goes into the right eye. Foam tape on its back, then the clip with 2 M3 × 8 screws.\nThe distance sensor goes into the left eye, with 4 M3 × 8 screws through its corners. Smaller board? Print a second Camera eye and Eye clip, set to its size.\nDon't bend the boards. Peel any clear film off the sensor.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "camera_eye",
+     "from": "+y"
+    },
+    {
+     "add": "sensor",
+     "on": "sensor_eye",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "eye_clips",
+     "on": "camera_eye",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Head: join the sensor to the camera",
+   "note": "4 thin wires: 3V3 to VIN (red), GND to GND (black)\nGPIO5 to SDA (green), GPIO6 to SCL (yellow)\nSolder them at the back, and tie them to the camera's clip with a small cable tie.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "green",
+      "yellow"
+     ],
+     "d": "0.9 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "camera",
+       "-7 mm",
+       "-8 mm",
+       "-1 mm"
+      ],
+      [
+       "camera",
+       "-7 mm",
+       "-3 mm",
+       "-1 mm"
+      ]
+     ],
+     "to": [
+      [
+       "sensor",
+       "-4 mm",
+       "10 mm",
+       "-1.6 mm"
+      ],
+      [
+       "sensor",
+       "4 mm",
+       "10 mm",
+       "-1.6 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Head: screw on the visor and eyes",
+   "note": "Lay both eyes in the visor from behind, then hold it against the face.\nLead the wires through the window into the head.\n2 M3 × 10 screws, one at each temple. To swap an eye later, take only these out.",
+   "moves": [
+    {
+     "add": [
+      "camera_eye",
+      "sensor_eye"
+     ],
+     "on": "visor",
+     "from": "+y"
+    },
+    {
+     "add": "visor",
+     "on": "head",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Power: solder the servo fuse board",
+   "note": "Solder 16 fuse holders and 16 pairs of pins. The pins sit in the middle, the two of a pair side by side: + and −.\nPut a resettable fuse behind every holder: 1.1 A for channels 0 to 11, 0.75 A for 12 to 15.\nRail: bare 14 AWG wire along both long edges, joined at one end. The power goes rail, resettable fuse, glass fuse, + pin.\nAll − pins are joined by one more 14 AWG wire.\nSolder both 1000 µF capacitors from the rail to −, the long leg to the rail.",
+   "show": [
+    "fuse_board"
+   ]
+  },
+  {
+   "title": "Power: check and label the fuse board",
+   "note": "Without fuses, the meter must not beep between any + and −.\nPush in 16 fast 3 A glass fuses. Now each + pin beeps with the rail.\nUpper row from the left: 0 to 7. Lower row: 8 to 15. Write it beside the pins.\nMark every + pin in red. A servo's plug also fits backward.",
+   "show": [
+    "fuse_board"
+   ]
+  },
+  {
+   "title": "Power: make the fused battery lead",
+   "note": "Do this before any other power wire. Keep the battery unplugged.\nSolder the plug's red wire to the 15 A fuse holder, at most 10 cm from the plug. Use 14 AWG wire.\nLeave 30 cm of red wire after the fuse. This fuse is meant to cut the power if a wire shorts.\nCheck + and − against the battery's plug. Cover every joint with heat-shrink.",
+   "show": [
+    "main_fuse",
+    "battery"
+   ]
+  },
+  {
+   "title": "Power: build the over-voltage guard",
+   "note": "If the 5 V line rises to about 5.8 V, this small board shorts it. That is meant to blow the 3 A branch fuse before the iPad is harmed.\nTL431: 2.2 kΩ from 5 V to its reference pin. From that pin to −, two 3.3 kΩ side by side. These three must be 1% resistors. Its anode goes to −.\nTL431 cathode: through 220 Ω to the base of the BC557. 470 Ω from that base to 5 V.\nBC557: emitter to 5 V, collector through 100 Ω to the gate of the BT151.\nBT151: anode to 5 V, cathode to −, with thick wire, standing at the edge away from the other parts. 1 kΩ and 100 nF from its gate to −.\nCheck each part's legs in its data sheet.",
+   "show": [
+    "guard"
+   ]
+  },
+  {
+   "title": "Power: add the heat sink and thermal cut-off",
+   "note": "If the 3 A fuse doesn't blow, the BT151 gets hot. The thermal cut-off is meant to open for good at 110 °C and stop the converter's power.\nCrimp a 20 AWG red wire to each of its ends. Never solder it: the heat would trip it.\nSlide a fibreglass sleeve over it, or wrap 3 layers of polyimide tape. Its case carries battery power, and the BT151's tab carries 5 V. They must never touch.\nOne M3 × 10 screw through the tab holds the heat sink behind it and, in a 5 mm metal P-clip, the thermal cut-off in front.\nCheck with the meter: the cut-off's two ends beep, but neither beeps with the tab.",
+   "moves": [
+    {
+     "add": "heat_sink",
+     "on": "guard",
+     "from": "+y"
+    },
+    {
+     "add": "heat_cutoff",
+     "on": "guard",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Power: tie the power parts onto the dock",
+   "note": "Work at the side with the low frames, seen from behind.\nLeft, from the top: over-voltage guard, red lever connector, black lever connector, 5 V converter, 3 A fuse.\nMiddle: low-battery cut-off, its terminals upward. Lower right: servo converter.\nStick each with foam tape, then add cable ties through the slots. No tie or tape may touch the heat sink.",
+   "moves": [
+    {
+     "add": "servo_power",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "ipad_power",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "fuse",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "guard",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "cutoff",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "plus",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "minus",
+     "on": "dock",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Power: wire the converters' inputs",
+   "note": "Servo converter: 14 AWG, red from the red lever connector, black from the black one.\nIt also has leads for a backup battery. Leave those empty and cover their ends.\n5 V converter: red from the red connector through the 3 A fuse, then the thermal cut-off, to IN+. Black to IN−.\nThe fuse sits close to the connector, where this thinner wire starts.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "2.5 mm",
+     "ends": [
+      "plug",
+      "screw"
+     ],
+     "from": [
+      "plus",
+      "-15 mm",
+      "4 mm",
+      "8 mm"
+     ],
+     "via": [
+      [
+       "36 mm",
+       "-18 mm",
+       "320 mm"
+      ],
+      [
+       "12 mm",
+       "-14 mm",
+       "292 mm"
+      ]
+     ],
+     "to": [
+      "servo_power",
+      "26 mm",
+      "-14 mm",
+      "17 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2.5 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "minus",
+      "-15 mm",
+      "4 mm",
+      "8 mm"
+     ],
+     "via": [
+      [
+       "16 mm",
+       "-14 mm",
+       "290 mm"
+      ]
+     ],
+     "to": [
+      "servo_power",
+      "26 mm",
+      "-8 mm",
+      "17 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      "plus",
+      "15 mm",
+      "4 mm",
+      "8 mm"
+     ],
+     "via": [
+      [
+       "75 mm",
+       "-20 mm",
+       "290 mm"
+      ]
+     ],
+     "to": [
+      "fuse",
+      "22 mm",
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      "fuse",
+      "-22 mm",
+      0,
+      "6 mm"
+     ],
+     "via": [
+      [
+       "8 mm",
+       "-20 mm",
+       "250 mm"
+      ],
+      [
+       "31 mm",
+       "-20 mm",
+       "292 mm"
+      ],
+      [
+       "31 mm",
+       "-19 mm",
+       "352 mm"
+      ]
+     ],
+     "to": [
+      "heat_cutoff",
+      0,
+      0,
+      "-6 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "heat_cutoff",
+      0,
+      0,
+      "6 mm"
+     ],
+     "via": [
+      [
+       "76 mm",
+       "-19 mm",
+       "352 mm"
+      ],
+      [
+       "76 mm",
+       "-19 mm",
+       "292 mm"
+      ]
+     ],
+     "to": [
+      "ipad_power",
+      "24 mm",
+      "8 mm",
+      "12 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "minus",
+      "15 mm",
+      "-4 mm",
+      "8 mm"
+     ],
+     "via": [
+      [
+       "74 mm",
+       "-20 mm",
+       "284 mm"
+      ]
+     ],
+     "to": [
+      "ipad_power",
+      "24 mm",
+      "-6 mm",
+      "12 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Power: set the low-battery cut-off",
+   "note": "Join the battery lead to its battery terminals. Follow the + and − marks on the module.\nChoose the mode for discharging (OUT). Set it to switch off at 9.9 V, and on again at 11.1 V.\nRead its relay: best is 30 A, and 20 A at 14 V DC is the least. If it says less, don't use it.\nIt is meant to stop the robot before the battery is damaged. The alarm warns you earlier, at 10.5 V.\nIt only switches on at 11.1 V or more, so a half-used battery may not start the robot.\nUnplug the battery.",
+   "show": [
+    "cutoff"
+   ]
+  },
+  {
+   "title": "Power: set and measure both converters",
+   "note": "Nothing may be connected to their outputs yet.\nJoin the cut-off's output to the two lever connectors, then plug in the battery.\nServo converter: set it to 6.0 V and measure it. 5 V converter: it must read 4.9 to 5.25 V.\nA wrong voltage can ruin the iPad. If one is wrong, don't use that converter.\nHot or smelly? Unplug at once. Unplug the battery when done.",
+   "show": [
+    "servo_power",
+    "ipad_power",
+    "cutoff"
+   ]
+  },
+  {
+   "title": "Power: test the 5 V converter under load",
+   "note": "Do this before the iPad is ever connected. The battery gives up to 12.6 V, and this converter must hold that back by itself. The guard is only the backup.\nCharge an old phone or a power bank from the converter's own USB socket for 15 minutes, and stay with it.\nThe meter must stay between 4.9 and 5.25 V all the time. If not, throw that converter away.\nThen unplug the battery and take the lead off.",
+   "show": [
+    "ipad_power"
+   ]
+  },
+  {
+   "title": "Power: test the over-voltage guard",
+   "note": "Do this before the iPad is ever connected. Nothing else may be on the guard.\nSet the servo converter to 5.2 V. Join it to the guard through the 10 Ω, 5 W resistor. The guard must still read about 5.2 V.\nNow measure the TL431's reference pin to −: 2.18 to 2.28 V. Then it trips between 5.5 and 6.1 V. Another value means a wrong resistor.\nUnplug, set the converter to 7.4 V and try again. The guard must read under 2 V. The resistor gets hot, so test only for seconds.\nUnplug the battery. Set the servo converter back to 6.0 V and measure it again.\nDoes the guard ever trip at switch-on later? Leave the iPad out until someone has looked at the 5 V line with an oscilloscope.",
+   "show": [
+    "guard",
+    "servo_power"
+   ]
+  },
+  {
+   "title": "Power: connect the guard to the 5 V converter",
+   "note": "5 V converter OUT+ to the guard's + (red), OUT− to its − (black). 20 AWG wire.\nEverything that needs 5 V starts from the guard, never from the converter.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      [
+       "ipad_power",
+       "-26 mm",
+       "-10 mm",
+       "12 mm"
+      ],
+      [
+       "ipad_power",
+       "-26 mm",
+       "-5 mm",
+       "12 mm"
+      ]
+     ],
+     "via": [
+      [
+       "20 mm",
+       "-14 mm",
+       "293 mm"
+      ],
+      [
+       "31 mm",
+       "-13 mm",
+       "330 mm"
+      ],
+      [
+       "36 mm",
+       "-14 mm",
+       "352 mm"
+      ]
+     ],
+     "to": [
+      [
+       "guard",
+       "4 mm",
+       "11 mm",
+       "3 mm"
+      ],
+      [
+       "guard",
+       "7 mm",
+       "11 mm",
+       "3 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electronics: prepare the USB-C socket",
+   "note": "Solder one 22 kΩ resistor from CC1 to the 5 V pin, and one from CC2 to the 5 V pin.\nRemove any 5.1 kΩ resistors from CC1 and CC2 to ground, if your board has them.\nThis socket is only for the iPad's cable. Never plug a charger or a PC into it.",
+   "show": [
+    "socket"
+   ]
+  },
+  {
+   "title": "Electronics: tie the boards onto the dock",
+   "note": "Top middle: servo driver. Right: ESP32-S3, upright, with its USB ports upward.\nThe USB-C socket goes between those two, with its opening upward.\nUse foam tape, two layers under the socket, then cable ties through the slots.",
+   "moves": [
+    {
+     "add": "driver",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "controller",
+     "on": "dock",
+     "from": "+y"
+    },
+    {
+     "add": "socket",
+     "on": "dock",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Electronics: wire 5 V to the ESP32-S3",
+   "note": "Red: the guard's + to the diode, then a small 3-way lever connector, then the board's 5V pin. The diode's stripe points toward the ESP32-S3.\nThe connector's third place is for the camera's red wire, later.\nBlack: the guard's − to GND.\nThe diode is meant to keep a PC's power out of the converter and iPad when you plug the board into your PC.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      [
+       "guard",
+       "11 mm",
+       "11 mm",
+       "3 mm"
+      ],
+      [
+       "guard",
+       "14 mm",
+       "11 mm",
+       "3 mm"
+      ]
+     ],
+     "via": [
+      [
+       "33 mm",
+       "-10 mm",
+       "352 mm"
+      ],
+      [
+       "0 mm",
+       "-10 mm",
+       "347 mm"
+      ],
+      [
+       "-34 mm",
+       "-10 mm",
+       "300 mm"
+      ]
+     ],
+     "to": [
+      [
+       "controller",
+       "-28 mm",
+       "11 mm",
+       "10 mm"
+      ],
+      [
+       "controller",
+       "-23 mm",
+       "11 mm",
+       "10 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electronics: join ESP32-S3 and servo driver",
+   "note": "3V3 to VCC (red), GND to GND (black)\nGPIO8 to SDA (green), GPIO9 to SCL (yellow)\nNever put 5 V or 6 V on VCC. It would reach the ESP32-S3's pins.\nLeave the servo driver's own V+ terminal empty.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "green",
+      "yellow"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "controller",
+       "4 mm",
+       "11 mm",
+       "10 mm"
+      ],
+      [
+       "controller",
+       "14 mm",
+       "11 mm",
+       "10 mm"
+      ]
+     ],
+     "to": [
+      [
+       "driver",
+       "-29 mm",
+       "-6 mm",
+       "15 mm"
+      ],
+      [
+       "driver",
+       "-29 mm",
+       "3 mm",
+       "15 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electronics: wire the servo off switch",
+   "note": "GPIO10 to the servo driver's OE pin (blue).\nSolder a 2.2 kΩ resistor between OE and VCC on the driver.\nIt is meant to switch all servos off while the ESP32-S3 starts or resets. Your program has to pull GPIO10 low before any servo moves.",
+   "wires": [
+    {
+     "color": "blue",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "controller",
+      0,
+      "11 mm",
+      "10 mm"
+     ],
+     "to": [
+      "driver",
+      "-29 mm",
+      "7 mm",
+      "15 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electronics: wire the iPad's USB-C socket",
+   "note": "D− to GPIO19 (white), D+ to GPIO20 (green)\n5 V straight to the guard's + (red), GND to its − (black). Not through the diode.\nThe ESP32-S3's own port marked USB shares these two pins. Leave it empty, and program through the port marked UART or COM.",
+   "wires": [
+    {
+     "color": [
+      "white",
+      "green"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      [
+       "controller",
+       "20 mm",
+       "11 mm",
+       "10 mm"
+      ],
+      [
+       "controller",
+       "23 mm",
+       "11 mm",
+       "10 mm"
+      ]
+     ],
+     "to": [
+      [
+       "socket",
+       "-9 mm",
+       "-5 mm",
+       "5 mm"
+      ],
+      [
+       "socket",
+       "-9 mm",
+       "-2 mm",
+       "5 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      [
+       "guard",
+       "11 mm",
+       "5 mm",
+       "3 mm"
+      ],
+      [
+       "guard",
+       "14 mm",
+       "5 mm",
+       "3 mm"
+      ]
+     ],
+     "via": [
+      [
+       "33 mm",
+       "-8 mm",
+       "350 mm"
+      ],
+      [
+       "0 mm",
+       "-8 mm",
+       "347 mm"
+      ],
+      [
+       "-32 mm",
+       "-10 mm",
+       "352 mm"
+      ]
+     ],
+     "to": [
+      [
+       "socket",
+       "-9 mm",
+       "2 mm",
+       "5 mm"
+      ],
+      [
+       "socket",
+       "-9 mm",
+       "5 mm",
+       "5 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Electronics: lead a cable up for the camera",
+   "note": "Red (5 V): into the free place of the small lever connector, after the diode.\nBlack: to a GND pin.\nGPIO17 to the camera's RX (white), GPIO18 to its TX (blue)\nMake all four about 45 cm long, so that 25 cm hangs loose at the neck. Red and black are 22 AWG.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "white",
+      "blue"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "controller",
+       "-14 mm",
+       "11 mm",
+       "10 mm"
+      ],
+      [
+       "controller",
+       "-8 mm",
+       "11 mm",
+       "10 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-32 mm",
+       "-13 mm",
+       "346 mm"
+      ],
+      [
+       "31 mm",
+       "-10 mm",
+       "350 mm"
+      ],
+      [
+       "31 mm",
+       "-6 mm",
+       "395 mm"
+      ]
+     ],
+     "to": [
+      [
+       "29 mm",
+       "-8 mm",
+       "428 mm"
+      ],
+      [
+       "33 mm",
+       "-8 mm",
+       "428 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Power: mount the servo fuse board",
+   "note": "Lay the clear plastic sheet in the holder. It keeps the soldered side from touching anything.\nScrew the board over it with 4 M3 × 8 screws, fuses facing you.\nScrew the holder to the dock's four posts with 4 M3 × 10 screws. The fuses face backward, so you can reach them once the back is off.",
+   "moves": [
+    {
+     "add": "fuse_holder",
+     "on": "dock",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sheet",
+     "on": "fuse_holder",
+     "from": "+y"
+    },
+    {
+     "add": "fuse_board",
+     "on": "fuse_holder",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Power: connect the servo fuse board",
+   "note": "14 AWG: servo converter's red output to the rail, black output to −.\n1 thin black wire: the board's − to the servo driver's GND. Without it the servos twitch.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "2.5 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      [
+       "servo_power",
+       "-27 mm",
+       "-2 mm",
+       "14 mm"
+      ],
+      [
+       "servo_power",
+       "-27 mm",
+       "4 mm",
+       "14 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "-6 mm",
+       "268 mm"
+      ]
+     ],
+     "to": [
+      [
+       "fuse_board",
+       "58 mm",
+       "8 mm",
+       "3 mm"
+      ],
+      [
+       "fuse_board",
+       "58 mm",
+       "2 mm",
+       "3 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "plug"
+     ],
+     "from": [
+      "fuse_board",
+      "54 mm",
+      "3 mm",
+      "3 mm"
+     ],
+     "via": [
+      [
+       "-31 mm",
+       "-4 mm",
+       "340 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "-29 mm",
+      "11 mm",
+      "15 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chest: fit the spring and iPad lock",
+   "note": "Stand the small spring on the peg at the right.\nSet the orange lever between its two ears, its round seat on the spring.\n1 M3 × 10 screw from each side, just loose enough to turn.\nPress the arm over the spring. The hook should lift and spring back.",
+   "moves": [
+    {
+     "add": "spring",
+     "on": "dock",
+     "from": "+z"
+    },
+    {
+     "add": "lever",
+     "on": "dock",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Chest: screw on the cable cradle",
+   "note": "It goes inside the front shell, under the iPad's ledge.\n2 M3 × 8 screws in the long slots, a little loose for now.\nYou set its height later, with the real plug in place.",
+   "moves": [
+    {
+     "add": "cradle",
+     "on": "front",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Chest: screw the dock into the front shell",
+   "note": "The boards face backward.\n4 M3 × 8 screws, one near each corner.",
+   "moves": [
+    {
+     "add": "dock",
+     "on": "front",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Chest: fit shoulder servos and switch in the back",
+   "note": "Push each servo out through its pad from the inside, shaft upward.\n4 M3 × 10 screws with washers for each, from the inside.\nSnap the switch in from outside.",
+   "moves": [
+    {
+     "add": "arm_servo_r",
+     "on": "back",
+     "from": "-y",
+     "slide": [
+      "-20 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_servo_l",
+     "on": "back",
+     "from": "-y",
+     "slide": [
+      "20 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "switch",
+     "on": "back",
+     "from": "+y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Chest: wind up the iPad cable",
+   "note": "Do this inside the back shell, on its two posts.\nLeave the USB-C end free as far as the socket, and the L end as far as the iPad.\nHold the coil with two cable ties.",
+   "moves": [
+    {
+     "add": "coil",
+     "on": "back",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Join: legs to the hips",
+   "note": "Turn the hips upside down. The right foot's tab goes between the left foot's two tabs.\nSlide each thigh over its hip so that it hangs straight.\nOutside: 4 M3 × 8 screws into the horn. Inside: 1 M4 × 12 with its washer, as at the knee.\nLead the knee and ankle cables up into the pelvis, with a loop at the hip.",
+   "moves": [
+    {
+     "on": "pelvis",
+     "up": "-z"
+    },
+    {
+     "add": "thigh_r",
+     "on": "carrier_r",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[0]",
+     "on": "thigh_r",
+     "from": "-y",
+     "slide": [
+      "-16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "thigh_l",
+     "on": "carrier_l",
+     "from": "-z"
+    },
+    {
+     "add": "pivots[2]",
+     "on": "thigh_l",
+     "from": "-y",
+     "slide": [
+      "16 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: fit the main fuse and the battery",
+   "note": "Turn the robot upright. Hold it, or lean it safely.\nTie the 15 A fuse holder to the deck, just in front of the battery, with two cable ties.\nThread the strap through both slots and round the battery.\nLeave the battery unplugged.",
+   "moves": [
+    {
+     "on": "pelvis",
+     "up": "+z"
+    },
+    {
+     "add": "main_fuse",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "battery",
+     "on": "deck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Join: put the front of the chest on",
+   "note": "Lower it over the pelvis.\n1 M3 × 8 screw at the bottom of each side.\nPull the six leg cables up through the opening in the middle of the pelvis.",
+   "moves": [
+    {
+     "add": "front",
+     "on": "pelvis",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: connect the leg servos",
+   "note": "Add an extension lead to each hip, knee and ankle cable.\n0 right turn, 1 left turn\n2 right hip, 3 left hip\n4 right knee, 5 left knee\n6 right ankle, 7 left ankle\nLift the orange pin out of each plug and cover it with heat-shrink. It goes to the driver's PWM row.\nThe rest goes on the fuse board, at the same number: red to +, brown to −. It also fits backward, so check each one.",
+   "wires": [
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "yaw_servo_r",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-26.2 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "yaw_servo_r",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-44.45 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "yaw_servo_l",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-22.7 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "yaw_servo_l",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-31.75 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "hip_servo_r",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-19.2 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "hip_servo_r",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-19.05 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "hip_servo_l",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-15.7 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "hip_servo_l",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-6.35 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "knee_servo_r",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-12.2 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "knee_servo_r",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "6.35 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "knee_servo_l",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-8.7 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "knee_servo_l",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "19.05 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "ankle_servo_r",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-5.2 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "46.5 mm",
+       "28 mm",
+       "82 mm"
+      ],
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "ankle_servo_r",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "31.75 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "46.5 mm",
+       "28 mm",
+       "82 mm"
+      ],
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "ankle_servo_l",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "-1.7 mm",
+      "9 mm",
+      "15 mm"
+     ],
+     "via": [
+      [
+       "-46.5 mm",
+       "28 mm",
+       "82 mm"
+      ],
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ],
+      [
+       "58 mm",
+       "14.2 mm",
+       "322 mm"
+      ],
+      [
+       "36 mm",
+       "-12 mm",
+       "345 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "ankle_servo_l",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "44.45 mm",
+      "3.4 mm",
+      "10 mm"
+     ],
+     "via": [
+      [
+       "-46.5 mm",
+       "28 mm",
+       "82 mm"
+      ],
+      [
+       "0 mm",
+       "16 mm",
+       "172 mm"
+      ],
+      [
+       "0 mm",
+       "12 mm",
+       "187 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "188 mm"
+      ],
+      [
+       "27 mm",
+       "-36 mm",
+       "206 mm"
+      ],
+      [
+       "27 mm",
+       "-28 mm",
+       "211 mm"
+      ],
+      [
+       "41 mm",
+       "-6 mm",
+       "219 mm"
+      ],
+      [
+       "43 mm",
+       "14 mm",
+       "226 mm"
+      ],
+      [
+       "47 mm",
+       "20 mm",
+       "234 mm"
+      ],
+      [
+       "60 mm",
+       "17 mm",
+       "246 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Join: plug in the shoulder servos",
+   "note": "8 right shoulder, 9 left shoulder\nCover the lifted orange pin with heat-shrink. It goes to the driver.\nThe rest goes on the fuse board, at 8 and 9: red to +, brown to −.\nLeave enough cable that the back shell can lie open beside the robot.",
+   "wires": [
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "arm_servo_r",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "1.8 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "arm_servo_r",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-44.45 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "arm_servo_l",
+      "-30.5 mm",
+      "3 mm",
+      "5 mm"
+     ],
+     "to": [
+      "driver",
+      "5.3 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "arm_servo_l",
+      "-30.5 mm",
+      "-1 mm",
+      "5 mm"
+     ],
+     "to": [
+      "fuse_board",
+      "-31.75 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Join: lead out the cables for the arms",
+   "note": "6 extension leads. Cover each lifted orange pin with heat-shrink. It goes to the driver.\nThe rest goes on the fuse board, at the same number: red to +, brown to −.\n10 right elbow, 11 left elbow\n12 right fingers, 13 left fingers\n14 right thumb, 15 left thumb\nPush three ends out through the hole under each shoulder.",
+   "wires": [
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "-3 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "40 mm",
+       "14 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "8.8 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "-3 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "62 mm",
+       "14 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "-19.05 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "-3 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "-40 mm",
+       "14 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "12.3 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "-3 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "-62 mm",
+       "14 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "-6.35 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "0 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "40 mm",
+       "16 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "15.8 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "0 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "62 mm",
+       "16 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "6.35 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "0 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "-40 mm",
+       "16 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "19.3 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "0 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "-62 mm",
+       "16 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "19.05 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "3 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "40 mm",
+       "18 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "22.8 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "83 mm",
+      "3 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "62 mm",
+       "18 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "31.75 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "3 mm",
+      "326 mm"
+     ],
+     "via": [
+      [
+       "-40 mm",
+       "18 mm",
+       "334 mm"
+      ]
+     ],
+     "to": [
+      "driver",
+      "26.3 mm",
+      "9 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "color": [
+      "#6b4a2b",
+      "red"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "-83 mm",
+      "3 mm",
+      "322 mm"
+     ],
+     "via": [
+      [
+       "-62 mm",
+       "18 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "fuse_board",
+      "44.45 mm",
+      "-3.4 mm",
+      "10 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Join: wire the main switch and cut-off",
+   "note": "Lay the back beside the robot. Keep the battery unplugged. Use 14 AWG wire.\nRed: 15 A fuse to the switch, the switch to the cut-off's battery +, its output + to the red lever connector.\nSo the switch also turns off the cut-off itself, which would slowly empty the battery.\nBlack: battery plug to the cut-off's battery −, its output − to the black lever connector.\nSlide heat-shrink over the switch's joints. Switch it off.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "2.5 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "battery",
+      "37.5 mm",
+      "-5 mm",
+      "9 mm"
+     ],
+     "via": [
+      [
+       "42 mm",
+       "-12 mm",
+       "219 mm"
+      ]
+     ],
+     "to": [
+      "main_fuse",
+      "22.5 mm",
+      0,
+      "8 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.5 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "main_fuse",
+      "-22.5 mm",
+      0,
+      "8 mm"
+     ],
+     "via": [
+      [
+       "-44 mm",
+       "-10 mm",
+       "226 mm"
+      ],
+      [
+       "-58 mm",
+       "14.2 mm",
+       "236 mm"
+      ],
+      [
+       "-58 mm",
+       "14.2 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "switch",
+      "-7 mm",
+      0,
+      "-22 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2.5 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "battery",
+      "-37.5 mm",
+      "-5 mm",
+      "12 mm"
+     ],
+     "via": [
+      [
+       "-55 mm",
+       "14.2 mm",
+       "236 mm"
+      ],
+      [
+       "-55 mm",
+       "14.2 mm",
+       "322 mm"
+      ]
+     ],
+     "to": [
+      "cutoff",
+      "22 mm",
+      "-15 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.5 mm",
+     "ends": [
+      "solder",
+      "screw"
+     ],
+     "from": [
+      "switch",
+      "7 mm",
+      0,
+      "-22 mm"
+     ],
+     "to": [
+      "cutoff",
+      "22 mm",
+      "-7 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.5 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      "cutoff",
+      "22 mm",
+      "2 mm",
+      "18 mm"
+     ],
+     "to": [
+      "plus",
+      "-15 mm",
+      "-4 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2.5 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      "cutoff",
+      "22 mm",
+      "10 mm",
+      "18 mm"
+     ],
+     "via": [
+      [
+       "34 mm",
+       "-12 mm",
+       "330 mm"
+      ]
+     ],
+     "to": [
+      "minus",
+      "-15 mm",
+      "-4 mm",
+      "8 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Join: test the power without the iPad",
+   "note": "Keep the battery unplugged. Pull the six arm leads off the fuse board, and tape the camera's red wire end.\nUnplug the ten other servos too. Then plug in the battery and switch on.\nEvery + pin on the fuse board should read 6.0 V, and the USB-C socket's 5 V pin 4.9 to 5.25 V.\nHold the ESP32-S3's reset button: OE on the servo driver must read 2.4 V or more. Do this before any servo is plugged in.\nSomething hot, smelling or wrong? Switch off and unplug at once.\nAll fine: switch off and unplug the battery. Then test one servo at a time, and switch off before you plug in the next.\nAt the end, with the battery unplugged, put the six arm leads back: red to +, brown to −.",
+   "show": [
+    "servo_power",
+    "ipad_power",
+    "fuse",
+    "guard",
+    "cutoff",
+    "plus",
+    "minus",
+    "driver",
+    "controller",
+    "socket",
+    "fuse_board",
+    "battery",
+    "switch",
+    "main_fuse"
+   ]
+  },
+  {
+   "title": "Join: plug the iPad cable into its socket",
+   "note": "Hold the back shell close and plug the USB-C end into the socket.\nLead the L end down past the dock's lower edge and out through the chest.",
+   "wires": [
+    {
+     "color": "#3a3d44",
+     "d": "4.5 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "coil",
+      "-59 mm",
+      0,
+      "9 mm"
+     ],
+     "to": [
+      "socket",
+      "11 mm",
+      0,
+      "3 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Join: close the body with the back shell",
+   "note": "Tuck the wires in so that none is pinched or rests on a converter.\n1 M3 × 8 screw halfway up each side. The bottom is held by the battery door's screws.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "pelvis",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: screw on the battery door",
+   "note": "2 M3 × 10 screws, through the door and shell into the pelvis.\nLater, the battery comes out here for charging.",
+   "moves": [
+    {
+     "add": "door",
+     "on": "back",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: drop in the iPad button",
+   "note": "Push the orange button up into its guide from inside the head.\nIt must slide freely. No glue here.",
+   "moves": [
+    {
+     "add": "button",
+     "on": "head",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Join: screw the head on",
+   "note": "First plug the four wires into the camera board: red to 5V, black to GND, white to RX, blue to TX.\nLower it so that the button lands on the lever's arm.\n4 M3 × 8 screws: one at the top of each side, two at the back.\nPress the button. The hook in the middle should lift.",
+   "moves": [
+    {
+     "add": "head",
+     "on": "front",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: screw the arms to the shoulders",
+   "note": "The arm hangs straight down with the servo in its middle.\n4 M3 × 8 screws into each horn, through the deep holes above the box.",
+   "moves": [
+    {
+     "add": "arm_r.upper",
+     "on": "horns[8]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "arm_l.upper",
+     "on": "horns[9]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Join: plug in the arms",
+   "note": "Plug each arm's three cables into the leads that come out under its shoulder.\nMatch the labels. Leave a loop at the elbow and the shoulder, and hold it with cable ties.\nSwing the arm by hand with the power off. No cable may pull tight.\nThe program has to follow the rules in the step Use: give your program these rules.",
+   "show": [
+    "arm_r.elbow_servo",
+    "arm_l.elbow_servo",
+    "arm_r.finger_servo",
+    "arm_l.finger_servo",
+    "arm_r.thumb_servo",
+    "arm_l.thumb_servo"
+   ]
+  },
+  {
+   "title": "Join: test a jammed servo of each kind",
+   "note": "Do this without the iPad, with a test program on the ESP32-S3: one turn, hip, knee, ankle, shoulder, elbow, finger and thumb servo, one at a time.\nFirst with the 2 second jam rule in the program: block the servo with a wooden spoon, never with fingers. It must go limp by itself after 2 seconds. This rule is the real protection.\nThen once without the rule, on one spare MG996R in place of a knee servo, never on one of each kind: it can ruin the servo. The resettable fuse is only the backup: a cold 1.1 A one can take up to 2 minutes.\nSwitch off at once if it takes longer, smells, or gets too hot to touch.",
+   "show": [
+    "yaw_servo_r",
+    "yaw_servo_l",
+    "hip_servo_r",
+    "hip_servo_l",
+    "knee_servo_r",
+    "knee_servo_l",
+    "ankle_servo_r",
+    "ankle_servo_l",
+    "arm_servo_r",
+    "arm_servo_l",
+    "arm_r.elbow_servo",
+    "arm_l.elbow_servo",
+    "arm_r.finger_servo",
+    "arm_l.finger_servo",
+    "arm_r.thumb_servo",
+    "arm_l.thumb_servo"
+   ]
+  },
+  {
+   "title": "Join: time how long the hips last",
+   "note": "Hold the robot by the body and let it walk on the spot, without the iPad. Stop the clock when a hip goes limp, or at 5 minutes.\nThe hip servos work near their limit. A hip's fuse may switch off within a minute or so of steady walking, and then the robot falls.\nLet everything cool for 10 minutes and do it twice more. Half of the shortest time is the longest burst your program may allow.\nThen time standing still the same way. Standing also loads the hips. Until you know that time, let it rest held by the body or sitting.\nNever fit a bigger fuse. It would no longer catch a jammed servo.",
+   "show": [
+    "hip_servo_r",
+    "hip_servo_l"
+   ]
+  },
+  {
+   "title": "Use: check the iPad before it goes in",
+   "note": "Look at it from the side. Is the screen lifting, or the case bulging?\nThen its battery is swollen. Don't charge it, press on it or use it in the robot.\nOnce it's in, don't leave it charging unattended.",
+   "show": [
+    "ipad"
+   ]
+  },
+  {
+   "title": "Use: give your program these rules",
+   "note": "Start: servos stay off (GPIO10 high) until someone presses start. Power can come back by itself after a cut-off.\nWatchdog: if the program stops or the iPad is silent for 1 second, servos off.\nJoints, from straight legs: thigh 10 to 50 degrees forward, knee bent 18 to 75, shin 5 back to 30 forward, hip turn 5 each way.\nArms: elbow bent 25 to 105 degrees, shoulder at most 40 back. Close a hand only with the elbow bent 55 or more and the upper arm straight down or forward, or it grabs the body.\nFeet: both flat, at most 32 mm apart front to back, 16 mm while a hip is turned.\nGrip: relax after 5 seconds.\nJam: a servo can't report one. So give every move a 2 second limit, then switch that servo off. The legs of a standing robot may hold on longer, but only for half of the standing time that you measured. Then it sits down.\nWalking: a few steps, then sit and rest at least as long. Add up how long the hips have worked, and stop well before the time that you measured.\nLow battery: sit down.",
+   "show": [
+    "controller"
+   ]
+  },
+  {
+   "title": "Use: plug the cable into the iPad",
+   "note": "Switch the robot off first.\nStart Linux on the iPad from your PC. It keeps running when you unplug it.\nPull the L end out through the chest and plug it into the iPad.\nThe cable leaves toward the right.",
+   "moves": [
+    {
+     "add": "plug",
+     "on": "ipad",
+     "from": "-z"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#3a3d44",
+     "d": "4.5 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "plug",
+      "28 mm",
+      0,
+      "-6 mm"
+     ],
+     "via": [
+      [
+       "60 mm",
+       "-24 mm",
+       "212 mm"
+      ],
+      [
+       "70 mm",
+       "6 mm",
+       "232 mm"
+      ]
+     ],
+     "to": [
+      "coil",
+      "59 mm",
+      0,
+      "9 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Use: click the iPad into the chest",
+   "note": "Lower edge first, behind the lip. Feed the cable in as you go.\nPress the top until the hook clicks over it.\nSet the cradle so that it just touches the plug, and tighten its screws.\nTo take it out: press the orange shoulder button, tilt the iPad out and unplug it.",
+   "moves": [
+    {
+     "add": "ipad",
+     "on": "front",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Use: plug in the alarm before every run",
+   "note": "Set the low-voltage alarm to 3.5 V per cell.\nPlug it into the battery's small white balance plug, its − pin on the black wire. Then plug in the battery.\nClose the battery door with the alarm inside. You should still hear it.\nWhen it beeps, sit the robot down, switch off and unplug the battery. If the cut-off trips first, the robot goes limp and falls, and power may return by itself.",
+   "show": [
+    "battery",
+    "door"
+   ]
+  },
+  {
+   "title": "Use: give it its first stand",
+   "note": "Work on the floor, not on a table, and away from small children.\nHold it by the body for every first move, with something soft under it.\nTry one joint at a time, slowly. Keep your fingers out of the knees, hips, elbows and cord spools.\nTrim every leg joint first. The program rules alone don't protect a servo that is centred wrongly.\nStop if a servo buzzes loudly or gets hot.\nAny full-screen picture on the iPad becomes its clothes.\nAfter every use, switch off, then unplug the battery and the alarm. Both slowly empty it.",
+   "show": [
+    "pelvis"
+   ]
+  },
+  {
+   "title": "Use: walk only in short bursts",
+   "note": "A hip may switch itself off without warning, and the robot falls. So it can only walk a little at a time.\nHold it, or keep it on a loose tether from above, whenever it walks. Never let it walk alone.\nRest it after every few steps. Hips too warm to hold? Let them cool for 10 minutes.\nNever fit a bigger fuse to make it walk longer.\nLater, stronger DS3218 servos may fit at the hips. Shops list them at 40 × 20 × 40.5 mm, but not their hole spacing, so measure first. Their fuses then have to be chosen anew.",
+   "show": [
+    "hip_servo_r",
+    "hip_servo_l"
+   ]
+  },
+  {
+   "title": "Use: check the iPad's heat after 20 minutes",
+   "note": "Let the robot run for 20 minutes, then switch off and take the iPad out.\nMeasure its back in several places.\nOver 45 °C? Stop using it in the robot. Give the iPad less work or more air first.\nRepeat this on a hot day.",
+   "show": [
+    "ipad"
+   ]
+  },
+  {
+   "title": "Use: charge the battery outside the robot",
+   "note": "Switch off. Take off the battery door, then unplug and slide out the battery.\nCharge it in the bag with the balance charger, and stay with it.\nAny cell under 3.0 V? Don't charge it. Take the battery to an e-waste or battery collection point.\nUnplug the battery and the alarm after every use, even when you don't charge. The robot and the alarm both slowly empty it.\nDon't use a swollen, dented or hot battery again.",
+   "show": [
+    "battery",
+    "switch"
+   ]
+  }
+ ],
+ "flexible": [
+  "plug",
+  "lever"
+ ]
+}

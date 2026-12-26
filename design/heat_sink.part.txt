@@ -1,0 +1,11 @@
+partdown 3
+part "Heat sink" {
+  bought
+  designation "Aluminium heat sink for one TO-220 part, about 20 x 15 x 10 mm"
+  material "6061-T6"
+  color "#b9bec4"
+  // rough: heat sinks of this size differ a little. It stands 5 clear of the board.
+  sketch plan on xy { base = rect(20 mm, 2 mm, center: [0, -1.1 mm]) + repeat(rect(1.2 mm, 8 mm, center: [0, -6 mm]), at: [[-9.4 mm, 0], [-4.7 mm, 0], [0, 0], [4.7 mm, 0], [9.4 mm, 0]]) }
+  sink = extrude(plan, 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

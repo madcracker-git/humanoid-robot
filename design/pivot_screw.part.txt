@@ -1,0 +1,20 @@
+partdown 3
+part "Pivot screw" {
+  bought
+  designation "M4 x 12 button head screw with a 1 mm thick, 7 mm wide shim washer and a plain nut, held with thread locker"
+  material "304 stainless"
+  color "#b9bcc1"
+  // The head bears on the bearing's inner ring
+  sketch head_plan on xy { head = circle(d: 7 mm) }
+  head = extrude(head_plan, 2.2 mm, down: true)
+  // The shank through the bearing into the nut
+  sketch shank_plan on xy { shank = circle(d: 3.9 mm) }
+  shank = extrude(shank_plan, 12 mm)
+  // The shim washer, which touches only the bearing's inner ring
+  sketch shim_plan on xy { shim = circle(d: 7 mm) }
+  shim = extrude(shim_plan, 1 mm)
+  // The nut, held in the printed pocket
+  sketch nut_plan on xy(8.7 mm) { nut = ngon(6, across: 7 mm) }
+  nut = extrude(nut_plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

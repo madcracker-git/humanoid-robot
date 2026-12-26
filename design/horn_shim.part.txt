@@ -1,0 +1,19 @@
+partdown 3
+part "Horn shim" {
+  material "PETG"
+  color "#d9772b"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "6061-T6"
+  // why: metal horns sit at different heights. This disc fills the gap, so measure yours: 45.5 mm less the height from the servo's bottom to the horn's face.
+  param thickness = 1.5 mm in 0.4..3 mm "Thickness"
+  sketch plan on xy {
+    disc = circle(d: 20 mm)
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg))
+    middle = circle(d: 7 mm)
+    outline = disc - screws - middle
+  }
+  disc = extrude(plan, thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, thickness], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

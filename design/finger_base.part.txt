@@ -1,0 +1,32 @@
+partdown 3
+part "Finger bone, long" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The first bone of a finger, or of the thumb. The origin is on its upper pin, the finger points down, and the side that grips faces -x.
+  param length = 25 mm in 16..32 mm "Pin to pin"
+  // The bone. Its sloped ends let the next bone fold in by 80 degrees, and its square back stops the finger from bending backward.
+  sketch side_view on xz { bone = polygon([[5 mm, -4.2 mm], [5 mm, -length - 4 mm], [-1 mm, -length - 4 mm], [-3.5 mm, -length - 2 mm], [-4 mm, -length + 2 mm], [-7 mm, -length + 6 mm], [-7 mm, -7 mm]]) }
+  bone = extrude(side_view, 10.4 mm, both: true)
+  soft_edges = chamfer(edges(bone.start, bone.sides) + edges(bone.end, bone.sides), 0.8 mm)
+  // The fork that the next bone turns in
+  sketch fork_plan on yz { gap = rect(4.8 mm, 20 mm, center: [0, -length - 6 mm], corner: 1 mm) }
+  fork = cut(fork_plan)
+  // The tongue on the upper pin
+  sketch tongue_plan on xz { tongue = slot(from: [0, 0], to: [0, -8 mm], width: 6.4 mm) }
+  tongue = extrude(tongue_plan, 4.4 mm, both: true)
+  // Pin holes: loose in the tongue, tight in the fork
+  sketch pin_plan on xz { upper = circle(d: 2.3 mm) }
+  upper_pin = cut(pin_plan)
+  sketch lower_plan on xz { lower = circle(d: 2.05 mm, center: [0, -length]) }
+  lower_pin = cut(lower_plan)
+  // The tunnel for the cord that curls the finger, and the groove at the back for the elastic cord that opens it
+  tendon = cut(along: [[-5 mm, 0, 0], [-5 mm, 0, -length - 6 mm]], d: 1.8 mm)
+  elastic = cut(along: [[4.8 mm, 0, 0], [4.8 mm, 0, -length - 6 mm]], d: 1.8 mm)
+
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame next = place(origin: [0, 0, -length], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [5 mm, 0, -length / 2], z: [1, 0, 0], x: [0, 1, 0])
+}

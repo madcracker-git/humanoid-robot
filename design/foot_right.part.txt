@@ -1,0 +1,61 @@
+partdown 3
+part "Right foot" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  let side = 1
+  let ankle = 33 mm
+  let top = 11 mm
+
+  // why: the two feet reach under the middle and past each other like a puzzle, so the robot can stand on either one without leaning
+  sketch plan on xy(3 mm) {
+    main = polygon([[48 mm, -80 mm], [104 mm, -80 mm], [104 mm, 80 mm], [48 mm, 80 mm], [48 mm, 38 mm], [28 mm, 22 mm], [28 mm, -22 mm], [48 mm, -38 mm]], corner: [22 mm, 28 mm, 28 mm, 22 mm, 8 mm, 5 mm, 5 mm, 8 mm])
+    tab = rect(64 mm, 24 mm, center: [8 mm, 0], corner: 9 mm)
+    outline = main + tab
+  }
+  plate = extrude(plan, top - 3 mm)
+  // Rounded upper edge, like a shoe
+  soft_rim = fillet(edges(plate.top, plate.sides), 3 mm)
+  // why: ribs that make the thin plate stiff, since the whole robot stands on it for each step
+  sketch rib_plan on xy(top - 1 mm) {
+    front_wall = rect(60 mm, 8 mm, center: [side * 62.5 mm, -22.2 mm])
+    back_wall = rect(60 mm, 8 mm, center: [side * 62.5 mm, 22.2 mm])
+  }
+  ribs = extrude(rib_plan, 11 mm)
+  // The tall rib along the middle tab, which also props the inner upright
+  sketch spine_plan on xy(top - 1 mm) { spine = rect(52 mm, 14 mm, center: [8 mm, 0], corner: 4 mm) }
+  spine = extrude(spine_plan, 16 mm)
+  // Two uprights that hold the ankle between a ball bearing and the servo horn
+  sketch inner_plan on yz(side * 32 mm) { upright = polygon([[-24 mm, 5 mm], [24 mm, 5 mm], [17 mm, ankle], [-17 mm, ankle]]) + circle(d: 34 mm, center: [0, ankle]) }
+  inner_upright = extrude(inner_plan, 6 mm, both: true)
+  sketch outer_plan on yz(side * 93.5 mm) { upright = polygon([[-27 mm, 5 mm], [27 mm, 5 mm], [21 mm, ankle], [-21 mm, ankle]]) + circle(d: 42 mm, center: [0, ankle]) }
+  outer_upright = extrude(outer_plan, 12 mm, both: true)
+  // Buttresses that keep the outer upright from bending
+  sketch buttress_plan on xz { buttress = polygon([[side * 97 mm, 10 mm], [side * 104 mm, 10 mm], [side * 101.5 mm, 40 mm], [side * 97 mm, 40 mm]]) }
+  front_buttress = extrude(buttress_plan, 5 mm, from: 9 mm)
+  back_buttress = extrude(buttress_plan, 5 mm, from: -14 mm)
+  // The pocket for the ankle's ball bearing, open toward the shin
+  sketch bearing_plan on yz(side * 33.5 mm) { seat = circle(d: 13.2 mm, center: [0, ankle]) }
+  bearing_seat = cut(bearing_plan, depth: 5 mm, both: true)
+  // The opening for the pivot screw's head
+  sketch head_plan on yz(side * 32 mm) { head = circle(d: 10 mm, center: [0, ankle]) }
+  head_opening = cut(head_plan, depth: 8 mm, both: true)
+  // Screw holes for the ankle servo's horn
+  sketch horn_plan on yz(side * 93.5 mm) {
+    screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, ankle], d: 14 mm, count: 4, start: 45 deg))
+  }
+  horn_holes = cut(horn_plan, depth: 14 mm, both: true)
+  // A blind hole that clears the horn's middle screw
+  sketch middle_plan on yz(side * 88 mm) { middle = circle(d: 7 mm, center: [0, ankle]) }
+  middle_hole = cut(middle_plan, depth: 7 mm, both: true)
+  // Recesses that sink the horn screws' heads
+  sketch recess_plan on yz(side * 98 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, ankle], d: 14 mm, count: 4, start: 45 deg)) }
+  head_recesses = cut(recess_plan, depth: 8 mm, both: true)
+
+  frame ankle_axis = place(origin: [side * 60 mm, 0, ankle], z: [1, 0, 0], x: [0, 1, 0])
+  frame ankle_bearing = place(origin: [side * 31 mm, 0, ankle], z: [side, 0, 0], x: [0, 1, 0])
+  frame sole_seat = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [side * 60 mm, 0])
+}

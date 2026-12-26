@@ -1,0 +1,41 @@
+partdown 3
+part "Camera eye" {
+  material "PLA"
+  color "#fbfaf4"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Fits a board up to 18 x 25 mm. For another camera, change the four sizes and print only this part again.
+  param board_w = 17.8 mm in 10..18 mm "Width of the board"
+  param board_h = 21 mm in 12..25 mm "Height of the board"
+  param standoff = 4.5 mm in 0.5..9 mm "Room in front of the board"
+  param board_t = 8 mm in 1..14 mm "Thickness of the board with its parts"
+  let post_end = standoff + board_t - 0.4 mm
+
+  // The flange that the visor pinches against the head
+  sketch flange_plan on xy { flange = rect(30 mm, 34 mm, corner: 3 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  // The white of the eye, which fills the visor's round opening
+  sketch white_plan on flange.top { white = circle(d: 26 mm) }
+  white = extrude(white_plan, 3.6 mm)
+  soft_white = fillet(edges(white.top, white.sides), 1.4 mm)
+  // Two posts for the clip. They also keep the board in the middle.
+  sketch post_plan on xy { posts = circle(d: 5.4 mm, center: [-11.7 mm, 0]) + circle(d: 5.4 mm, center: [11.7 mm, 0]) }
+  posts = extrude(post_plan, post_end, down: true)
+  // Ledges that the board rests on
+  sketch ledge_plan on xy { ledges = repeat(rect(3.4 mm, 3 mm), at: grid(center: [0, 0], count: [2, 2], step: [board_w - 3 mm, board_h - 2 mm])) }
+  ledges = extrude(ledge_plan, standoff, down: true)
+  // Corner stops above and below the board. The middle stays free for a plug and wires.
+  sketch stop_plan on xy { stops = repeat(rect(3.4 mm, 1.6 mm), at: grid(center: [0, 0], count: [2, 2], step: [board_w - 3 mm, board_h + 2.2 mm])) }
+  stops = extrude(stop_plan, standoff + 1.4 mm, down: true)
+  // The pupil: the opening that the eye looks through. Its front is wider, so the rim stays out of view.
+  sketch pupil_plan on xy(10 mm) { pupil = circle(d: 13.5 mm) }
+  pupil = cut(pupil_plan)
+  pupil_bevel = chamfer(edges(pupil, white.top), 1.5 mm)
+  // Holes for the clip's two M3 x 8 screws
+  clip_screws = hole(posts.end, at: [[-11.7 mm, 0], [11.7 mm, 0]], d: 2.7 mm, depth: min(post_end, 8 mm))
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, -standoff], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_seat = place(origin: [0, 0, -post_end], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

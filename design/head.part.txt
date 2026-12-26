@@ -1,0 +1,67 @@
+partdown 3
+part "Head" {
+  material "PLA"
+  color "#f1e8d6"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2 mm in 1.6..3 mm "Wall thickness"
+  let bottom = 430 mm
+  let front = 44 mm
+  let eye_z = 464 mm
+
+  // The rounded shoulders that close the body
+  sketch shoulder_plan on xy(bottom) { outline = rect(172 mm, 92 mm, center: [0, -4 mm], corner: 24 mm) }
+  shoulders = extrude(shoulder_plan, 14 mm)
+  soft_shoulders = fillet(edges(shoulders.top, shoulders.sides), 10 mm)
+  // The small round head
+  sketch head_plan on xy(bottom + 6 mm) { outline = rect(108 mm, 70 mm, center: [0, -7 mm], corner: 30 mm) }
+  dome = extrude(head_plan, 54 mm)
+  soft_dome = fillet(edges(dome.top, dome.sides), 20 mm)
+  // A flat front that carries the visor, like goggles
+  sketch brow_plan on xz(front) { brow = rect(92 mm, 41.5 mm, center: [0, 463.25 mm], corner: 12 mm) }
+  brow = extrude(brow_plan, 22 mm, down: true)
+  hollow = shell(open: shoulders.bottom, wall: wall)
+  // Posts behind the front for the visor's two screws
+  sketch post_plan on xz(front) { posts = circle(d: 7.2 mm, center: [-41.5 mm, eye_z]) + circle(d: 7.2 mm, center: [41.5 mm, eye_z]) }
+  visor_posts = extrude(post_plan, 11 mm, down: true)
+  sketch visor_pilots on xz(front) { pilots = circle(d: 2.7 mm, center: [-41.5 mm, eye_z]) + circle(d: 2.7 mm, center: [41.5 mm, eye_z]) }
+  visor_screws = cut(visor_pilots, depth: 9.5 mm)
+  // The window that both eyes and their wires pass through. The head is open below, so wires go straight down into the body.
+  sketch window_plan on xz(front) { window = rect(75.4 mm, 30 mm, center: [0, eye_z], corner: 5 mm) }
+  window = cut(window_plan, depth: 12 mm)
+  // Room for the latch to lift
+  sketch latch_plan on xz(55 mm) { gap = rect(26 mm, 13 mm, center: [0, bottom]) }
+  latch_gap = cut(latch_plan, depth: 14 mm)
+  // The guide for the iPad button
+  sketch guide_plan on xy(bottom + 13 mm) { guide = circle(d: 16 mm, center: [64 mm, -18.5 mm]) }
+  guide = extrude(guide_plan, 11 mm, down: true)
+  sketch bore_plan on xy(bottom + 20 mm) { bore = circle(d: 11.6 mm, center: [64 mm, -18.5 mm]) }
+  bore = cut(bore_plan, depth: 30 mm)
+  // Four tongues for the screws through the shells
+  sketch tongue_plan on xy(bottom + 5 mm) {
+    left_front = rect(8.8 mm, 14 mm, center: [-79.1 mm, -21 mm])
+    right_front = rect(8.8 mm, 14 mm, center: [79.1 mm, -21 mm])
+    back_left = rect(14 mm, 9 mm, center: [-46 mm, 35.1 mm])
+    back_right = rect(14 mm, 9 mm, center: [46 mm, 35.1 mm])
+  }
+  tongues = extrude(tongue_plan, 19 mm, down: true)
+  sketch root_plan on xy(bottom + 6 mm) {
+    left_front = rect(10.5 mm, 14 mm, center: [-79.95 mm, -21 mm])
+    right_front = rect(10.5 mm, 14 mm, center: [79.95 mm, -21 mm])
+    back_left = rect(14 mm, 11 mm, center: [-46 mm, 36.1 mm])
+    back_right = rect(14 mm, 11 mm, center: [46 mm, 36.1 mm])
+  }
+  tongue_roots = extrude(root_plan, 5.5 mm, down: true)
+  // Pilot holes in the tongues
+  sketch side_pilots on yz { pilots = circle(d: 2.7 mm, center: [-21 mm, bottom - 8 mm]) }
+  side_screws = cut(side_pilots)
+  sketch back_pilots on xz(-28 mm) { pilots = circle(d: 2.7 mm, center: [-46 mm, bottom - 8 mm]) + circle(d: 2.7 mm, center: [46 mm, bottom - 8 mm]) }
+  back_screws = cut(back_pilots, depth: 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_eye = place(origin: [-22.3 mm, -front, eye_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame right_eye = place(origin: [22.3 mm, -front, eye_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame visor_seat = place(origin: [0, -front - 0.1 mm, eye_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, bottom - 14 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

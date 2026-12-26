@@ -1,0 +1,11 @@
+partdown 3
+part "Lever connector" {
+  bought
+  designation "Lever wire connector, 5-way, for 2.5 mm2 wire and 32 A"
+  color "#d8d8d8"
+  mass 7 g
+  // rough: drawn as a plain block of its usual size, so measure yours
+  sketch plan on xy { outline = rect(31 mm, 21 mm, corner: 1.5 mm) }
+  block = extrude(plan, 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

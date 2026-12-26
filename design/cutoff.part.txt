@@ -1,0 +1,11 @@
+partdown 3
+part "Low-battery cut-off" {
+  bought
+  designation "XY-CD60L battery control module, set to 9.9 V, its relay marked 30 A, or at least 20 A at 14 V DC"
+  color "#5a4a8a"
+  mass 25 g
+  // rough: drawn as a plain block of the size that the shop gives
+  sketch plan on xy { outline = rect(46 mm, 46 mm, corner: 1.5 mm) }
+  block = extrude(plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

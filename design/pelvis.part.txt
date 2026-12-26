@@ -1,0 +1,52 @@
+partdown 3
+part "Pelvis" {
+  material "PETG"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 2..4 mm "Wall thickness"
+  let bottom = 180.3 mm
+  let floor_t = 6 mm
+  let rim = 212 mm
+
+  // The tub that both hips hang from
+  sketch plan on xy(bottom) { outline = rect(172 mm, 92 mm, center: [0, -4 mm], corner: 24 mm) }
+  tub = extrude(plan, rim - bottom)
+  soft_bottom = chamfer(edges(tub.bottom, tub.sides), 3 mm)
+  hollow = shell(open: tub.top, wall: wall, except: [[tub.bottom, floor_t]])
+  // Two round openings that the hip necks turn in
+  sketch neck_plan on xy(bottom) { necks = circle(d: 34.6 mm, center: [-60 mm, 0]) + circle(d: 34.6 mm, center: [60 mm, 0]) }
+  necks = cut(neck_plan)
+  // Four blocks that the shells are screwed to
+  sketch block_plan on xy(bottom + floor_t) {
+    left_front = rect(8.8 mm, 11.5 mm, center: [-79.1 mm, -22.3 mm])
+    right_front = rect(8.8 mm, 11.5 mm, center: [79.1 mm, -22.3 mm])
+    back_left = rect(9.4 mm, 9 mm, center: [-43 mm, 35.2 mm])
+    back_right = rect(9.4 mm, 9 mm, center: [43 mm, 35.2 mm])
+  }
+  blocks = extrude(block_plan, 38.7 mm)
+  // Pilot holes for those screws, reached from outside the shells
+  sketch side_pilots on yz { pilots = circle(d: 2.7 mm, center: [-21 mm, 219 mm]) }
+  side_screws = cut(side_pilots)
+  sketch back_pilots on xz(-28 mm) { pilots = circle(d: 2.7 mm, center: [-43 mm, 219 mm]) + circle(d: 2.7 mm, center: [43 mm, 219 mm]) }
+  back_screws = cut(back_pilots, depth: 15 mm)
+  // Screw holes for the servo deck's legs
+  deck_screws = hole(tub.bottom, at: [[-40 mm, -22 mm], [40 mm, -22 mm], [-34 mm, 17 mm], [34 mm, 17 mm], [-77 mm, -21 mm], [77 mm, -21 mm], [-64 mm, 26 mm], [64 mm, 26 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 2.5 mm)
+  // An opening in the middle for the leg cables
+  sketch cable_plan on xy(bottom) { gap = slot(from: [-10 mm, 16 mm], to: [10 mm, 16 mm], width: 14 mm) }
+  cable_gap = cut(cable_plan)
+
+  // A dip in the front rim, so that the iPad's plug passes while the iPad tilts in
+  sketch dip_plan on xz(60 mm) { dip = rect(64.6 mm, 18.6 mm, center: [3 mm, rim], corner: 3 mm) }
+  dip = cut(dip_plan, depth: 14 mm)
+
+  // The lower part of the battery opening
+  sketch battery_plan on xz(-30 mm) { gap = rect(76.4 mm, 9 mm, center: [0, rim]) }
+  battery_gap = cut(battery_plan, depth: 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_turn = place(origin: [60 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_turn = place(origin: [-60 mm, 0, 180 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(tub.bottom, at: [0, 0])
+}

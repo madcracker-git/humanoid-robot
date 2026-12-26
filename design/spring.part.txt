@@ -1,0 +1,10 @@
+partdown 3
+part "Lever spring" {
+  bought
+  designation "Compression spring, 5 mm outside, 15 mm long, 0.5 mm wire, as in a ballpoint pen"
+  material "304 stainless"
+  color "#c2c5ca"
+  // The spring, squeezed to its place under the lever
+  spring = tube(along: helix(d: 4.5 mm, pitch: 2 mm, turns: 6.4), d: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

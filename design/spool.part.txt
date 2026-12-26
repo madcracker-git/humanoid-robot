@@ -1,0 +1,20 @@
+partdown 3
+part "Cord spool" {
+  material "PETG"
+  color "#d9772b"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "6061-T6"
+  // The servo winds the cord on this. The origin is on the face that lies on the horn.
+  sketch half on xz { half = polygon([[0, 0], [13 mm, 0], [13 mm, 1.2 mm], [10.5 mm, 2 mm], [10.5 mm, 3 mm], [13 mm, 3.8 mm], [13 mm, 5 mm], [0, 5 mm]]) }
+  spool = revolve(half, axis: y)
+  sketch screw_plan on xy(5 mm) { screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg)) }
+  screws = cut(screw_plan, depth: 6 mm)
+  sketch head_plan on xy(5 mm) { heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg)) }
+  heads = cut(head_plan, depth: 2.2 mm)
+  sketch middle_plan on xy(5 mm) { middle = circle(d: 6 mm) }
+  middle = cut(middle_plan, depth: 6 mm)
+  // The cord goes through here and is knotted inside
+  cord_hole = cut(along: [[0, 0, 2.5 mm], [0, 20 mm, 2.5 mm]], d: 1.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

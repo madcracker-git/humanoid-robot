@@ -1,0 +1,11 @@
+partdown 3
+part "Servo driver board" {
+  bought
+  designation "PCA9685 16-channel servo driver"
+  color "#1b4965"
+  mass 12 g
+  // rough: drawn as a plain block of its usual size
+  sketch plan on xy { outline = rect(62.5 mm, 25.4 mm, corner: 1.5 mm) }
+  block = extrude(plan, 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

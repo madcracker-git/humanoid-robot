@@ -1,0 +1,11 @@
+partdown 3
+part "Spare iPad cable" {
+  bought
+  designation ""
+  color "#3a3d44"
+  mass 30 g
+  // rough: about four loops of the 1.2 m cable, drawn as one block
+  sketch coil_plan on xy { coil = slot(from: [-42 mm, 0], to: [42 mm, 0], width: 34 mm) - slot(from: [-42 mm, 0], to: [42 mm, 0], width: 23 mm) }
+  coil = extrude(coil_plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

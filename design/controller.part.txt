@@ -1,0 +1,11 @@
+partdown 3
+part "ESP32-S3 board" {
+  bought
+  designation "ESP32-S3-DevKitC-1 board with two USB-C ports"
+  color "#22577a"
+  mass 15 g
+  // rough: drawn as a plain block of the size that the shop gives
+  sketch plan on xy { outline = rect(63 mm, 28 mm, corner: 1.5 mm) }
+  block = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

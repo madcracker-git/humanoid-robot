@@ -1,0 +1,25 @@
+partdown 3
+part "Fingertip" {
+  material "TPU 95A"
+  color "#1f9e97"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "TPU"
+
+  // A soft tip that doesn't slip. The origin is on its pin, and the side that grips faces -x.
+  sketch side_view on xz { tip = polygon([[5 mm, -4.2 mm], [5 mm, -10 mm], [1 mm, -17 mm], [-4 mm, -18.5 mm], [-7 mm, -15 mm], [-7 mm, -7 mm]], corner: [0, 4 mm, 4 mm, 2.5 mm, 2.5 mm, 0]) }
+  tip = extrude(side_view, 10.4 mm, both: true)
+  soft_edges = fillet(edges(tip.start, tip.sides) + edges(tip.end, tip.sides), 1.2 mm)
+  sketch tongue_plan on xz { tongue = slot(from: [0, 0], to: [0, -8 mm], width: 6.4 mm) }
+  tongue = extrude(tongue_plan, 4.4 mm, both: true)
+  sketch pin_plan on xz { pin = circle(d: 2.3 mm) }
+  pin_hole = cut(pin_plan)
+  // The cord comes out at the end, where its knot sits in a small pocket
+  tendon = cut(along: [[-5 mm, 0, 0], [-3.5 mm, 0, -25 mm]], d: 1.8 mm)
+  knot = cut(along: [[-3.95 mm, 0, -15.5 mm], [-3.5 mm, 0, -25 mm]], d: 3.4 mm)
+  // The elastic cord ends in a pocket at the back
+  elastic = cut(along: [[4.8 mm, 0, 0], [4.8 mm, 0, -9 mm]], d: 1.8 mm)
+  elastic_knot = cut(along: [[8 mm, 0, -9 mm], [2.5 mm, 0, -9 mm]], d: 3.4 mm)
+
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 5.2 mm, -10 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

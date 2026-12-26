@@ -1,0 +1,56 @@
+partdown 3
+part "Shin" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 76 mm in 76..95 mm "Ankle to knee"
+  param play = 0.25 mm in 0.1..0.5 mm "Gap round each servo"
+  let ankle = 33 mm
+  let knee = ankle + length
+  let inner = 36 mm
+  let floor_x = 42 mm
+  let ear_x = 68.6 mm
+
+  // The body that carries the knee servo above the ankle servo
+  sketch side_view on yz(inner) { outline = rect(29 mm, length + 38 mm, center: [0, (ankle + knee) / 2], corner: 9 mm) }
+  body = extrude(side_view, ear_x - inner)
+  soft_inside = chamfer(edges(body.left, body.sides), 2.5 mm)
+  // Shallow grooves, so that only the bearings' inner rings touch
+  sketch groove_plan on yz(inner + 0.4 mm) { grooves = circle(d: 15 mm, center: [0, ankle]) + circle(d: 15 mm, center: [0, knee]) - circle(d: 6.6 mm, center: [0, ankle]) - circle(d: 6.6 mm, center: [0, knee]) }
+  grooves = cut(groove_plan, depth: 3 mm)
+  // Pockets that the servos drop into from the outer side
+  sketch pocket_plan on body.right {
+    upper = rect(19.8 mm + 2 * play, 40.7 mm + 2 * play, center: [0, knee - 10.15 mm], corner: 1 mm)
+    lower = rect(19.8 mm + 2 * play, 40.7 mm + 2 * play, center: [0, ankle + 10.15 mm], corner: 1 mm)
+  }
+  pockets = cut(pocket_plan, depth: ear_x - floor_x)
+  // Pilot holes for the servo screws, which cut their own thread
+  servo_screws = hole(body.right, at: [[-5 mm, knee - 34.9 mm], [5 mm, knee - 34.9 mm], [-5 mm, knee + 14.6 mm], [5 mm, knee + 14.6 mm], [-5 mm, ankle + 34.9 mm], [5 mm, ankle + 34.9 mm], [-5 mm, ankle - 14.6 mm], [5 mm, ankle - 14.6 mm]], d: 2.7 mm, depth: 11 mm)
+  // Holes for the two pivot screws
+  sketch pivot_plan on yz(floor_x) { shanks = circle(d: 4.3 mm, center: [0, ankle]) + circle(d: 4.3 mm, center: [0, knee]) }
+  pivots = cut(pivot_plan, depth: 10 mm)
+  // Pockets that hold the nuts under the servos
+  sketch nut_plan on yz(floor_x) { nuts = move(ngon(6, across: 7.3 mm), by: [0, ankle]) + move(ngon(6, across: 7.3 mm), by: [0, knee]) }
+  nuts = cut(nut_plan, depth: 3.4 mm)
+  // A channel for the servo cables. It is open at both ends, since the cable leaves some servos at one end and some at the other.
+  sketch cable_plan on yz(floor_x + 9 mm) { channel = rect(8 mm, length + 44 mm, center: [0, (ankle + knee) / 2]) }
+  cable_channel = cut(cable_plan, depth: 9 mm)
+  // An opening between the two servos, front and back, where both cables come out
+  sketch cable_door_plan on xz { door = rect(9 mm, 12 mm, center: [46.5 mm, (ankle + knee) / 2], corner: 2 mm) }
+  cable_door = cut(cable_door_plan)
+  // Windows front and back, to pull the cables through and save weight
+  sketch window_plan on xz { windows = slot(from: [51 mm, knee - 22 mm], to: [51 mm, knee - 4 mm], width: 11 mm) + slot(from: [51 mm, ankle + 4 mm], to: [51 mm, ankle + 22 mm], width: 11 mm) }
+  windows = cut(window_plan)
+
+  frame knee_axis = place(origin: [60 mm, 0, knee], z: [1, 0, 0], x: [0, 1, 0])
+  frame ankle_axis = place(origin: [60 mm, 0, ankle], z: [1, 0, 0], x: [0, 1, 0])
+  frame knee_axis_left = place(origin: [60 mm, 0, knee], z: [-1, 0, 0], x: [0, -1, 0])
+  frame ankle_axis_left = place(origin: [60 mm, 0, ankle], z: [-1, 0, 0], x: [0, -1, 0])
+  frame knee_servo = place(origin: [floor_x, 0, knee], z: [1, 0, 0], x: [0, 0, 1])
+  frame ankle_servo = place(origin: [floor_x, 0, ankle], z: [1, 0, 0], x: [0, 0, -1])
+  frame knee_pivot = place(origin: [30 mm, 0, knee], z: [1, 0, 0], x: [0, 1, 0])
+  frame ankle_pivot = place(origin: [30 mm, 0, ankle], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [inner, 0, ankle + length / 2], z: [-1, 0, 0], x: [0, 1, 0])
+}

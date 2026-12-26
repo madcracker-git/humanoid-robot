@@ -1,0 +1,20 @@
+partdown 3
+part "iPad mini 1" {
+  bought
+  designation ""
+  color "#1d1f22"
+  mass 312 g
+  // rough: the body is drawn as a plain slab from Apple's published size, without its buttons
+  sketch slab_plan on xz { outline = rect(134.7 mm, 200 mm, center: [0, 100 mm], corner: 11 mm) }
+  slab = extrude(slab_plan, 7.2 mm)
+  back_edge = chamfer(edges(slab.start, slab.sides), 2 mm)
+  // The lit screen
+  sketch screen_plan on slab.front { screen = rect(120.5 mm, 160.5 mm, center: [0, 100 mm]) }
+  screen = cut(screen_plan, depth: 0.05 mm)
+  color screen.floor "#17807b"
+  // The home button
+  sketch button_plan on slab.front { button = circle(d: 11 mm, center: [0, 10 mm]) }
+  button = cut(button_plan, depth: 0.4 mm)
+  frame port = place(origin: [0, -3.6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

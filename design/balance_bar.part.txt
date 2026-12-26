@@ -1,0 +1,15 @@
+partdown 3
+part "Balance bar" {
+  material "PETG"
+  color "#d9772b"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "6061-T6"
+  // why: it tilts and lets the cords slip, so that each finger goes on closing until it touches something
+  sketch plan on xz { bar = slot(from: [-10.5 mm, 0], to: [10.5 mm, 0], width: 6 mm) }
+  bar = extrude(plan, 4.6 mm, both: true)
+  // One hole at each end for the cord of two fingers, and one in the middle for the cord to the servo
+  sketch holes_plan on xz { holes = circle(d: 2.4 mm, center: [-10.5 mm, 0]) + circle(d: 2.4 mm, center: [10.5 mm, 0]) + circle(d: 2.4 mm) }
+  holes = cut(holes_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [0, 0])
+}

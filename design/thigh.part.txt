@@ -1,0 +1,54 @@
+partdown 3
+part "Thigh" {
+  material "PETG"
+  color "#f1e8d6"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 56 mm in 56..70 mm "Knee to hip"
+  let knee = 109 mm
+  let hip = knee + length
+  let inner_x = 29 mm
+  let inner_t = 6 mm
+  let outer_x = 87.5 mm
+  let outer_t = 5 mm
+
+  // The inner side plate, which turns on two ball bearings
+  sketch inner_plan on yz(inner_x) { plate = slot(from: [0, knee], to: [0, hip], width: 28 mm) }
+  inner_plate = extrude(inner_plan, inner_t)
+  // The outer side plate, which the servo horns drive
+  sketch outer_plan on yz(outer_x) { plate = slot(from: [0, knee], to: [0, hip], width: 28 mm) }
+  outer_plate = extrude(outer_plan, outer_t)
+  // The cross beam that ties both plates together
+  sketch beam_plan on yz(inner_x) { beam = rect(28 mm, length - 44 mm, center: [0, (knee + hip) / 2]) }
+  beam = extrude(beam_plan, outer_x + outer_t - inner_x)
+  soft_edges = fillet(edges(inner_plate.left, inner_plate.sides) + edges(outer_plate.right, outer_plate.sides), 1.5 mm)
+  // Pockets for the ball bearings, with a thin rim outside
+  sketch bearing_plan on yz(inner_x + inner_t) { seats = circle(d: 13.2 mm, center: [0, knee]) + circle(d: 13.2 mm, center: [0, hip]) }
+  bearing_seats = cut(bearing_plan, depth: 4 mm)
+  // Openings in that rim for the pivot screws' heads
+  sketch head_plan on yz(inner_x + inner_t) { heads = circle(d: 10 mm, center: [0, knee]) + circle(d: 10 mm, center: [0, hip]) }
+  head_openings = cut(head_plan, depth: inner_t + 1 mm)
+  // Screw holes for the two servo horns
+  sketch horn_plan on yz(outer_x + outer_t) {
+    knee_holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, knee], d: 14 mm, count: 4, start: 45 deg))
+    hip_holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, hip], d: 14 mm, count: 4, start: 45 deg))
+    knee_middle = circle(d: 7 mm, center: [0, knee])
+    hip_middle = circle(d: 7 mm, center: [0, hip])
+  }
+  horn_holes = cut(horn_plan, depth: outer_t + 1 mm)
+  // Recesses that sink the horn screws' heads
+  sketch recess_plan on yz(outer_x + outer_t) {
+    knee_heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, knee], d: 14 mm, count: 4, start: 45 deg))
+    hip_heads = repeat(circle(d: 6.2 mm), at: ring(center: [0, hip], d: 14 mm, count: 4, start: 45 deg))
+  }
+  head_recesses = cut(recess_plan, depth: 2 mm)
+
+  frame hip_axis = place(origin: [60 mm, 0, hip], z: [1, 0, 0], x: [0, 1, 0])
+  frame knee_axis = place(origin: [60 mm, 0, knee], z: [1, 0, 0], x: [0, 1, 0])
+  frame hip_axis_left = place(origin: [60 mm, 0, hip], z: [-1, 0, 0], x: [0, -1, 0])
+  frame knee_axis_left = place(origin: [60 mm, 0, knee], z: [-1, 0, 0], x: [0, -1, 0])
+  frame hip_bearing = place(origin: [inner_x + 2 mm, 0, hip], z: [1, 0, 0], x: [0, 1, 0])
+  frame knee_bearing = place(origin: [inner_x + 2 mm, 0, knee], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [60 mm, 14 mm, (knee + hip) / 2], z: [0, 1, 0], x: [1, 0, 0])
+}
