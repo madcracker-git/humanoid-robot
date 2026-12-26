@@ -14,7 +14,7 @@ A two-legged robot, about 49 cm tall and 3.4 kg, with an iPad mini 1 in its ches
 | `parts/` | Full parts list with shops in India, and the notes behind it |
 | `print/` | 10 print plates (7 PETG, 1 PLA, 2 TPU) for a 220 x 220 mm bed |
 | `design/` | The 3D design's source files |
-| `robot-code/` | The robot's program: ESP32 part, iPad part, tests and instructions |
+| `robot-code/` | The robot's program: ESP32 part, iPad part with clothes, tests and instructions |
 | `pictures/` | Pictures |
 
 ## Order of work

@@ -5,7 +5,7 @@
 | Part | Runs on | What it does |
 |---|---|---|
 | `esp32/humanoid/` | ESP32-S3 in the chest | Moves the 16 servos, walks, and keeps every safety rule |
-| `ipad/` | iPad mini with Linux | Touch buttons, setup, STOP. Runs from memory, so it needs no PC |
+| `ipad/` | iPad mini with Linux | Touch buttons, setup, clothes, STOP. Runs from memory, so it needs no PC |
 | `test/` | PC | Tests, and a simulated robot that uses the same `core.h` |
 | `first-link-test/` | iPad and PC | The first test of the cable link |
 
@@ -58,6 +58,25 @@ Until you have saved your times, it may walk for 12 seconds and stand for 15.
 **Start**, then **Stand up**, **2, 4 or 6 steps**, **Turn left**, and so on. After walking it sits down by itself and rests.
 **Sit down** is the gentle way to stop. **STOP** switches every servo off at once: the robot goes limp and falls if nobody holds it.
 
+## 6. Dress it
+
+Press **Clothes** and tap an outfit. It fills the iPad's screen.
+
+- **Swipe** left or right for the next outfit. **Tap** it to get the buttons back. After 30 seconds without a touch the clothes return.
+- While servos may be on, a red **STOP** bar stays over the clothes. It disappears when they are off.
+- If something is wrong (robot not answering, fault, hot iPad), the buttons come back by themselves.
+
+**Your own clothes**, on the PC, in the folder `ipad/`. Python with Pillow is needed.
+
+| To add | Do this |
+|---|---|
+| A picture or photo | Put it into `my-clothes/`, then `python make_clothes.py`. Upright, 768 x 1024 or larger, is best. Edges are cut to fit |
+| A jersey with a name and number | `python make_clothes.py --jersey ASHA 7` |
+| Changed drawings | Edit `outfits.py`, then `python make_clothes.py --all` |
+
+Then run `robot-on.sh` again. The iPad takes up to 48 outfits, about 1 MB each.
+For robots that you sell, use only pictures that you made or may use: no brands, film heroes, club logos or strangers' photos.
+
 ## Rules inside the ESP32, whatever the iPad asks for
 
 - Servos are off after switching on, a reset or a power cut, until someone presses Start.
@@ -71,7 +90,7 @@ Until you have saved your times, it may walk for 12 seconds and stand for 15.
 
 - It has **no sense of balance** and can't feel a fall, a jam or a servo's real position. Hold it, always.
 - It can't measure the robot's battery. Listen for the battery alarm, then press Sit down.
-- The camera eye and distance eye have no program yet. The clothes on the screen come later.
+- The camera eye and distance eye have no program yet.
 - A limp arm may sink. At the next move it goes back quickly, so keep fingers away.
 
 ## For developers

@@ -3,3 +3,5 @@
 *.jpg binary
 *.pdf binary
 *.3mf binary
+*.qoi binary
+robot-code/ipad/brain binary

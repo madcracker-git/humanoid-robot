@@ -1,6 +1,8 @@
 // Humanoid robot: the iPad's program. Private, all rights reserved.
 // It draws straight to the screen and runs from memory only, so it keeps going when the PC is unplugged.
 //   brain [serial port, normally /dev/ttyGS0]        brain --picture NAME.ppm PAGE   (draws one page, for checking)
+#include <algorithm>
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/fb.h>
@@ -56,10 +58,49 @@ static std::vector<string> wrap(const Font &f, const string &s, int w) {
   return out;
 }
 
+// ---- clothes: full-screen pictures in the simple QOI format, kept in memory ---------------------------------------
+struct Outfit { string file, name; std::vector<uint32_t> small; bool bad = false; }; static std::vector<Outfit> outfits;
+const int TW = 213, TH = 284;                                                 // size of the small pictures
+static uint32_t worn[W * H], other[W * H]; static int wear = -1; static bool dressed = false;
+static bool unpack(const string &file, uint32_t *to) {
+  FILE *f = fopen(file.c_str(), "rb"); if (!f) return false;
+  std::vector<uint8_t> d; uint8_t b[16384]; size_t n; while ((n = fread(b, 1, sizeof b, f)) > 0 && d.size() < 5000000) d.insert(d.end(), b, b + n); fclose(f);
+  auto big = [&](int i) { return (uint32_t)d[i] << 24 | d[i + 1] << 16 | d[i + 2] << 8 | d[i + 3]; };
+  if (d.size() < 22 || memcmp(d.data(), "qoif", 4) || big(4) != (uint32_t)W || big(8) != (uint32_t)H || d[12] != 3) return false;
+  struct P { uint8_t r, g, b; } seen[64] = {}, p = {0, 0, 0}; size_t i = 14, end = d.size() - 8; int k = 0;
+  while (k < W * H) {
+    if (i >= end) return false;
+    int c = d[i++], run = 1;
+    if (c == 0xFF) return false;                                              // pictures here have no see-through parts
+    if (c == 0xFE) { if (i + 3 > end) return false; p = {d[i], d[i + 1], d[i + 2]}; i += 3; }
+    else if (c < 0x40) p = seen[c];
+    else if (c < 0x80) p = {(uint8_t)(p.r + (c >> 4 & 3) - 2), (uint8_t)(p.g + (c >> 2 & 3) - 2), (uint8_t)(p.b + (c & 3) - 2)};
+    else if (c < 0xC0) { if (i >= end) return false; int e = d[i++], g = (c & 63) - 32; p = {(uint8_t)(p.r + g - 8 + (e >> 4)), (uint8_t)(p.g + g), (uint8_t)(p.b + g - 8 + (e & 15))}; }
+    else run = (c & 63) + 1;
+    seen[(p.r * 3 + p.g * 5 + p.b * 7 + 255 * 11) % 64] = p;
+    uint32_t v = (uint32_t)p.r << 16 | p.g << 8 | p.b; while (run-- && k < W * H) to[k++] = v;
+  }
+  return true;
+}
+static void findClothes(const string &dir) {
+  if (DIR *d = opendir(dir.c_str())) { while (dirent *e = readdir(d)) { string n = e->d_name; if (n.size() > 7 && n.substr(n.size() - 4) == ".qoi" && outfits.size() < 48) outfits.push_back({dir + "/" + n, n.substr(3, n.size() - 7), {}}); } closedir(d); }
+  std::sort(outfits.begin(), outfits.end(), [](const Outfit &a, const Outfit &b) { return a.file < b.file; });
+}
+// Makes one small picture at a time, so that the ticking to the robot never waits long.
+static bool nextSmall() {
+  for (auto &o : outfits) if (!o.bad && o.small.empty()) {
+    if (!unpack(o.file, other)) { o.bad = true; return true; }
+    o.small.resize(TW * TH);
+    for (int y = 0; y < TH; y++) for (int x = 0; x < TW; x++) { uint32_t r = 0, g = 0, b = 0; for (int j = 0; j < 3; j++) for (int i = 0; i < 3; i++) { uint32_t p = other[(y * H / TH + j) * W + x * W / TW + i]; r += p >> 16 & 255; g += p >> 8 & 255; b += p & 255; } o.small[y * TW + x] = r / 9 << 16 | g / 9 << 8 | b / 9; }
+    return true;
+  }
+  return false;
+}
+
 // ---- state --------------------------------------------------------------------------------------------------
 struct Status { int state = 0, legs = 0, work = 0, rest = 0, grip[2] = {0, 0}, mask = 0, measured = 0, token = 0; } st;
 struct Seen { int dir = 0, ok = 0; float trim = 0, scale = 1; bool known = false; } cal[JOINTS];
-static bool linked = false, setupPage = false; static double movedAt = -9; static double heard = -9, toldAt = -99; static string told = "Hold the robot by the body whenever its legs are on.";
+static bool linked = false, setupPage = false, rackPage = false; static int rackAt = 0; static double touchedAt = 0; static double movedAt = -9; static double heard = -9, toldAt = -99; static string told = "Hold the robot by the body whenever its legs are on.";
 static int joint = 0, pct = -1, heat = 0, port = -1; static bool charging = false, quit = false; static const char *portName = "/dev/ttyGS0";
 struct Step { double at; string line; }; static std::vector<Step> script;    // small sequences, such as waving
 
@@ -110,10 +151,11 @@ static void drive() {
   int y = 164; for (auto &l : wrap(TEXT, msg, W - 130)) { if (y > 210) break; text(TEXT, 60, y, l, heat >= 42 ? AMBER : SOFT); y += 36; }
   int w = st.work > 100 ? 100 : st.work < 0 ? 0 : st.work; text(SMALL, 60, 256, st.legs == LIMP && st.rest > 0 ? fmt("Hips rest, %d s", st.rest) : "Hips used", SOFT);
   box(270, 264, 402, 14, 7, BG); if (linked && w > 3) box(270, 264, 402 * w / 100, 14, 7, w > 80 ? RED : w > 50 ? AMBER : TEAL);
-  if (!moving) button(36, 322, 452, 96, st.state == FAULT ? "Clear the fault" : "Start", st.state == FAULT ? "OFF" : "@START", linked && (st.state == OFF || st.state == FAULT), TEAL);
-  else if (st.legs == LIMP) button(36, 322, 452, 96, "Stand up", "STAND", legsOk && rested, TEAL);
-  else button(36, 322, 452, 96, "Sit down", "SIT", st.legs == STAND || st.legs == WALK, TEAL);
-  if (linked) button(504, 322, 228, 96, "Setup", "@SETUP", st.state == OFF); else button(504, 322, 228, 96, "Close", "@QUIT");
+  button(274, 322, 220, 96, "Clothes", "@RACK", !outfits.empty());
+  if (!moving) button(36, 322, 220, 96, st.state == FAULT ? "Clear fault" : "Start", st.state == FAULT ? "OFF" : "@START", linked && (st.state == OFF || st.state == FAULT), TEAL);
+  else if (st.legs == LIMP) button(36, 322, 220, 96, "Stand up", "STAND", legsOk && rested, TEAL);
+  else button(36, 322, 220, 96, "Sit down", "SIT", st.legs == STAND || st.legs == WALK, TEAL);
+  if (linked) button(512, 322, 220, 96, "Setup", "@SETUP", st.state == OFF); else button(512, 322, 220, 96, "Close", "@QUIT");
   bool walk = still && legsOk && rested && !st.grip[0] && !st.grip[1];
   button(36, 434, 220, 88, "2 steps", "WALK 2", walk); button(274, 434, 220, 88, "4 steps", "WALK 4", walk); button(512, 434, 220, 88, "6 steps", "WALK 6", walk);
   button(36, 538, 339, 88, "Turn left", "TURN 2", walk); button(393, 538, 339, 88, "Turn right", "TURN -2", walk);
@@ -139,14 +181,37 @@ static void setupDraw() {
   button(36, 640, 332, 88, "Wrong way: flip", fmt("FLIP %d", joint), on && c.known); button(400, 640, 332, 88, ok ? "Checked" : "Both are right", fmt("OK %d 1", joint), on && !ok, GREEN);
   button(36, 746, 332, 88, "Back", "@BACK"); button(400, 746, 332, 88, "Close program", "@QUIT");
 }
+static void rack() {
+  header("Clothes"); int n = (int)outfits.size(), pages = (n + 5) / 6;
+  for (int k = 0; k < 6 && rackAt * 6 + k < n; k++) {
+    int i = rackAt * 6 + k, x = 36 + (k % 3) * 242, y = 92 + (k / 3) * 330; const Outfit &o = outfits[i];
+    button(x, y, TW, 318, "", fmt("@WEAR%d", i), !o.bad, i == wear ? TEAL : CARD);
+  }
+  button(36, 760, 220, 80, "Back", "@BACK"); button(274, 760, 220, 80, "<", "@LESS", rackAt > 0); button(512, 760, 220, 80, ">", "@MORE", rackAt + 1 < pages);
+}
+static void rackPictures() {
+  for (int k = 0; k < 6 && rackAt * 6 + k < (int)outfits.size(); k++) {
+    int x = 36 + (k % 3) * 242, y = 92 + (k / 3) * 330; const Outfit &o = outfits[rackAt * 6 + k];
+    if (!o.small.empty()) for (int j = 0; j < TH - 6; j++) memcpy(page + (y + j + 6) * W + x + 6, &o.small[j * TW + 6], (TW - 12) * 4);
+    string s = o.bad ? "can't be read" : o.name; while (width(SMALL, s) > TW - 12 && s.size() > 3) s.pop_back(); text(SMALL, x + (TW - width(SMALL, s)) / 2, y + 288, s, TEXTC);
+  }
+}
+// Whenever servos may be on, a STOP bar stays over the clothes, at the place where STOP always is.
+static bool servosMayBeOn() { return st.state == READY || st.state == SETUP || st.state == BENCH; }
+static void stopBar() {
+  if (!servosMayBeOn()) { buttons.push_back({0, 856, 0, 0, "", "OFF", RED, false, true}); return; }
+  box(36, 880, W - 72, 116, 18, RED); text(BIG, (W - width(BIG, "STOP")) / 2, 906, "STOP", TEXTC); buttons.push_back({36, 856, W - 72, 140, "", "OFF", RED, true, true});
+}
 static void draw() {
+  if (dressed) { memcpy(page, worn, sizeof page); buttons.clear(); stopBar(); return; }
   for (auto &p : page) p = BG;
-  buttons.clear(); if (setupPage) setupDraw(); else drive();
+  buttons.clear(); if (setupPage) setupDraw(); else if (rackPage) rack(); else drive();
   buttons.push_back({36, 856, W - 72, 140, "STOP", "OFF", RED, true, true});
   for (size_t i = 0; i < buttons.size(); i++) {
     Button &b = buttons[i]; bool dn = (int)i == held && b.on; uint32_t c = !b.on ? 0x15242d : b.colour; if (dn) c = ((c >> 1) & 0x7f7f7f) + 0x404040;
     box(b.x, b.y, b.w, b.h, 18, c); const Font &f = b.label == "STOP" ? BIG : width(BOLD, b.label) > b.w - 16 ? SMALL : BOLD;
     bool stop = b.label == "STOP"; text(f, b.x + (b.w - width(f, b.label)) / 2, b.y + (stop ? 26 : (b.h - f.size) / 2 - 3), b.label, b.on ? TEXTC : 0x4f6570);
+    if (stop && rackPage && !setupPage) rackPictures();
     if (stop) { string s = "servos off at once, the robot goes limp"; text(SMALL, (W - width(SMALL, s)) / 2, b.y + 92, s, TEXTC); }
   }
 }
@@ -156,9 +221,13 @@ static void press(const Button &b) {
   if (!b.on) return;
   script.clear();
   if (a[0] != '@') { if (a.compare(0, 6, "SETUP ") == 0) movedAt = t; send(a); return; }
-  if (a == "@START") send(fmt("START %d", st.token));
+  if (a == "@RACK") rackPage = true;
+  else if (a == "@LESS") rackAt--;
+  else if (a == "@MORE") rackAt++;
+  else if (a.compare(0, 5, "@WEAR") == 0) { int i = atoi(a.c_str() + 5); if (unpack(outfits[i].file, worn)) { wear = i; dressed = true; rackPage = false; } else outfits[i].bad = true; }
+  else if (a == "@START") send(fmt("START %d", st.token));
   else if (a == "@SETUP") { setupPage = true; transmit("CAL"); send(fmt("EDIT %d", st.token)); }
-  else if (a == "@BACK") { if (st.state == SETUP) transmit("OFF"); setupPage = false; }
+  else if (a == "@BACK") { if (st.state == SETUP) transmit("OFF"); setupPage = rackPage = false; }
   else if (a == "@PREV") joint = (joint + JOINTS - 1) % JOINTS;
   else if (a == "@NEXT") joint = (joint + 1) % JOINTS;
   else if (a == "@QUIT") { transmit("OFF"); quit = true; }
@@ -168,6 +237,23 @@ static void press(const Button &b) {
 }
 
 // ---- screen and touch -----------------------------------------------------------------------------------------
+// The clothes slide sideways to the next ones. While servos may be on they change at once, so that STOP and the ticking never wait.
+static int neighbour(int dir) { int n = (int)outfits.size(); for (int k = 1; k <= n; k++) { int i = ((wear + dir * k) % n + n) % n; if (!outfits[i].bad) return i; } return wear; }
+static void show();
+static void slide(int dir) {
+  int i = neighbour(dir); if (i == wear) return;
+  if (linked) transmit("P");
+  if (!unpack(outfits[i].file, other)) { outfits[i].bad = true; return; }
+  double t = now(), u;
+  while (!servosMayBeOn() && (u = (now() - t) / .3) < 1) {
+    int s = (int)(W * smooth((float)u)); if (s < 1) s = 1;
+    for (int y = 0; y < H; y++) { uint32_t *p = page + y * W;
+      if (dir > 0) { memcpy(p, worn + y * W + s, (W - s) * 4); memcpy(p + W - s, other + y * W, s * 4); }
+      else { memcpy(p, other + y * W + W - s, s * 4); memcpy(p + s, worn + y * W, (W - s) * 4); } }
+    buttons.clear(); stopBar(); show();
+  }
+  memcpy(worn, other, sizeof worn); wear = i;
+}
 static uint8_t *fb = nullptr; static int stride = 0, vt = -1, oldVt = 0; static fb_var_screeninfo vi;
 static bool openScreen() {
   int f = open("/dev/fb0", O_RDWR); if (f < 0) return false; fb_fix_screeninfo fi;
@@ -199,7 +285,7 @@ static void onSignal(int) { quit = true; }
 
 int main(int argc, char **argv) {
   if (argc == 4 && !strcmp(argv[1], "--picture")) {
-    pct = 76; heat = 31; int k = atoi(argv[3]); linked = k > 0; st.state = k == 1 ? OFF : k == 4 ? SETUP : READY; st.legs = k == 3 ? WALK : LIMP; st.mask = k == 1 ? 0 : k == 4 ? 7 : 0xffff; st.work = k == 3 ? 62 : 20; st.grip[1] = k == 2; setupPage = k == 4; joint = 3; cal[3].known = true; cal[3].trim = -3;
+    pct = 76; heat = 31; int k = atoi(argv[3]); linked = k > 0; st.state = k == 1 ? OFF : k == 4 ? SETUP : READY; st.legs = k == 3 ? WALK : LIMP; st.mask = k == 1 ? 0 : k == 4 ? 7 : 0xffff; st.work = k == 3 ? 62 : 20; st.grip[1] = k == 2; setupPage = k == 4; findClothes("clothes"); if (k >= 5) { st.state = k == 7 ? READY : OFF; while (nextSmall()) {} wear = 2; rackPage = k == 5; if (k > 5) dressed = unpack(outfits[k == 7 ? 7 : 2].file, worn); } joint = 3; cal[3].known = true; cal[3].trim = -3;
     draw(); FILE *f = fopen(argv[2], "wb"); fprintf(f, "P6 %d %d 255\n", W, H); for (uint32_t p : page) { fputc(p >> 16 & 255, f); fputc(p >> 8 & 255, f); fputc(p & 255, f); } fclose(f); return 0;
   }
   if (argc > 1) portName = argv[1];
@@ -207,6 +293,7 @@ int main(int argc, char **argv) {
   if (!openScreen()) { fprintf(stderr, "no screen\n"); return 1; }
   mlockall(MCL_CURRENT | MCL_FUTURE);                                         // stays in memory
   input_absinfo ax, ay; int touch = openTouch(ax, ay); if (touch < 0) { closeScreen(); fprintf(stderr, "no touch\n"); return 1; }
+  findClothes(argc > 2 ? argv[2] : "/root/clothes"); int downX = 0, downY = 0;
   Reader in; int tx = 0, ty = 0, mx = -1, my = -1; bool stopped = false; bool finger = false, was = false, dirty = true; double ping = 0, drawn = 0, slow = -99, tried = -9;
   // The screen only reports what changes, so begin with where it was touched last.
   tx = (int)((ax.value - ax.minimum) * (long)W / (ax.maximum - ax.minimum + 1)); ty = (int)((ay.value - ay.minimum) * (long)H / (ay.maximum - ay.minimum + 1));
@@ -217,6 +304,9 @@ int main(int argc, char **argv) {
     if (t - ping >= .2) { ping = t; transmit(linked ? "P" : "HELLO"); }       // comes from this same loop: if the screen hangs, the robot stops
     while (!script.empty() && script[0].at <= t) { send(script[0].line); script.erase(script.begin()); }
     if (t - slow > 5) { slow = t; battery(); dirty = true; }
+    if (!finger && nextSmall() && rackPage) dirty = true;
+    if (dressed && (heat >= 42 || st.state == FAULT || (!linked && servosMayBeOn()))) { dressed = false; dirty = true; }     // something needs a look
+    else if (!dressed && wear >= 0 && !finger && !setupPage && !rackPage && t - touchedAt > 30 && heat < 42 && st.state != FAULT && (linked || !servosMayBeOn())) { dressed = true; dirty = true; }
     if (dirty && t - drawn > .05) { draw(); show(); drawn = now(); dirty = false; }
     pollfd p[2] = {{touch, POLLIN, 0}, {port, POLLIN, 0}}; poll(p, port >= 0 ? 2 : 1, 20);
     input_event e; while (read(touch, &e, sizeof e) == (ssize_t)sizeof e) {
@@ -231,8 +321,13 @@ int main(int argc, char **argv) {
           Button &b = buttons.back(); auto on = [&](int x, int y) { return x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h; };
           if (on(tx, ty) || on(mx, my)) { stopped = true; press(b); held = (int)buttons.size() - 1; was = finger; dirty = true; mx = my = -1; continue; }
         }
+        mx = my = -1; touchedAt = now();
+        if (dressed && !stopped) {                                            // a swipe changes the clothes, a tap brings the buttons
+          if (finger && !was) { downX = tx; downY = ty; }
+          else if (!finger && was) { int d = tx - downX; if (abs(d) > 90 && abs(d) > abs(ty - downY)) slide(d < 0 ? 1 : -1); else if (abs(d) < 40 && abs(ty - downY) < 40) dressed = false; }
+          held = -1; was = finger; dirty = true; continue;
+        }
         if (!finger) stopped = false;
-        mx = my = -1;
         if (finger && !was) { held = over; if (held >= 0 && buttons[held].down) press(buttons[held]); dirty = true; }     // STOP acts at the first touch
         else if (!finger && was) { if (held >= 0 && held == over && !buttons[held].down) press(buttons[held]); held = -1; dirty = true; }
         was = finger;
