@@ -14,7 +14,7 @@ A two-legged robot, about 49 cm tall and 3.4 kg, with an iPad mini 1 in its ches
 | `parts/` | Full parts list with shops in India, and the notes behind it |
 | `print/` | 10 print plates (7 PETG, 1 PLA, 2 TPU) for a 220 x 220 mm bed |
 | `design/` | The 3D design's source files |
-| `robot-code/` | Tested start of the cable link between iPad and motor board |
+| `robot-code/` | The robot's program: ESP32 part, iPad part, tests and instructions |
 | `pictures/` | Pictures |
 
 ## Order of work
@@ -23,7 +23,7 @@ A two-legged robot, about 49 cm tall and 3.4 kg, with an iPad mini 1 in its ches
 2. Buy the parts and measure the switch, sensor, servo horns and cable plug. Enter the sizes in the design.
 3. Print one shin and one finger and try them with a real servo and pin.
 4. Print the rest, then build by the manual.
-5. Write the robot's program with the rules of step 73. **There is no program yet.**
+5. Put the program on the ESP32 and the iPad, and set up the 16 joints: see `robot-code/README.md`. It is tested with a simulated robot, not yet on a real one.
 
 ## Known limits
 
