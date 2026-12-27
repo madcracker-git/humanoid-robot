@@ -1,4 +1,4 @@
-// Humanoid robot: the iPad's program. Private, all rights reserved.
+// Humanoid robot: the iPad's program. All rights reserved, not open source.
 // It draws straight to the screen and runs from memory only, so it keeps going when the PC is unplugged.
 //   brain [serial port, normally /dev/ttyGS0]        brain --picture NAME.ppm PAGE   (draws one page, for checking)
 #include <algorithm>

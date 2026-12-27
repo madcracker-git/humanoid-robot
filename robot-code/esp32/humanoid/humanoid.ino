@@ -1,4 +1,4 @@
-// Humanoid robot: program of the ESP32-S3 in the chest. Private, all rights reserved.
+// Humanoid robot: program of the ESP32-S3 in the chest. All rights reserved, not open source.
 //
 // Arduino IDE: board "ESP32S3 Dev Module", USB CDC On Boot "Disabled". Program through the port marked UART or COM,
 // with the robot's battery unplugged. The port marked USB stays empty: the iPad's cable uses its two pins.

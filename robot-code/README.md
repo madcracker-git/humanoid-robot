@@ -1,6 +1,6 @@
 # The robot's program
 
-**Private. All rights reserved.** First version, 26 December 2026. Tested on the real iPad with a simulated robot, **not yet on a real ESP32 or real servos.**
+**All rights reserved, not open source.** First version, 26 December 2026. Tested on the real iPad with a simulated robot, **not yet on a real ESP32 or real servos.**
 
 | Part | Runs on | What it does |
 |---|---|---|

@@ -1,6 +1,8 @@
 # Humanoid robot
 
-**Private. All rights reserved. Not open source: do not share, publish or copy without the owner's permission.**
+**© 2026 madcracker-git. All rights reserved. This is not open source:** you are welcome to look, but no licence is given to copy, change, make or sell the robot or its files. Please ask first.
+
+> **Warning: this is an untested prototype design.** It has not been built. It uses a lithium battery, strong servos and a two-legged body that can fall without warning. The strength figures are calculated, and some parts are not checked at all. Someone qualified in electronics and batteries should check it before anyone builds or powers it.
 
 ![The robot](pictures/robot.jpg)
 
